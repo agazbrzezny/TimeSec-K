@@ -1,0 +1,38 @@
+network
+
+# Proces 1: lokacje 0->1 przez akcję 1
+automaton
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+valuation
+1 1
+end
+
+end
+
+# Proces 2: lokacje 0->1 przez akcję 1 (synchronizacja)
+automaton
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+valuation
+end
+
+end
+
+end

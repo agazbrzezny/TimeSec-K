@@ -1,0 +1,70 @@
+network
+
+automaton
+
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+transition 0 1 1
+end
+
+transition 1 2 2
+end
+
+transition 2 3 3
+end
+
+valuation
+3 1
+end
+
+end
+
+automaton
+
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+transition 0 1 1
+end
+
+transition 1 2 2
+end
+
+valuation
+end
+
+end
+
+automaton
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+valuation
+end
+
+end
+
+end

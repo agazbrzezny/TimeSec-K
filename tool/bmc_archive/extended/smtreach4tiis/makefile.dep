@@ -1,0 +1,53 @@
+action.o: action.cc action.h boolform.h variables.h
+arithexp.o: arithexp.cc arithexp.h boolform.h target.h
+boolform.o: boolform.cc boolform.h target.h
+clock.o: clock.cc clock.h boolform.h delta.h arithexp.h variables.h \
+  target.h
+clockval.o: clockval.cc clockval.h auxtypes.h boolform.h clock.h delta.h \
+  arithexp.h options.h target.h
+delta.o: delta.cc delta.h boolform.h variables.h
+efoform.o: efoform.cc efoform.h target.h
+efotran.o: efotran.cc efotran.h auxtypes.h efogrammar.h efoform.h \
+  boolform.h ntamodel.h options.h globloc.h location.h symstate.h \
+  globact.h action.h clockval.h clock.h delta.h arithexp.h interval.h \
+  variables.h utils.h target.h
+gen-emtlk-EGEF4Phil.o: gen-emtlk-EGEF4Phil.cc
+gen-f1.o: gen-f1.cc
+genE-FG.o: genE-FG.cc
+genE-GF.o: genE-GF.cc
+genE-GFandGF.o: genE-GFandGF.cc
+genEF-E-FG.o: genEF-E-FG.cc
+genEF-E-FG4Phil.o: genEF-E-FG4Phil.cc
+genEFEG4Phil.o: genEFEG4Phil.cc
+genGEF4Phil.o: genGEF4Phil.cc
+genphil.o: genphil.cc
+genphilosophers.o: genphilosophers.cc
+genphilosophersEFEG.o: genphilosophersEFEG.cc
+getcopyright.o: getcopyright.cc utils.h auxtypes.h getcopyright.h
+globact.o: globact.cc globact.h auxtypes.h boolform.h action.h target.h
+globloc.o: globloc.cc globloc.h auxtypes.h boolform.h location.h target.h
+interval.o: interval.cc interval.h
+location.o: location.cc location.h boolform.h target.h variables.h
+ntamodel.o: ntamodel.cc utils.h auxtypes.h target.h efogrammar.h \
+  getcopyright.h ntamodel.h options.h boolform.h efoform.h globloc.h \
+  location.h symstate.h globact.h action.h clockval.h clock.h delta.h \
+  arithexp.h interval.h
+options.o: options.cc options.h
+recwit-rsat.o: recwit-rsat.cc auxtypes.h boolform.h
+smtreach4tis-genheader4gnuplot.o: smtreach4tis-genheader4gnuplot.cc
+smtreach4tis-genwyn-cms.o: smtreach4tis-genwyn-cms.cc
+smtreach4tis-genwyn-minisat.o: smtreach4tis-genwyn-minisat.cc
+smtreach4tis-genwyn4gnuplot.o: smtreach4tis-genwyn4gnuplot.cc
+smtreach4tis-genwyn4latex.o: smtreach4tis-genwyn4latex.cc
+smtreach4tis-yices-genwyn4gnuplot.o: smtreach4tis-yices-genwyn4gnuplot.cc
+smtreach4tis.o: smtreach4tis.cc options.h ntamodel.h auxtypes.h \
+  boolform.h efoform.h globloc.h location.h symstate.h globact.h \
+  action.h clockval.h clock.h delta.h arithexp.h interval.h efotran.h \
+  efogrammar.h target.h
+symstate.o: symstate.cc auxtypes.h symstate.h globact.h boolform.h \
+  action.h globloc.h location.h clockval.h clock.h delta.h arithexp.h \
+  target.h
+testefo.o: testefo.cc efogrammar.h
+testgmcr.o: testgmcr.cc getcopyright.h
+utils.o: utils.cc utils.h auxtypes.h
+variables.o: variables.cc variables.h
