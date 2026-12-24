@@ -1,0 +1,5 @@
+# Developer tools. Running TimeSec-K itself needs only the Python standard library.
+black==26.5.1          # tool/format.sh
+clang-format==23.1.5   # tool/format.sh
+playwright>=1.48       # browser checks, tool/tests/check_*_browser.py
+matplotlib>=3.8        # tool/experiments/plot_kp_affine_cells.py

@@ -1,0 +1,60 @@
+{
+  "name": "Nested symmetric server / KAS disclosed",
+  "ab": "1. A -> S : A, {Nonce, {Nonce}KAS}KAS\n2. S -> B : {A,Nonce}KBS\n3. B -> A : {Nonce}KAB",
+  "knowledge_mode": "active",
+  "sessions": 1,
+  "session_vars": "Nonce",
+  "bound": 18,
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I",
+      "S"
+    ],
+    "public": [
+      "A",
+      "B",
+      "I",
+      "S"
+    ],
+    "inverses": {
+      "KAS": "KAS",
+      "KBS": "KBS",
+      "KAB": "KAB"
+    },
+    "initial": {
+      "A": [
+        "KAS",
+        "KAB"
+      ],
+      "B": [
+        "KBS",
+        "KAB"
+      ],
+      "I": [
+        "KAS"
+      ],
+      "S": [
+        "KAS",
+        "KBS"
+      ]
+    },
+    "extra_generation": {
+      "1:1": [
+        "Nonce#1"
+      ]
+    },
+    "timed_generation": {},
+    "target_term": "Nonce#1",
+    "delivery_choices": {
+      "1:2": {
+        "drop": true,
+        "inject": [
+          "<KBS,A|Nonce#1>",
+          "A"
+        ]
+      }
+    }
+  }
+}

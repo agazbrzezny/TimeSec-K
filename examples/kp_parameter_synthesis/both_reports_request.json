@@ -1,0 +1,34 @@
+{
+  "slot": "2:2",
+  "queries": {
+    "wrong_acceptance": "EF(p17)",
+    "normal_completion": "EF(p9)",
+    "matching_age_rejection": "EF(p25)",
+    "old_age_rejection": "EF(p26)",
+    "old_age_origin_unknown": "EF(p26 & ~K[A](p26))",
+    "own_age_report_unknown": "EF(p26 & ~K[A](p40))",
+    "other_age_report_unknown": "EF(p26 & ~K[B](p40))",
+    "common_age_report_unknown": "EF(p26 & ~C[A,B](p40))"
+  },
+  "goals": {
+    "available_without_wrong_acceptance": {
+      "normal_completion": "sat",
+      "wrong_acceptance": "unsat"
+    },
+    "available_and_known_old_age_origin": {
+      "normal_completion": "sat",
+      "old_age_rejection": "sat",
+      "old_age_origin_unknown": "unsat"
+    },
+    "combined": {
+      "normal_completion": "sat",
+      "wrong_acceptance": "unsat",
+      "old_age_rejection": "sat",
+      "old_age_origin_unknown": "unsat"
+    }
+  },
+  "depth_mode": "all",
+  "depth": null,
+  "trace": true,
+  "max_zones": 20000
+}

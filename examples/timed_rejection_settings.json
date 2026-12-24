@@ -1,0 +1,10 @@
+{
+  "name": "Timed rejection diagnostic",
+  "sessions": 1,
+  "bound": 8,
+  "lifetimes": "Na:1",
+  "delays": "2:2",
+  "session_vars": "",
+  "scenario": "honest",
+  "expected_at_k8": {"SSTIS": {"EF(p4)": "unsat", "EF(p5)": "sat"}, "SSTIIS": {"EF(p4)": "unsat", "EF(p5)": "sat"}}
+}

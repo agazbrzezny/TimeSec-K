@@ -1,0 +1,83 @@
+{
+  "name": "Three sessions / 2 messages / session_nonce / timed",
+  "ab": "1. A -> B : {Nonce}KB\n2. B -> A : {Nonce}KA",
+  "knowledge_mode": "active",
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I"
+    ],
+    "public": [
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KB",
+      "KI"
+    ],
+    "inverses": {
+      "KA": "KA-",
+      "KA-": "KA",
+      "KB": "KB-",
+      "KB-": "KB",
+      "KI": "KI-",
+      "KI-": "KI"
+    },
+    "initial": {
+      "A": [
+        "KA-"
+      ],
+      "B": [
+        "KB-"
+      ],
+      "I": [
+        "KI-"
+      ]
+    },
+    "extra_generation": {
+      "1:1": [
+        "Nonce#1"
+      ],
+      "2:1": [
+        "Nonce#2"
+      ],
+      "3:1": [
+        "Nonce#3"
+      ]
+    },
+    "timed_generation": {},
+    "target_term": "Nonce#1",
+    "delivery_choices": {
+      "3:2": {
+        "drop": true,
+        "inject": [
+          "<KA,Nonce#1>",
+          "<KA,Nonce#2>",
+          "<KA,Nonce#3>",
+          "A"
+        ]
+      }
+    },
+    "description": "Three independent interleavable sessions; two other-session response candidates, checked slot 3:2. No chronological order inferred from session indices.",
+    "receiver_checks": {
+      "3:2": "session_nonce"
+    },
+    "observe_receiver_decisions": true,
+    "receiver_deadlines": {
+      "3:2": 5
+    },
+    "received_term_max_age": {
+      "3:2": 5
+    },
+    "receiver_timing_observations": {
+      "3:2": [
+        "deadline",
+        "received_age"
+      ]
+    }
+  },
+  "session_vars": "Nonce",
+  "sessions": 3,
+  "bound": 24
+}

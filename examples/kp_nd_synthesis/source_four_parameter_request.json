@@ -1,0 +1,39 @@
+{
+  "assignments": {
+    "deadline": {
+      "2:2": "d",
+      "1:2": "h"
+    },
+    "max_age": {
+      "2:2": "f",
+      "1:2": "g"
+    }
+  },
+  "box": {
+    "d": 5,
+    "f": 5,
+    "g": 3,
+    "h": 3
+  },
+  "depth": null,
+  "depth_mode": "all",
+  "goals": {
+    "age_known": {
+      "both_age": "sat",
+      "unknown_age": "unsat"
+    },
+    "completion_no_both_wrong": {
+      "completion": "sat",
+      "wrong_accept": "unsat"
+    }
+  },
+  "max_cells": 5000,
+  "max_prefixes": 250000,
+  "queries": {
+    "both_age": "EF(p3 & p7)",
+    "unknown_age": "EF(p7 & ~K[A](p7))",
+    "completion": "EF(p1)",
+    "wrong_accept": "EF(p2 & p6)"
+  },
+  "trace": false
+}

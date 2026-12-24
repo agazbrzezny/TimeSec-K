@@ -1,0 +1,45 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I",
+    "S"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "S"
+  ],
+  "inverses": {
+    "KAS": "KAS",
+    "KBS": "KBS"
+  },
+  "initial": {
+    "A": [
+      "KAS"
+    ],
+    "B": [
+      "KBS"
+    ],
+    "I": [],
+    "S": [
+      "KAS",
+      "KBS"
+    ]
+  },
+  "extra_generation": {
+    "1:1": [
+      "KAB#1"
+    ]
+  },
+  "timed_generation": {
+    "1:1": [
+      "Ta#1"
+    ],
+    "1:2": [
+      "Ts#1"
+    ]
+  },
+  "target_term": "KAB#1"
+}

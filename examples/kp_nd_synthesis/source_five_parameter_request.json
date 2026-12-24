@@ -1,0 +1,39 @@
+{
+  "assignments": {
+    "deadline": {
+      "1:2": "d1",
+      "1:4": "d2",
+      "1:6": "d3"
+    },
+    "max_age": {
+      "1:2": "f1",
+      "1:4": "f2"
+    }
+  },
+  "box": {
+    "d1": 2,
+    "d2": 2,
+    "d3": 2,
+    "f1": 2,
+    "f2": 2
+  },
+  "depth": null,
+  "depth_mode": "all",
+  "goals": {
+    "normal_completion": {
+      "normal": "sat"
+    },
+    "completion_known": {
+      "normal": "sat",
+      "normal_unknown": "unsat"
+    }
+  },
+  "max_cells": 5000,
+  "max_prefixes": 250000,
+  "queries": {
+    "normal": "EF(p1)",
+    "normal_unknown": "EF(p1 & ~K[A](p1))",
+    "first_normal": "EF(p4)"
+  },
+  "trace": false
+}

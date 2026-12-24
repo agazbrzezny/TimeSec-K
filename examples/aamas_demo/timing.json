@@ -1,0 +1,92 @@
+{
+  "ab": "1. A -> B : {Nonce}KB\n2. B -> A : {Nonce}KA",
+  "bound": 24,
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I"
+    ],
+    "delivery_choices": {
+      "1:2": {
+        "drop": true,
+        "inject": [
+          "<KA,Nonce#2>"
+        ]
+      },
+      "2:2": {
+        "drop": true,
+        "inject": [
+          "<KA,Nonce#1>",
+          "<KA,Nonce#2>",
+          "A"
+        ]
+      }
+    },
+    "description": "Two controlled responses and reciprocal replay; session 1 baseline deadline 2, actual-age limit 1; both local reports.",
+    "extra_generation": {
+      "1:1": [
+        "Nonce#1"
+      ],
+      "2:1": [
+        "Nonce#2"
+      ]
+    },
+    "initial": {
+      "A": [
+        "KA-"
+      ],
+      "B": [
+        "KB-"
+      ],
+      "I": [
+        "KI-"
+      ]
+    },
+    "inverses": {
+      "KA": "KA-",
+      "KA-": "KA",
+      "KB": "KB-",
+      "KB-": "KB",
+      "KI": "KI-",
+      "KI-": "KI"
+    },
+    "observe_receiver_decisions": true,
+    "public": [
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KB",
+      "KI"
+    ],
+    "received_term_max_age": {
+      "1:2": 1,
+      "2:2": 5
+    },
+    "receiver_checks": {
+      "1:2": "ciphertext_shape",
+      "2:2": "ciphertext_shape"
+    },
+    "receiver_deadlines": {
+      "1:2": 2,
+      "2:2": 5
+    },
+    "receiver_timing_observations": {
+      "1:2": [
+        "deadline",
+        "received_age"
+      ],
+      "2:2": [
+        "deadline",
+        "received_age"
+      ]
+    },
+    "target_term": "Nonce#1",
+    "timed_generation": {}
+  },
+  "knowledge_mode": "active",
+  "name": "AAMAS demo / reciprocal replay",
+  "session_vars": "Nonce",
+  "sessions": 2
+}

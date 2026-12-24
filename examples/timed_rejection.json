@@ -1,0 +1,5 @@
+{
+  "runs": [
+    {"name": "honest", "comment": "Reference source for a controlled timing diagnostic.", "overrides": []}
+  ]
+}

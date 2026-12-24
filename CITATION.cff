@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use TimeSec-K, please cite it as below."
+type: software
+title: "TimeSec-K: Interactive Verification of Timed Security Protocols and Agent Knowledge"
+authors:
+  - family-names: Zbrzezny
+    given-names: "Agnieszka M."
+    email: aga.zbrzezny@gmail.com
+    affiliation: "Research and Academic Computer Network (NASK), Warsaw, Poland"
+version: 1.0.1-rc.1
+license: BSD-3-Clause
+keywords:
+  - timed security protocols
+  - epistemic logic
+  - model checking
+  - dense time
+  - multi-agent systems
+references:
+  - type: conference-paper
+    title: "BMC4TimeSec: Verification of Timed Security Protocols"
+    authors:
+      - family-names: Zbrzezny
+        given-names: "Agnieszka M."
+    collection-title: "Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2026)"
+    publisher:
+      name: IFAAMAS
+    start: 4173
+    end: 4175
+    year: 2026

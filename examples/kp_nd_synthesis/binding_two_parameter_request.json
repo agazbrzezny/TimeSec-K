@@ -1,0 +1,33 @@
+{
+  "assignments": {
+    "deadline": {
+      "2:2": "d"
+    },
+    "max_age": {
+      "2:2": "f"
+    }
+  },
+  "box": {
+    "d": 5,
+    "f": 5
+  },
+  "depth": null,
+  "depth_mode": "all",
+  "goals": {
+    "no_wrong_completion": {
+      "normal": "sat",
+      "wrong": "unsat"
+    },
+    "wrong_completion_possible": {
+      "wrong": "sat"
+    }
+  },
+  "max_cells": 5000,
+  "max_prefixes": 250000,
+  "queries": {
+    "normal": "EF(p1)",
+    "wrong": "EF(p6)",
+    "uncertain": "EF(p6 & ~K[A](p6))"
+  },
+  "trace": false
+}

@@ -1,0 +1,4 @@
+# Formatting configuration only; TimeSec-K has no third-party runtime dependencies.
+# Apply with: bash tool/format.sh
+[tool.black]
+target-version = ["py310"]

@@ -1,0 +1,8 @@
+{
+  "name": "Independent challenge example",
+  "ab": "1. A -> B : {Nonce}KAB\n2. B -> A : {Nonce}KAB\n",
+  "knowledge_mode": "singleton",
+  "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+  "session_vars": "Nonce",
+  "bound": 4
+}

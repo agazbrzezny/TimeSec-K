@@ -1,0 +1,10 @@
+{
+  "name": "User WMF test",
+  "ab": "1. A -> S: A, {Ta, B, KAB}KAS\n2. S -> B: {Ts, A, KAB}KBS",
+  "lifetimes": "Ta:9;Ts:9",
+  "session_vars": "KAB",
+  "knowledge_mode": "singleton",
+  "key_policy": "{\n  \"agents\": [\n    \"A\",\n    \"B\",\n    \"I\",\n    \"S\"\n  ],\n  \"public\": [\n    \"A\",\n    \"B\",\n    \"I\",\n    \"S\"\n  ],\n  \"inverses\": {\n    \"KAS\": \"KAS\",\n    \"KBS\": \"KBS\"\n  },\n  \"initial\": {\n    \"A\": [\n      \"KAS\"\n    ],\n    \"B\": [\n      \"KBS\"\n    ],\n    \"I\": [\n      \"KAS\"\n    ],\n    \"S\": [\n      \"KAS\",\n      \"KBS\"\n    ]\n  },\n  \"extra_generation\": {\n    \"1:1\": [\n      \"KAB#1\"\n    ]\n  },\n  \"timed_generation\": {\n    \"1:1\": [\n      \"Ta#1\"\n    ],\n    \"1:2\": [\n      \"Ts#1\"\n    ]\n  },\n  \"target_term\": \"KAB#1\"\n}",
+  "sessions": 1,
+  "bound": 4
+}

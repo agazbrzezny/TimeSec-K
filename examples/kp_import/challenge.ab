@@ -1,0 +1,2 @@
+1. A -> B : {Nonce}KAB
+2. B -> A : {Nonce}KAB

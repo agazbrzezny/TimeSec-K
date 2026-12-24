@@ -1,0 +1,31 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I"
+  ],
+  "inverses": {
+    "KAB": "KAB"
+  },
+  "initial": {
+    "A": [
+      "KAB"
+    ],
+    "B": [
+      "KAB"
+    ],
+    "I": []
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1"
+}

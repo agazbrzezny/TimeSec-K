@@ -1,0 +1,39 @@
+{
+  "assignments": {
+    "deadline": {
+      "2:2": "d"
+    },
+    "max_age": {
+      "2:2": "f"
+    }
+  },
+  "box": {
+    "d": 5,
+    "f": 5
+  },
+  "depth": null,
+  "depth_mode": "all",
+  "goals": {
+    "available_no_both_wrong": {
+      "both_wrong_accept": "unsat",
+      "normal_both": "sat"
+    },
+    "known_origin_when_common_age_rejection_possible": {
+      "both_cross_age_rejections": "sat",
+      "second_age_origin_unknown": "unsat"
+    }
+  },
+  "max_cells": 1000,
+  "max_prefixes": 250000,
+  "queries": {
+    "both_cross_age_rejections": "EF(p34 & p36)",
+    "both_wrong_accept": "EF(p20 & p23)",
+    "common_report_unknown": "EF(p36 & ~C[A,B](p56))",
+    "distributed_report_unknown": "EF(p36 & ~D[A,B](p56))",
+    "first_cross_accept_second_cross_age_reject": "EF(p20 & p36)",
+    "nested_report_unknown": "EF(p36 & ~K[B](K[A](p56)))",
+    "normal_both": "EF(p4 & p9)",
+    "second_age_origin_unknown": "EF(p36 & ~K[A](p36))"
+  },
+  "trace": true
+}

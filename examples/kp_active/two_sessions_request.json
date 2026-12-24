@@ -1,0 +1,69 @@
+{
+  "name": "Active nonce experiment",
+  "ab": "1. A -> B : {Nonce}KB\n2. B -> A : {Nonce}KA",
+  "knowledge_mode": "active",
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I"
+    ],
+    "public": [
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KB",
+      "KI"
+    ],
+    "inverses": {
+      "KA": "KA-",
+      "KA-": "KA",
+      "KB": "KB-",
+      "KB-": "KB",
+      "KI": "KI-",
+      "KI-": "KI"
+    },
+    "initial": {
+      "A": [
+        "KA-"
+      ],
+      "B": [
+        "KB-"
+      ],
+      "I": [
+        "KI-"
+      ]
+    },
+    "extra_generation": {
+      "1:1": [
+        "Nonce#1"
+      ],
+      "2:1": [
+        "Nonce#2"
+      ]
+    },
+    "timed_generation": {},
+    "target_term": "Nonce#1",
+    "delivery_choices": {
+      "1:1": {
+        "drop": true,
+        "inject": [
+          "<KB,Nonce#1>",
+          "<KI,Nonce#1>",
+          "A"
+        ]
+      },
+      "2:1": {
+        "drop": false,
+        "inject": [
+          "<KB,Nonce#1>"
+        ]
+      }
+    },
+    "description": "Ground nonce example; private KB inverse protected."
+  },
+  "session_vars": "Nonce",
+  "sessions": 2,
+  "bound": 10
+}

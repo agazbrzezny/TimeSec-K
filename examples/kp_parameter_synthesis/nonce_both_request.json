@@ -1,0 +1,27 @@
+{
+  "slot": "2:2",
+  "queries": {
+    "wrong_acceptance": "EF(p17)",
+    "normal_completion": "EF(p9)",
+    "matching_age_rejection": "EF(p24)",
+    "old_content_rejection": "EF(p18)",
+    "old_raw_receipt": "EF(p12)",
+    "own_rejection_unknown": "EF(p18 & ~K[A](p34))"
+  },
+  "goals": {
+    "available_without_wrong_acceptance": {
+      "normal_completion": "sat",
+      "wrong_acceptance": "unsat"
+    },
+    "available_replay_rejected_and_known": {
+      "normal_completion": "sat",
+      "wrong_acceptance": "unsat",
+      "old_content_rejection": "sat",
+      "own_rejection_unknown": "unsat"
+    }
+  },
+  "depth_mode": "all",
+  "depth": null,
+  "trace": true,
+  "max_zones": 20000
+}
