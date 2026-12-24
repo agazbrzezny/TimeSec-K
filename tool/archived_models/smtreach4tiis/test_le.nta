@@ -1,0 +1,42 @@
+network
+
+# Wymaga dokładnie x0 = 3: guard x0 >= 3 AND x0 <= 3
+# Przed poprawką: (<= x0 3) było tłumaczone jako (< x0 3), co dawałoby UNSAT
+# Po poprawce: (<= x0 3) = (<= x0 3) → SAT gdy t_0_1 = 3.0
+automaton
+clocks x0
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+x0 >= 3
+x0 <= 3
+end
+
+valuation
+1 1
+end
+
+end
+
+automaton
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+valuation
+end
+
+end
+
+end

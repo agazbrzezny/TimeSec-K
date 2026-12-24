@@ -1,0 +1,42 @@
+network
+
+# Proces 1: ma lokalny zegar x0, przejście po co najmniej 2 jednostkach czasu
+automaton
+clocks x0
+
+location 0
+x0 <= 5
+end
+
+location 1
+end
+
+transition 0 1 1
+x0 >= 2
+reset x0
+end
+
+valuation
+1 1
+end
+
+end
+
+# Proces 2: bez zegarów, synchronizuje na akcji 1
+automaton
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+valuation
+end
+
+end
+
+end
