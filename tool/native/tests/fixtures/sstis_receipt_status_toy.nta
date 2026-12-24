@@ -1,0 +1,54 @@
+network
+clocks 1
+
+automaton #1
+location 0
+end
+location 1
+end
+location 2
+end
+transition 0 1 1
+end
+transition 0 2 2
+end
+valuation
+0 0
+1 1
+2 2
+end
+end #automaton 1
+
+automaton #2
+location 0
+end
+location 1
+end
+transition 0 1 1
+end
+transition 0 1 2
+end
+valuation
+0 3
+1 4
+end
+end #automaton 2
+
+automaton #3
+location 0
+end
+location 1
+end
+location 2
+end
+transition 0 1 1
+end
+transition 0 2 2
+end
+valuation
+0 5
+1 6
+2 7
+end
+end #automaton 3
+end #network

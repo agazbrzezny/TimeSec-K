@@ -1,0 +1,78 @@
+--- v47/smtreach4tiis/efotran.cc
++++ v48/smtreach4tiis/efotran.cc
+@@ -614,6 +614,18 @@
+         if (agentComponents.find(observer) != agentComponents.end())
+             throw std::runtime_error("Duplicate agent in observation map: " + name);
+         string ids = line.substr(colon+1);
++        // v48: optional explicit event-age policy after a separator:
++        // A: <local-component-ids> | ages <event-monitor-component>@<clock-id> ...
++        // The event flag must be among the declared local components. A
++        // one-shot monitor's clock is compared ONLY when the flag is 1.
++        string agesSpec;
++        const auto bar = ids.find('|');
++        if (bar != string::npos) {
++            agesSpec = ids.substr(bar + 1);
++            ids = ids.substr(0, bar);
++            if (agesSpec.find('|') != string::npos)
++                throw std::runtime_error("Multiple observation separators in map");
++        }
+         for (char& c : ids) if (c == ',') c = ' ';
+         istringstream terms(ids);
+         string token;
+@@ -631,6 +643,35 @@
+         }
+         if (unique.empty()) throw std::runtime_error("Empty agent component set: " + name);
+         agentComponents[observer] = vector<int>(unique.begin(),unique.end());
++        if (!agesSpec.empty()) {
++            istringstream spec(agesSpec);
++            string kind;
++            if (!(spec >> kind) || kind != "ages")
++                throw std::runtime_error("Expected `| ages monitor@clock ...` in observer map");
++            string pair;
++            std::set<int> seenMonitors;
++            std::set<int> seenClocks;
++            while (spec >> pair) {
++                const auto at = pair.find('@');
++                if (at == string::npos || at == 0 || at == pair.size()-1 ||
++                    pair.find('@', at+1) != string::npos)
++                    throw std::runtime_error("Bad event-age pair in agent map: " + pair);
++                string a = pair.substr(0, at), b = pair.substr(at+1);
++                if (!std::all_of(a.begin(),a.end(),[](unsigned char c){return std::isdigit(c);}) ||
++                    !std::all_of(b.begin(),b.end(),[](unsigned char c){return std::isdigit(c);}))
++                    throw std::runtime_error("Nonnumeric event-age pair in agent map: " + pair);
++                int mon = -1, clk = -1;
++                try { mon=std::stoi(a);clk=std::stoi(b); }
++                catch (...) { throw std::runtime_error("Event-age index overflow: " + pair); }
++                if (!unique.count(mon) || clk < 0 || clk >= model.getNrOrgClocks())
++                    throw std::runtime_error("Event-age monitor/clock outside declared profile/model: " + pair);
++                if (!seenMonitors.insert(mon).second || !seenClocks.insert(clk).second)
++                    throw std::runtime_error("Duplicate event-age monitor or clock: " + pair);
++                agentEventAges[observer].push_back({mon,clk});
++            }
++            if (agentEventAges[observer].empty())
++                throw std::runtime_error("Empty event-age observation policy: " + name);
++        }
+     }
+     if (agentComponents.empty()) throw std::runtime_error("Empty agent observation map");
+ }
+@@ -656,6 +697,20 @@
+         eqs.push_back("(= " + Variables::getVar("w",0,mainDepth,comp) + " " +
+                          Variables::getVar("w",1,altDepth,comp) + ")");
+     }
++    // One-shot role-local event age clocks are meaningful only if their
++    // corresponding event has occurred. (When absent, clocks evolve since
++    // initialization but are *not* visible event timestamps.) The monitor's
++    // state is already equated above, so a single guard suffices.
++    const auto ageIt=agentEventAges.find(observer);
++    if (ageIt != agentEventAges.end()) {
++        for (const auto& [mon,clk] : ageIt->second) {
++            const string pFlag=Variables::getVar("w",0,mainDepth,mon);
++            const string aFlag=Variables::getVar("w",1,altDepth,mon);
++            const string pAge=Variables::getVar("x",0,mainDepth,clk);
++            const string aAge=Variables::getVar("x",1,altDepth,clk);
++            eqs.push_back("(=> (and (= " + pFlag + " 1) (= " + aFlag + " 1)) (= " + pAge + " " + aAge + "))");
++        }
++    }
+     if (timedKnowledge)
+         eqs.push_back("(= " + elapsedTime(0,mainDepth) + " " + elapsedTime(1,altDepth) + ")");
+     return smtAnd(eqs);

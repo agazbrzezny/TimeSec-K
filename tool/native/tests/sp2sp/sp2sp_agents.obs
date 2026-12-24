@@ -1,0 +1,5 @@
+# Automatically derived from source labels K(A,m), K(B,m), K(I,m).
+# This is a MESSAGE-STATE-ONLY observer; not a full protocol-role observer.
+A: 2 3 4 5 6 7 8 9
+B: 10 11 12 13 14 15 16 17
+I: 18 19 20 21 22 23

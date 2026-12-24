@@ -1,0 +1,102 @@
+{
+  "original_automata": 24,
+  "lifted_automata": 28,
+  "original_clocks": 6,
+  "branches": {
+    "2": {
+      "source_component": 0,
+      "source_location": 3,
+      "receiver": "A",
+      "sender": "B",
+      "good_label": 13,
+      "fail_label": 14,
+      "monitor_component": 24,
+      "guard": {
+        "clock": "x2",
+        "good_operator": "<=",
+        "threshold": 7,
+        "bad_operator": ">"
+      }
+    },
+    "3": {
+      "source_component": 0,
+      "source_location": 5,
+      "receiver": "B",
+      "sender": "A",
+      "good_label": 15,
+      "fail_label": 16,
+      "monitor_component": 25,
+      "guard": {
+        "clock": "x4",
+        "good_operator": "<=",
+        "threshold": 7,
+        "bad_operator": ">"
+      }
+    },
+    "5": {
+      "source_component": 1,
+      "source_location": 3,
+      "receiver": "A",
+      "sender": "B",
+      "good_label": 17,
+      "fail_label": 18,
+      "monitor_component": 26,
+      "guard": {
+        "clock": "x3",
+        "good_operator": "<=",
+        "threshold": 7,
+        "bad_operator": ">"
+      }
+    },
+    "6": {
+      "source_component": 1,
+      "source_location": 5,
+      "receiver": "B",
+      "sender": "A",
+      "good_label": 19,
+      "fail_label": 20,
+      "monitor_component": 27,
+      "guard": {
+        "clock": "x5",
+        "good_operator": "<=",
+        "threshold": 7,
+        "bad_operator": ">"
+      }
+    }
+  },
+  "agents": {
+    "A": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      24,
+      26
+    ],
+    "B": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      25,
+      27
+    ],
+    "I": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "caution": "The observer includes message acquisition and status of the local freshness check, not full agent execution semantics. Project GOOD/FAIL new labels back to original delivery labels to compare operational traces."
+}

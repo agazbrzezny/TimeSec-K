@@ -1,0 +1,17 @@
+network
+clocks 1
+
+automaton
+location 0
+end
+location 1
+end
+transition 0 1 1
+x0 <= 0
+x0 >= 0
+end
+valuation
+1 1
+end
+end
+end

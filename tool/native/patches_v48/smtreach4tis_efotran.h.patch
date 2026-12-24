@@ -1,0 +1,11 @@
+--- v47/smtreach4tis/efotran.h
++++ v48/smtreach4tis/efotran.h
+@@ -75,6 +75,8 @@
+     bool timedKnowledge;
+     bool useKnowledge = false;
+     std::map<int, std::vector<int>> agentComponents;
++    // Agent-local one-shot event monitor -> fresh reset clock pairs (v48).
++    std::map<int, std::vector<std::pair<int,int>>> agentEventAges;
+ 
+ };
+ 

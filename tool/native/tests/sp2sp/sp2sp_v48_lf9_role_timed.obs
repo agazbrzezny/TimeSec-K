@@ -1,0 +1,4 @@
+# v48 role_timed: A/B/I owner events from SEND/DELIVER annotations; event monitors never observe the other party's actions.
+A: 2 3 4 5 6 7 8 9 24 26 28 31 32 34 37 38 | ages 28@6 31@9 32@10 34@12 37@15 38@16
+B: 10 11 12 13 14 15 16 17 25 27 29 30 33 35 36 39 | ages 29@7 30@8 33@11 35@13 36@14 39@17
+I: 18 19 20 21 22 23
