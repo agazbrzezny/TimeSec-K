@@ -1,0 +1,654 @@
+.lab-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.lab-controls label {
+  font-size: 15.5px;
+  font-weight: 700;
+  min-width: 110px;
+}
+.lab-controls input,
+.lab-controls select {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin-top: 5px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 8px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 16px;
+}
+.lab-controls .formula-field {
+  flex: 1;
+  min-width: 230px;
+}
+.formula-field input {
+  width: 100%;
+  font-family: var(--mono);
+}
+.lab-controls input[type='number'] {
+  width: 120px;
+}
+.lab-controls input[type='file'] {
+  max-width: 280px;
+}
+.ab-preview,
+textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 12px;
+  font: 15.5px/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+textarea {
+  resize: vertical;
+  margin: 10px 0;
+  white-space: pre;
+}
+.lab-controls input:focus,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.formula-tree {
+  margin: 8px 0;
+  padding-left: 17px;
+  border-left: 2px solid var(--hair);
+}
+.formula-tree p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+.world-detail {
+  margin: 12px 0;
+}
+.world-detail pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.world-detail .table-wrap {
+  max-height: 430px;
+}
+.status-good {
+  color: var(--ink);
+}
+.status-bad {
+  color: var(--fails-ink);
+}
+.region-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.region-controls select {
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: 2px;
+  background: white;
+}
+.region-scroll {
+  max-height: 450px;
+  overflow: auto;
+}
+.region-scroll th {
+  position: sticky;
+  top: 0;
+}
+.region-scroll button {
+  min-height: 30px;
+  padding: 5px 8px;
+}
+.world-detail summary {
+  font-size: 16.5px;
+}
+.lab-notice {
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  background: var(--paper);
+  font-size: 15.5px;
+  margin: 12px 0;
+}
+.coordinate-input {
+  width: 95px !important;
+}
+#pointPanelLab {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+@media (max-width: 720px) {
+  .lab-controls label {
+    min-width: 0;
+    width: 100%;
+  }
+  .lab-controls input,
+  .lab-controls select {
+    width: 100%;
+  }
+  .lab-controls .formula-field {
+    min-width: 0;
+  }
+  .region-scroll {
+    max-height: 360px;
+  }
+  .head-inner nav {
+    flex-wrap: wrap;
+  }
+  .coordinate-input {
+    width: 120px !important;
+  }
+}
+.epistemic-paths {
+  margin: 12px 0 24px;
+}
+.path-card {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.path-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0 0 9px;
+}
+.world-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+}
+.world-node {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  border-radius: 2px;
+  min-width: 100px;
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.world-node.root-node {
+  border: 2px solid var(--ink);
+  background: var(--wash);
+}
+.world-node small,
+.world-node strong {
+  display: block;
+}
+.world-node small {
+  font-size: 14.5px;
+  color: var(--graphite);
+  margin-top: 3px;
+}
+.ep-edge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 42px;
+  font-size: 15px;
+  color: var(--graphite);
+}
+.ep-edge span + span {
+  font-size: 24px;
+  line-height: 1;
+}
+.section-panel {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 16px;
+  margin: 18px 0;
+  min-width: 0;
+}
+.section-svg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  background: #fff;
+}
+.plot-label {
+  font:
+    12px system-ui,
+    sans-serif;
+  fill: var(--graphite);
+}
+.section-svg [role='button'] {
+  cursor: pointer;
+}
+.section-svg [role='button']:focus {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.section-panel .lab-controls {
+  gap: 8px;
+}
+.section-panel .run-status {
+  margin: 10px 0;
+}
+@media (max-width: 720px) {
+  .section-panel {
+    padding: 10px;
+  }
+  .world-node {
+    min-width: 85px;
+  }
+  .section-svg {
+    max-width: 100%;
+  }
+}
+
+.editor-panel {
+  margin-top: 12px;
+}
+.step-editor {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.step-edit-row {
+  display: grid;
+  grid-template-columns: 24px 70px 20px 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.step-edit-row input,
+.step-edit-row select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.step-edit-row input {
+  font-family: var(--mono);
+}
+@media (max-width: 560px) {
+  .step-edit-row {
+    grid-template-columns: 24px 65px 20px 65px;
+  }
+  .step-edit-row input {
+    grid-column: 2/-1;
+  }
+}
+
+.step-edit-row select {
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  padding: 8px 6px;
+  background: #fff;
+  color: var(--ink);
+}
+.editor-panel > button + button {
+  margin-left: 8px;
+}
+/* Protocol sequence designer */
+.designer-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 17px 0 8px;
+}
+.designer-heading h3 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+.designer-heading p {
+  max-width: 670px;
+}
+.draft-state {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 15px;
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.draft-state.dirty {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.designer-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.designer-toolbar label {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.designer-toolbar select {
+  display: block;
+  width: 128px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 7px;
+  background: white;
+  margin-top: 3px;
+}
+.designer-actions,
+.designer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.designer-actions button {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 15px;
+}
+.designer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.diagram-pane,
+.inspector-pane {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  min-width: 0;
+  background: #fff;
+}
+.diagram-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.diagram-header strong {
+  font-size: 16px;
+}
+.protocol-graph {
+  padding: 10px;
+  min-height: 185px;
+  overflow: auto;
+  background: var(--paper);
+}
+.protocol-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 740px;
+}
+.protocol-graph .step-arrow {
+  cursor: pointer;
+  outline: none;
+}
+.protocol-graph .step-arrow .step-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+}
+.protocol-graph .step-arrow.selected .step-hit {
+  fill: var(--wash);
+  stroke: var(--ink);
+}
+.protocol-graph .step-arrow:hover .step-hit,
+.protocol-graph .step-arrow:focus .step-hit {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.protocol-graph .graph-role {
+  fill: #fff;
+  stroke: var(--hair);
+}
+.protocol-graph .graph-line {
+  stroke: var(--hair);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.2;
+}
+.protocol-graph .graph-message {
+  fill: var(--ink);
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.protocol-graph .graph-meta {
+  fill: var(--graphite);
+  font:
+    10px system-ui,
+    sans-serif;
+}
+.protocol-graph .graph-index {
+  fill: var(--graphite);
+  font:
+    600 10px system-ui,
+    sans-serif;
+}
+.diagram-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.diagram-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.legend-check {
+  background: var(--holds);
+}
+.legend-binding {
+  background: var(--unknown-tint);
+  border: 1px solid var(--unknown);
+}
+.legend-active {
+  background: var(--fails);
+}
+.inspector-pane {
+  padding: 14px;
+}
+.inspector-pane h3 {
+  font-size: 17px;
+  margin: 0 0 3px;
+}
+.inspector-pane .section-caption {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 2px 0 12px;
+}
+.editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.editor-fields label,
+.inventory-editor label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+}
+.editor-fields label.full,
+.inventory-editor label.full {
+  grid-column: 1/-1;
+}
+.editor-fields input:not([type='checkbox']),
+.editor-fields select,
+.editor-fields textarea,
+.inventory-editor input,
+.inventory-editor textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--hair);
+  background: #fff;
+  border-radius: 2px;
+  padding: 7px 8px;
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 400;
+}
+.editor-fields textarea,
+.inventory-editor textarea {
+  font: 15px/1.45 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.editor-fields label.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-weight: 500;
+}
+.editor-fields label.check input {
+  width: 15px;
+  height: 15px;
+  display: inline;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.inspector-divider {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 10px;
+  padding-top: 10px;
+}
+.inspector-divider h4 {
+  font-size: 15.5px;
+  margin: 0 0 3px;
+}
+.inspector-divider p {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0 0 8px;
+}
+.inventory-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.designer-notice {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 5px 0 10px;
+  min-height: 18px;
+}
+.designer-notice.failed {
+  color: var(--warn);
+  font-weight: 600;
+}
+.designer-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 12px 0 0;
+}
+.backend-scope {
+  font-size: 15px;
+  color: var(--muted);
+  padding: 10px 0 0;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+.backend-scope.unsupported {
+  color: var(--warn);
+}
+.atom-use {
+  font-size: 14.5px;
+  padding: 4px 8px;
+  min-height: 26px;
+}
+.source-raw-dirty .designer-grid {
+  opacity: 0.5;
+}
+.designer-toolbar label select:focus-visible,
+.editor-fields input:focus-visible,
+.editor-fields select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .designer-grid {
+    grid-template-columns: 1fr;
+  }
+  .diagram-pane,
+  .inspector-pane {
+    width: 100%;
+  }
+  .protocol-graph svg {
+    max-height: 650px;
+  }
+}
+@media (max-width: 480px) {
+  .designer-heading {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .designer-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .designer-actions button {
+    white-space: normal;
+  }
+  .designer-actions {
+    gap: 5px;
+  }
+  .editor-fields,
+  .inventory-editor {
+    grid-template-columns: 1fr;
+  }
+  .protocol-graph {
+    padding: 2px;
+  }
+  .diagram-header {
+    padding: 9px;
+  }
+  .inspector-pane {
+    padding: 12px;
+  }
+  .designer-footer button {
+    font-size: 15px;
+  }
+}
+
+.nta-diagram {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin: 12px 0;
+}
+.nta-diagram text {
+  font-size: 14.5px;
+}
+.nta-diagram path {
+  stroke-width: 1.4;
+}

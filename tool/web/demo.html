@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeSec-K | Guided demonstration</title>
+<meta name="timesec-version" content="{{version}}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+<header><div class="head-inner">
+<a class="brand" href="/demo">TimeSec-K<small>Knowledge-aware protocol verification</small></a>
+<nav aria-label="Application"><a href="/studio">Protocol Studio</a><a class="active" href="/demo" aria-current="page">Guided demo</a><a href="/timed-lab">Timed epistemic lab</a><a href="/">Full Workbench</a></nav>
+</div></header>
+<main>
+
+<section class="intro">
+<h1>Can the agents trust what they receive?</h1>
+<p class="subtitle">A guided demonstration of TimeSec-K in three experiments</p>
+<div class="intro-body">
+<p>BMC4TimeSec (AAMAS 2026) tracked which messages an agent possessed. TimeSec-K also asks what an agent can infer from local observations. Compare two receiver policies, explore why common knowledge fails, then choose a deadline and an age limit. The verifier computes every result locally.</p>
+<dl class="facts">
+<div><dt>Time</dt><dd>dense</dd></div>
+<div><dt>Knowledge</dt><dd>explicit, from local observations</dd></div>
+<div><dt>Engine</dt><dd>difference-bound matrices, offline</dd></div>
+</dl>
+</div>
+</section>
+
+<nav class="steps" aria-label="Demo experiments"><ol>
+<li><span>1</span><a href="#replay">Replay and repair</a><span>compare two receiver policies</span></li>
+<li><span>2</span><a href="#knowledge">Knowledge gap</a><span>explore the alternatives an agent cannot rule out</span></li>
+<li><span>3</span><a href="#timing">Timing synthesis</a><span>explore the exact parameter regions</span></li>
+</ol></nav>
+
+<section class="experiment" id="replay">
+<div class="section-title"><div>
+<h2><span class="secno">1</span>Repair a replay vulnerability</h2>
+<p>Three concurrent sessions, four messages per session. A captured ciphertext from another session can be delivered in session 3, step 2. Compare a shape-only check with a check of the session nonce.</p>
+</div><button id="runReplay" class="primary run">Run comparison</button></div>
+<div class="two-col">
+<div class="spec"><h3>Reference messages</h3>
+<ol class="narration">
+<li><span><var>A</var> → <var>B</var> :</span><span class="math">{<var>N</var>}<sub><var>K</var><sub><var>B</var></sub></sub></span></li>
+<li><span><var>B</var> → <var>A</var> :</span><span class="math">{<var>N</var>}<sub><var>K</var><sub><var>A</var></sub></sub></span></li>
+<li><span><var>A</var> → <var>B</var> :</span><span class="math">{<var>N</var>}<sub><var>K</var><sub><var>B</var></sub></sub></span></li>
+<li><span><var>B</var> → <var>A</var> :</span><span class="math">{<var>N</var>}<sub><var>K</var><sub><var>A</var></sub></sub></span></li>
+</ol>
+<small>Session-specific nonces <var>N</var>; explicit key ownership, finite intruder delivery alternatives.</small></div>
+<div class="spec"><h3>One policy change</h3>
+<dl><dt>Baseline</dt><dd>Accept ciphertext shape</dd><dt>Candidate</dt><dd>Check expected session nonce</dd><dt>Both</dt><dd>Deadline = 5, maximum nonce age = 5</dd></dl></div>
+</div>
+<p id="statusReplay" class="run-status" role="status" aria-live="polite">Ready. No results have been computed.</p>
+<div id="resultReplay" class="result" hidden></div>
+</section>
+
+<section class="experiment" id="knowledge">
+<div class="section-title"><div>
+<h2><span class="secno">2</span>Everyone knows. Is it common knowledge?</h2>
+<p>In the baseline protocol, let <var>p</var> mean “<var>A</var> has recorded the binding of Nonce#1 at session 3, step 2”. An existential query tests whether both agents know <var>p</var>, but it is not common knowledge.</p>
+</div><button id="runKnowledge" class="primary run">Verify knowledge gap</button></div>
+<div class="query">
+<span class="math" role="math" aria-label="EF of: everyone in A, B knows p, and p is not common knowledge among A, B"><span class="modal">EF</span><span class="paren">(</span><span class="modal">E<sub>{<var>A</var>,<var>B</var>}</sub></span><var>p</var><span class="op">∧</span><span class="neg">¬</span><span class="modal">C<sub>{<var>A</var>,<var>B</var>}</sub></span><var>p</var><span class="paren">)</span></span>
+<span class="note">Input syntax <code>EF(E[A,B](p76) &amp; ~C[A,B](p76))</code>, with atom p76 for <var>p</var>. Evaluated over all reachable worlds, with fixed local observations.</span>
+</div>
+<p id="statusKnowledge" class="run-status" role="status" aria-live="polite">Ready. No results have been computed.</p>
+<div id="resultKnowledge" class="result" hidden></div>
+</section>
+
+<section class="experiment" id="timing">
+<div class="section-title"><div>
+<h2><span class="secno">3</span>Can A tell which nonce was rejected?</h2>
+<p>In a separate two-session protocol, reciprocal replay is possible. Agent <var>A</var> checks both responses. Keep the first limits fixed (deadline 2, maximum age 1) and vary the second limits <var>d</var> and <var>f</var> between 0 and 5.</p>
+</div><button id="runTiming" class="primary run">Synthesize regions</button></div>
+<div class="spec goals"><h3>Required properties (both must hold)</h3>
+<ol>
+<li><span class="math" role="math" aria-label="EF(p34 &amp; p36)"><span class="modal">EF</span><span class="paren">(</span><var>p</var><sub>34</sub><span class="op">∧</span><var>p</var><sub>36</sub><span class="paren">)</span></span><span class="expect">must be <span class="tag sat">SAT</span></span><br>A single execution must allow both foreign nonces to be rejected for age.</li>
+<li><span class="math" role="math" aria-label="EF(p36 &amp; ~K[A](p36))"><span class="modal">EF</span><span class="paren">(</span><var>p</var><sub>36</sub><span class="op">∧</span><span class="neg">¬</span><span class="modal">K<sub><var>A</var></sub></span><var>p</var><sub>36</sub><span class="paren">)</span></span><span class="expect">must be <span class="tag unsat">UNSAT</span></span><br>Whenever <var>A</var> rejects the foreign nonce for age in session 2, <var>A</var> must know that the nonce was foreign. The formula looks for a counterexample.</li>
+</ol>
+<small>This is an epistemic design goal, not a general security or liveness guarantee.</small></div>
+<p id="statusTiming" class="run-status" role="status" aria-live="polite">Ready. No results have been computed.</p>
+<div id="resultTiming" class="result" hidden></div>
+<div id="pointPanel" hidden><h3>Inspect an exact point</h3>
+<p>Keep <var>d</var> = 3/2. Compare the first two points for knowledge and the last two for reachability. Which verdict do you expect to change?</p>
+<div class="point-presets">
+<button id="pointUncertain" class="secondary run"><var>f</var>&nbsp;=&nbsp;7/5</button>
+<button id="pointEqual" class="secondary run"><var>f</var>&nbsp;=&nbsp;3/2</button>
+<button id="pointBelow" class="secondary run"><var>f</var>&nbsp;=&nbsp;12/5</button>
+<button id="pointBoundary" class="secondary run"><var>f</var>&nbsp;=&nbsp;5/2</button>
+</div>
+<form id="pointForm"><label>Deadline <var>d</var> <input id="pointD" value="3/2" autocomplete="off" required></label><label>Maximum age <var>f</var> <input id="pointF" value="5/2" autocomplete="off" required></label><button id="runPoint" class="primary run" type="submit">Evaluate point</button></form>
+<p id="statusPoint" class="run-status" role="status" aria-live="polite">Use exact rational or decimal values.</p>
+<div id="resultPoint" class="result" hidden></div></div>
+</section>
+
+<section class="evidence"><div>
+<h2>Beyond the demonstration</h2>
+<p>Import your own Alice–Bob protocol and key policy, inspect execution and knowledge automata, construct formulas, or explore exact source-level witnesses and four- or five-parameter synthesis in the timed epistemic lab.</p>
+<p class="muted">SAT means an eligible reachable world satisfies a formula. UNSAT is scoped to the finite audited model. UNKNOWN is not a proof. This demo uses local observations without perfect recall; actual-age reports are idealised.</p>
+</div><div class="evidence-actions"><a class="link" href="/timed-lab#graphPanel">Open the protocol designer</a><a class="link" href="/timed-lab">Open the timed epistemic lab</a><a class="link" href="/">Open the full Workbench</a><button id="exportDemo" class="secondary" disabled>Export live evidence JSON</button></div>
+</section>
+
+<footer>Local demonstration: no cloud service is required, and every verdict shown is computed when a run button is pressed. TimeSec-K {{version}}.</footer>
+</main>
+<script src="/demo.js"></script>
+</body>
+</html>

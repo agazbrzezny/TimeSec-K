@@ -1,0 +1,95 @@
+--- efotran.cc
++++ efotran.cc
+@@ -83,6 +83,14 @@
+         throw std::runtime_error("--k-age-quantum requires --k-agent-map with | ages monitor@clock declarations");
+ }
+ 
++// Experimental named endpoint fragment: maximum syntactic nesting of K/Kbar.
++static int endpointModalDepth(const Node* n)
++{
++    if (!n) return 0;
++    return (n->getOp()==opKnow || n->getOp()==opPoss ? 1 : 0)
++        + std::max(endpointModalDepth(n->getLeft()),endpointModalDepth(n->getRight()));
++}
++
+ void EfoTransl::checkEfoFormula(string const& fileName)
+ {
+     const EfoForm* formula = model.getFormula();
+@@ -98,7 +106,10 @@
+     }
+     // A C2 unfolding requires three independent symbolic paths:
+     // one concrete root plus two quantifier-bound alternatives.
+-    LL = useKnowledge ? std::max(2, 1 + maximumCommonDepth(formula->getTree())) : 1;
++    const int modalDepth = endpointModalDepth(formula->getTree());
++    if (modalDepth>2 || (modalDepth>1 && k>12))
++        throw std::runtime_error("Experimental nested endpoint fragment: depth <= 2, native bound <= 12");
++    LL = useKnowledge ? std::max({2, 1 + maximumCommonDepth(formula->getTree()), 1 + modalDepth}) : 1;
+     Variables::init(LL, k, model.getNrOfComp(), false);
+     string fName = fileName + ".smt";
+     ofstream of;
+@@ -413,14 +424,37 @@
+             g = boundedCommon(node->getLeft(), node->getVarNr(), depth);
+             break;
+         }
+-        case opKnow: {
+-            if (pathNr != 0) throw std::runtime_error("Nested K is unsupported");
+-            g = boundedKnowledge(node->getLeft(), node->getVarNr(), depth);
+-            break;
+-        }
++        case opKnow:
+         case opPoss: {
+-            if (pathNr != 0) throw std::runtime_error("Nested epistemic operator is unsupported");
+-            g = boundedPossibility(node->getLeft(), node->getVarNr(), depth);
++            // Legacy non-nested queries keep their original translation.
++            if (pathNr==0 && !hasK(node->getLeft())) {
++                g = op==opKnow ? boundedKnowledge(node->getLeft(),node->getVarNr(),depth)
++                               : boundedPossibility(node->getLeft(),node->getVarNr(),depth);
++                break;
++            }
++            // All initial prefixes of length <= k; lexical path slots per modal level.
++            const int observer=node->getVarNr(), next=pathNr+1;
++            if (observer>=0 || next>=LL || alignedHistory || localRecall || timedKnowledge || !agentEventAges.empty())
++                throw std::runtime_error("Nested K/Kbar requires named, clock-hidden endpoint observations");
++            vector<string> clauses;
++            // An odd prefix ends with time passage, which preserves every location.
++            // With hidden clocks and endpoint-only observations it has exactly the
++            // same atoms and modal truth as its preceding even prefix. The latter
++            // is itself in the bounded universe. This is exact, not depth truncation.
++            for (int alt=0;alt<=k;alt+=2) {
++                const string premise=smtAnd({prefixAt(next,alt),namedAgentObservationAt(observer,pathNr,depth,next,alt)});
++                const string phi=transl(node->getLeft(),alt,next).getBf();
++                if (op==opKnow)
++                    clauses.push_back("(forall ("+bindersAt(next,alt)+") (=> "+premise+" "+phi+"))");
++                else
++                    clauses.push_back("(exists ("+bindersAt(next,alt)+") "+smtAnd({premise,phi})+")");
++            }
++            if (op==opKnow) g=BoolForm(smtAnd(clauses));
++            else {
++                string disj="(or";
++                for (const auto& c:clauses) disj+=" "+c;
++                g=BoolForm(disj+")");
++            }
+             break;
+         }
+         default: {
+@@ -530,7 +564,7 @@
+ {
+     if (!node) return;
+     if (node->getOp() == opCommon) {
+-        if (insideK) throw std::runtime_error("Nested C-depth is unsupported");
++        if (insideK || hasK(node->getLeft())) throw std::runtime_error("Nested C-depth is unsupported");
+         if (node->getVarNr() < 1 || node->getVarNr() > 2)
+             throw std::runtime_error("C-depth supported at one/two epistemic links only");
+         if (agentComponents.find(-1)==agentComponents.end() ||
+@@ -542,8 +576,10 @@
+         return;
+     }
+     if (node->getOp() == opKnow || node->getOp() == opPoss) {
+-        if (insideK) throw std::runtime_error("Nested K is not supported");
+         int observer = node->getVarNr();
++        if ((insideK || hasK(node->getLeft())) &&
++            (observer>=0 || alignedHistory || localRecall || timedKnowledge || !agentEventAges.empty()))
++            throw std::runtime_error("Nested K/Kbar requires named, clock-hidden endpoint observations");
+         if (observer >= model.getNrOfComp() ||
+             (observer < 0 && agentComponents.find(observer) == agentComponents.end()))
+             throw std::runtime_error("K observer outside range or missing from --k-agent-map");
