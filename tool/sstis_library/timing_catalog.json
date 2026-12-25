@@ -1,0 +1,663 @@
+{
+  "models": {
+    "sstis_timing_control": {
+      "id": "sstis_timing_control",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP · LF9 freshness outcomes (control)",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "e93e559aab47c0c10a892e23f1b57e1ee069575c11c04c2d55bfc2dcb29464aa",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 44,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 8,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Bounded split-step delivery-outcome model; receipt monitors are not trust or authentication; endpoint observation ownership checked structurally, not a local-state adequacy proof.",
+      "source_warning": "Experimental lifetime 9 for both nonces. Status denotes the local modeled freshness decision only, not cryptographic authentication.",
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 13,
+          "fail_label": 14,
+          "monitor_component": 28,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p68",
+          "accepted_atom": "p69",
+          "rejected_atom": "p70"
+        },
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 0,
+          "source_location": 5,
+          "good_label": 15,
+          "fail_label": 16,
+          "monitor_component": 29,
+          "guard": {
+            "clock": "x4",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 3,
+          "pending_atom": "p71",
+          "accepted_atom": "p72",
+          "rejected_atom": "p73"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 17,
+          "fail_label": 18,
+          "monitor_component": 30,
+          "guard": {
+            "clock": "x3",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 5,
+          "pending_atom": "p74",
+          "accepted_atom": "p75",
+          "rejected_atom": "p76"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 1,
+          "source_location": 5,
+          "good_label": 19,
+          "fail_label": 20,
+          "monitor_component": 31,
+          "guard": {
+            "clock": "x5",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 6,
+          "pending_atom": "p77",
+          "accepted_atom": "p78",
+          "rejected_atom": "p79"
+        }
+      ],
+      "scenario_target": null,
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 42,
+        "event_monitors": 12,
+        "outcome_monitors": 4,
+        "scope": "Ownership and passive-monitor structure verified; not full protocol local-state or perfect-recall adequacy."
+      },
+      "derived_scenario": true,
+      "roles": [
+        "A",
+        "B"
+      ],
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "import_settings": {
+        "sessions": 2,
+        "bound": 8,
+        "lifetimes": {
+          "RND_A": 9,
+          "RND_B": 9
+        },
+        "delays": {},
+        "session_vars": "",
+        "scenario": "honest",
+        "outcome_observers": true,
+        "compile_stale": false
+      }
+    },
+    "sstis_timing_stale_a": {
+      "id": "sstis_timing_stale_a",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP · stale A challenge at step 2",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "219faf44b24de3ff239438206119fd78ad13f662dacf7abf271189134fc1c615",
+      "sessions": 2,
+      "run": "stale_rnd_a_delivery",
+      "steps": 3,
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 44,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 8,
+      "predicate": "p70",
+      "predicate_meaning": "Selected delivery is rejected by its declared freshness check; not a successful attack.",
+      "limitations": "Bounded split-step delivery-outcome model; receipt monitors are not trust or authentication; endpoint observation ownership checked structurally, not a local-state adequacy proof.",
+      "source_warning": "Experimental lifetime 9 for both nonces. Status denotes the local modeled freshness decision only, not cryptographic authentication.",
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 13,
+          "fail_label": 14,
+          "monitor_component": 28,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p68",
+          "accepted_atom": "p69",
+          "rejected_atom": "p70"
+        },
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 0,
+          "source_location": 5,
+          "good_label": 15,
+          "fail_label": 16,
+          "monitor_component": 29,
+          "guard": {
+            "clock": "x4",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 3,
+          "pending_atom": "p71",
+          "accepted_atom": "p72",
+          "rejected_atom": "p73"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 17,
+          "fail_label": 18,
+          "monitor_component": 30,
+          "guard": {
+            "clock": "x3",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 5,
+          "pending_atom": "p74",
+          "accepted_atom": "p75",
+          "rejected_atom": "p76"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 1,
+          "source_location": 5,
+          "good_label": 19,
+          "fail_label": 20,
+          "monitor_component": 31,
+          "guard": {
+            "clock": "x5",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 6,
+          "pending_atom": "p77",
+          "accepted_atom": "p78",
+          "rejected_atom": "p79"
+        }
+      ],
+      "scenario_target": {
+        "session": 1,
+        "step": 2,
+        "term": "RND_A#1",
+        "lifetime": 9,
+        "source_constraint": "stale(RND_A)",
+        "restriction": "age >= lifetime + 1 (integer threshold from original JSON converter; not all dense-time expiry values)",
+        "run": "r1",
+        "clock": "x2",
+        "original_label": 2,
+        "execution_component": 0,
+        "receiver": "A",
+        "sender": "B",
+        "constraint": "x2 >= 10",
+        "generation_label": 7,
+        "normal_location": 4,
+        "fail_location": 7,
+        "source_component": 0,
+        "source_location": 3,
+        "good_label": 13,
+        "fail_label": 14,
+        "monitor_component": 28,
+        "guard": {
+          "clock": "x2",
+          "good_operator": "<=",
+          "threshold": 9,
+          "bad_operator": ">"
+        },
+        "pending_atom": "p68",
+        "accepted_atom": "p69",
+        "rejected_atom": "p70"
+      },
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 42,
+        "event_monitors": 12,
+        "outcome_monitors": 4,
+        "scope": "Ownership and passive-monitor structure verified; not full protocol local-state or perfect-recall adequacy."
+      },
+      "derived_scenario": true,
+      "roles": [
+        "A",
+        "B"
+      ],
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "import_settings": {
+        "sessions": 2,
+        "bound": 8,
+        "lifetimes": {
+          "RND_A": 9,
+          "RND_B": 9
+        },
+        "delays": {},
+        "session_vars": "",
+        "scenario": "stale_rnd_a_delivery",
+        "outcome_observers": true,
+        "compile_stale": true
+      }
+    },
+    "sstis_timing_stale_b": {
+      "id": "sstis_timing_stale_b",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP · stale B challenge at step 3",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "45d4a84e8ee44d960c5e318dfcaa26c9db950a16a67cecc331ece41464b9b0fd",
+      "sessions": 2,
+      "run": "stale_rnd_b_delivery",
+      "steps": 3,
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 44,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 12,
+      "predicate": "p73",
+      "predicate_meaning": "Selected delivery is rejected by its declared freshness check; not a successful attack.",
+      "limitations": "Bounded split-step delivery-outcome model; receipt monitors are not trust or authentication; endpoint observation ownership checked structurally, not a local-state adequacy proof.",
+      "source_warning": "Experimental lifetime 9 for both nonces. Status denotes the local modeled freshness decision only, not cryptographic authentication.",
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 13,
+          "fail_label": 14,
+          "monitor_component": 28,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p68",
+          "accepted_atom": "p69",
+          "rejected_atom": "p70"
+        },
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 0,
+          "source_location": 5,
+          "good_label": 15,
+          "fail_label": 16,
+          "monitor_component": 29,
+          "guard": {
+            "clock": "x4",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 3,
+          "pending_atom": "p71",
+          "accepted_atom": "p72",
+          "rejected_atom": "p73"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 17,
+          "fail_label": 18,
+          "monitor_component": 30,
+          "guard": {
+            "clock": "x3",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 5,
+          "pending_atom": "p74",
+          "accepted_atom": "p75",
+          "rejected_atom": "p76"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 3,
+          "sender": "A",
+          "receiver": "B",
+          "source_component": 1,
+          "source_location": 5,
+          "good_label": 19,
+          "fail_label": 20,
+          "monitor_component": 31,
+          "guard": {
+            "clock": "x5",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 6,
+          "pending_atom": "p77",
+          "accepted_atom": "p78",
+          "rejected_atom": "p79"
+        }
+      ],
+      "scenario_target": {
+        "session": 1,
+        "step": 3,
+        "term": "RND_B#1",
+        "lifetime": 9,
+        "source_constraint": "stale(RND_B)",
+        "restriction": "age >= lifetime + 1 (integer threshold from original JSON converter; not all dense-time expiry values)",
+        "run": "r1",
+        "clock": "x4",
+        "original_label": 3,
+        "execution_component": 0,
+        "receiver": "B",
+        "sender": "A",
+        "constraint": "x4 >= 10",
+        "generation_label": 8,
+        "normal_location": 6,
+        "fail_location": 7,
+        "source_component": 0,
+        "source_location": 5,
+        "good_label": 15,
+        "fail_label": 16,
+        "monitor_component": 29,
+        "guard": {
+          "clock": "x4",
+          "good_operator": "<=",
+          "threshold": 9,
+          "bad_operator": ">"
+        },
+        "pending_atom": "p71",
+        "accepted_atom": "p72",
+        "rejected_atom": "p73"
+      },
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 42,
+        "event_monitors": 12,
+        "outcome_monitors": 4,
+        "scope": "Ownership and passive-monitor structure verified; not full protocol local-state or perfect-recall adequacy."
+      },
+      "derived_scenario": true,
+      "roles": [
+        "A",
+        "B"
+      ],
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "import_settings": {
+        "sessions": 2,
+        "bound": 12,
+        "lifetimes": {
+          "RND_A": 9,
+          "RND_B": 9
+        },
+        "delays": {},
+        "session_vars": "",
+        "scenario": "stale_rnd_b_delivery",
+        "outcome_observers": true,
+        "compile_stale": true
+      }
+    }
+  }
+}

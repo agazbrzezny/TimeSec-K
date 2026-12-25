@@ -1,0 +1,541 @@
+{
+  "models": {
+    "sstis_replay_honest": {
+      "id": "sstis_replay_honest",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP prefix \u00b7 Honest response control",
+      "ab": "models/sstis_replay_honest/protocol.ab",
+      "interpretations": "models/sstis_replay_honest/interpretations.json",
+      "source_sha256": {
+        "ab": "eefc9db05aa869617d3b4cfdc4ffdc9cfb0df474168e12165375df831dc59a85",
+        "json": "32c2b7987b7cd60fb81e70b242a23942d7a8af5da0657e2237992bbbe607abbd"
+      },
+      "model_sha256": "da59d5ae14fad022b0b69d37cda9aeeba6c271b4e749f66c8243ce7a0bdad281",
+      "sessions": 2,
+      "run": "controlled_honest",
+      "steps": 2,
+      "scenario_count": 1,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 34,
+      "clocks": 14,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 16,
+      "predicate": "p75",
+      "predicate_meaning": "Objective response-policy predicate, not full protocol authentication.",
+      "limitations": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+      "source_warning": "Controlled response-prefix experiment; opaque replay only. Original SSTIS replacement scenarios remain source-only. Lifetime 9 and session-bound key material are explicit experiment assumptions.",
+      "roles": [
+        "A",
+        "B"
+      ],
+      "derived_scenario": true,
+      "replay_experiment": {
+        "mode": "honest",
+        "scope": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+        "receiver": "A",
+        "capture_session": 1,
+        "target_session": 2,
+        "step": 2,
+        "source_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+        "actual_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+        "expected_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+        "actual_challenge": "RND_A#2",
+        "expected_challenge": "RND_A#2",
+        "challenge_matches": true,
+        "lifetime": 9,
+        "gate": null,
+        "decision_component": 32,
+        "good_label": 11,
+        "fail_label": 12,
+        "policy": "freshness_only",
+        "properties": {
+          "pending_atom": "p74",
+          "matched_accept_atom": "p75",
+          "mismatched_accept_atom": "p76",
+          "stale_reject_atom": "p77",
+          "binding_reject_atom": "p78",
+          "freshness_pass_atom": "p56",
+          "freshness_reject_atom": "p57"
+        },
+        "local_decision_component": 33,
+        "local_decision_properties": {
+          "pending_atom": "p79",
+          "accept_atom": "p80",
+          "stale_reject_atom": "p81",
+          "binding_reject_atom": "p82"
+        },
+        "observation_scope": "Global response-policy and replay-store monitors are excluded from A/B observation maps. A role_status observes only its local decision, not an oracle of the objectively matching session.",
+        "unreachable_decision_locations": [
+          2,
+          4
+        ],
+        "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+        "source_scenarios_not_compiled": [
+          "replay_step2_sid1_to_sid2_prompt",
+          "replay_step2_sid1_to_sid2_stale"
+        ]
+      },
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 9,
+          "fail_label": 10,
+          "monitor_component": 22,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p52",
+          "accepted_atom": "p53",
+          "rejected_atom": "p54"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 11,
+          "fail_label": 12,
+          "monitor_component": 23,
+          "guard": {
+            "clock": "x3",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 4,
+          "pending_atom": "p55",
+          "accepted_atom": "p56",
+          "rejected_atom": "p57"
+        }
+      ],
+      "scenario_target": null,
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 30,
+        "event_monitors": 8,
+        "outcome_monitors": 2,
+        "scope": "Existing ownership checks plus A-owned local accept/reject decision only; global challenge-match and intruder-store monitors hidden from A/B. Not full local state or perfect recall."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    },
+    "sstis_replay_weak": {
+      "id": "sstis_replay_weak",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP prefix \u00b7 Opaque cross-session replay \u00b7 freshness only",
+      "ab": "models/sstis_replay_weak/protocol.ab",
+      "interpretations": "models/sstis_replay_weak/interpretations.json",
+      "source_sha256": {
+        "ab": "eefc9db05aa869617d3b4cfdc4ffdc9cfb0df474168e12165375df831dc59a85",
+        "json": "05e33e941c3ee557359c28205abf28b44fbe5d64e3b4ea056db122215bdf76b2"
+      },
+      "model_sha256": "be6cbcf378a468e81ca78a0ed98e6e729ddef817ab96bca811fc1e8f9252f0e8",
+      "sessions": 2,
+      "run": "controlled_weak",
+      "steps": 2,
+      "scenario_count": 1,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 31,
+      "clocks": 13,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 16,
+      "predicate": "p70",
+      "predicate_meaning": "Objective response-policy predicate, not full protocol authentication.",
+      "limitations": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+      "source_warning": "Controlled response-prefix experiment; opaque replay only. Original SSTIS replacement scenarios remain source-only. Lifetime 9 and session-bound key material are explicit experiment assumptions.",
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "derived_scenario": true,
+      "replay_experiment": {
+        "mode": "weak",
+        "scope": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+        "receiver": "A",
+        "capture_session": 1,
+        "target_session": 2,
+        "step": 2,
+        "source_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+        "actual_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+        "expected_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+        "actual_challenge": "RND_A#1",
+        "expected_challenge": "RND_A#2",
+        "challenge_matches": false,
+        "lifetime": 9,
+        "gate": {
+          "component": 18,
+          "capture_label": 6,
+          "replay_label": 8,
+          "stored_atom": "p45"
+        },
+        "decision_component": 29,
+        "good_label": 11,
+        "fail_label": 12,
+        "policy": "freshness_only",
+        "properties": {
+          "pending_atom": "p68",
+          "matched_accept_atom": "p69",
+          "mismatched_accept_atom": "p70",
+          "stale_reject_atom": "p71",
+          "binding_reject_atom": "p72",
+          "freshness_pass_atom": "p50",
+          "freshness_reject_atom": "p51"
+        },
+        "local_decision_component": 30,
+        "local_decision_properties": {
+          "pending_atom": "p73",
+          "accept_atom": "p74",
+          "stale_reject_atom": "p75",
+          "binding_reject_atom": "p76"
+        },
+        "observation_scope": "Global response-policy and replay-store monitors are excluded from A/B observation maps. A role_status observes only its local decision, not an oracle of the objectively matching session.",
+        "unreachable_decision_locations": [
+          1,
+          4
+        ],
+        "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+        "source_scenarios_not_compiled": [
+          "replay_step2_sid1_to_sid2_prompt",
+          "replay_step2_sid1_to_sid2_stale"
+        ]
+      },
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 9,
+          "fail_label": 10,
+          "monitor_component": 19,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p46",
+          "accepted_atom": "p47",
+          "rejected_atom": "p48"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "I",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 11,
+          "fail_label": 12,
+          "monitor_component": 20,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 4,
+          "pending_atom": "p49",
+          "accepted_atom": "p50",
+          "rejected_atom": "p51"
+        }
+      ],
+      "scenario_target": null,
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 26,
+        "event_monitors": 8,
+        "outcome_monitors": 2,
+        "scope": "Existing ownership checks plus A-owned local accept/reject decision only; global challenge-match and intruder-store monitors hidden from A/B. Not full local state or perfect recall."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    },
+    "sstis_replay_binding": {
+      "id": "sstis_replay_binding",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP prefix \u00b7 Opaque cross-session replay \u00b7 freshness + binding",
+      "ab": "models/sstis_replay_binding/protocol.ab",
+      "interpretations": "models/sstis_replay_binding/interpretations.json",
+      "source_sha256": {
+        "ab": "eefc9db05aa869617d3b4cfdc4ffdc9cfb0df474168e12165375df831dc59a85",
+        "json": "214b389f689e043c39ae7528bdf92db1fedee438399f439be28e0d2d4983208d"
+      },
+      "model_sha256": "60a792d559edef325adfa157257e50da71d07fbc2d9ad5167465eab0a0167b43",
+      "sessions": 2,
+      "run": "controlled_binding",
+      "steps": 2,
+      "scenario_count": 1,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 31,
+      "clocks": 13,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages",
+        "role_status"
+      ],
+      "bound": 16,
+      "predicate": "p72",
+      "predicate_meaning": "Objective response-policy predicate, not full protocol authentication.",
+      "limitations": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+      "source_warning": "Controlled response-prefix experiment; opaque replay only. Original SSTIS replacement scenarios remain source-only. Lifetime 9 and session-bound key material are explicit experiment assumptions.",
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "derived_scenario": true,
+      "replay_experiment": {
+        "mode": "binding",
+        "scope": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+        "receiver": "A",
+        "capture_session": 1,
+        "target_session": 2,
+        "step": 2,
+        "source_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+        "actual_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+        "expected_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+        "actual_challenge": "RND_A#1",
+        "expected_challenge": "RND_A#2",
+        "challenge_matches": false,
+        "lifetime": 9,
+        "gate": {
+          "component": 18,
+          "capture_label": 6,
+          "replay_label": 8,
+          "stored_atom": "p45"
+        },
+        "decision_component": 29,
+        "good_label": 11,
+        "fail_label": 12,
+        "policy": "freshness_and_challenge_binding",
+        "properties": {
+          "pending_atom": "p68",
+          "matched_accept_atom": "p69",
+          "mismatched_accept_atom": "p70",
+          "stale_reject_atom": "p71",
+          "binding_reject_atom": "p72",
+          "freshness_pass_atom": "p50",
+          "freshness_reject_atom": "p51"
+        },
+        "local_decision_component": 30,
+        "local_decision_properties": {
+          "pending_atom": "p73",
+          "accept_atom": "p74",
+          "stale_reject_atom": "p75",
+          "binding_reject_atom": "p76"
+        },
+        "observation_scope": "Global response-policy and replay-store monitors are excluded from A/B observation maps. A role_status observes only its local decision, not an oracle of the objectively matching session.",
+        "unreachable_decision_locations": [
+          1,
+          2
+        ],
+        "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+        "source_scenarios_not_compiled": [
+          "replay_step2_sid1_to_sid2_prompt",
+          "replay_step2_sid1_to_sid2_stale"
+        ]
+      },
+      "outcomes": [
+        {
+          "run": "r1",
+          "session": 1,
+          "step": 2,
+          "sender": "B",
+          "receiver": "A",
+          "source_component": 0,
+          "source_location": 3,
+          "good_label": 9,
+          "fail_label": 10,
+          "monitor_component": 19,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 2,
+          "pending_atom": "p46",
+          "accepted_atom": "p47",
+          "rejected_atom": "p48"
+        },
+        {
+          "run": "r2",
+          "session": 2,
+          "step": 2,
+          "sender": "I",
+          "receiver": "A",
+          "source_component": 1,
+          "source_location": 3,
+          "good_label": 11,
+          "fail_label": 12,
+          "monitor_component": 20,
+          "guard": {
+            "clock": "x2",
+            "good_operator": "<=",
+            "threshold": 9,
+            "bad_operator": ">"
+          },
+          "original_label": 4,
+          "pending_atom": "p49",
+          "accepted_atom": "p50",
+          "rejected_atom": "p51"
+        }
+      ],
+      "scenario_target": null,
+      "observation_audit": {
+        "checked": true,
+        "owned_components": 26,
+        "event_monitors": 8,
+        "outcome_monitors": 2,
+        "scope": "Existing ownership checks plus A-owned local accept/reject decision only; global challenge-match and intruder-store monitors hidden from A/B. Not full local state or perfect recall."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    }
+  }
+}

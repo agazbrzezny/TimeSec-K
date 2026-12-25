@@ -1,0 +1,4539 @@
+{
+  "models": {
+    "sstis_kpp_nspkt_lowe_two_serial": {
+      "id": "sstis_kpp_nspkt_lowe_two_serial",
+      "source_protocol": "nspkt_lowe",
+      "label": "NSPKT-Lowe - honest schedule - 2 sessions - singleton actions - protected keys",
+      "ab": "source_benchmarks/nspkt_lowe/nspk_lowe_timed.ab",
+      "interpretations": "source_benchmarks/nspkt_lowe/nspk_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ee895def6df1d97c9c5a72e97585f773ad2b87fadc7de131bf6719754949ca24",
+        "json": "e1f3e5da1b0bfb3a4cc2c31c8253bc6513f07dc5f364fdcb16ceeadf65b5f98e"
+      },
+      "model_sha256": "f2a3f0b963056ef08002b898b94e535b1a3e1b3f4b58548c053c8d1f99ff0c46",
+      "sessions": 2,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 24,
+      "predicate": "p71",
+      "predicate_meaning": "Intruder can derive Tb#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_serial",
+        "properties": {
+          "A:<Ka,Ta#1|Tb#1|B>": "p16",
+          "A:<Ka,Ta#2|Tb#2|B>": "p17",
+          "A:<Kb,Ta#1|A>": "p18",
+          "A:<Kb,Ta#2|A>": "p19",
+          "A:<Kb,Tb#1>": "p20",
+          "A:<Kb,Tb#2>": "p21",
+          "A:Ta#1": "p22",
+          "A:Ta#2": "p23",
+          "A:Tb#1": "p24",
+          "A:Tb#2": "p25",
+          "B:<Ka,Ta#1|Tb#1|B>": "p36",
+          "B:<Ka,Ta#2|Tb#2|B>": "p37",
+          "B:<Kb,Ta#1|A>": "p38",
+          "B:<Kb,Ta#2|A>": "p39",
+          "B:<Kb,Tb#1>": "p40",
+          "B:<Kb,Tb#2>": "p41",
+          "B:Ta#1": "p42",
+          "B:Ta#2": "p43",
+          "B:Tb#1": "p44",
+          "B:Tb#2": "p45",
+          "I:<Ka,Ta#1|Tb#1|B>": "p63",
+          "I:<Ka,Ta#2|Tb#2|B>": "p64",
+          "I:<Kb,Ta#1|A>": "p65",
+          "I:<Kb,Ta#2|A>": "p66",
+          "I:<Kb,Tb#1>": "p67",
+          "I:<Kb,Tb#2>": "p68",
+          "I:Ta#1": "p69",
+          "I:Ta#2": "p70",
+          "I:Tb#1": "p71",
+          "I:Tb#2": "p72"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          "inverses": {
+            "Ka": "Ka-",
+            "Ka-": "Ka",
+            "Kb": "Kb-",
+            "Kb-": "Kb"
+          },
+          "initial": {
+            "A": [
+              "Ka-"
+            ],
+            "B": [
+              "Kb-"
+            ],
+            "I": []
+          },
+          "extra_generation": {},
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ]
+        },
+        "component_counts": {
+          "A": 9,
+          "B": 16,
+          "I": 64
+        },
+        "secret": "Tb#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "fe3cf0b3e123f19bdaffc2318335ce205e0ad7060b9d0362fefef3422cda3f0c",
+        "model_protoc_sha256": "fe3cf0b3e123f19bdaffc2318335ce205e0ad7060b9d0362fefef3422cda3f0c",
+        "metadata_sha256": "214b801025a87fda637e3326c5e28d78867a7a73f9b423ad45a82a7c2a3ba2ff",
+        "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      }
+    },
+    "sstis_kpp_nspkt_lowe_two_joint": {
+      "id": "sstis_kpp_nspkt_lowe_two_joint",
+      "source_protocol": "nspkt_lowe",
+      "label": "NSPKT-Lowe - honest schedule - 2 sessions - joint-step TIS - protected keys",
+      "ab": "source_benchmarks/nspkt_lowe/nspk_lowe_timed.ab",
+      "interpretations": "source_benchmarks/nspkt_lowe/nspk_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ee895def6df1d97c9c5a72e97585f773ad2b87fadc7de131bf6719754949ca24",
+        "json": "e1f3e5da1b0bfb3a4cc2c31c8253bc6513f07dc5f364fdcb16ceeadf65b5f98e"
+      },
+      "model_sha256": "711ec2c65aa2375d00521d3d63e5e147542b4f136dca4e4aedfe0197fb41b9fa",
+      "sessions": 2,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 6,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p71",
+      "predicate_meaning": "Intruder can derive Tb#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_joint",
+        "properties": {
+          "A:<Ka,Ta#1|Tb#1|B>": "p16",
+          "A:<Ka,Ta#2|Tb#2|B>": "p17",
+          "A:<Kb,Ta#1|A>": "p18",
+          "A:<Kb,Ta#2|A>": "p19",
+          "A:<Kb,Tb#1>": "p20",
+          "A:<Kb,Tb#2>": "p21",
+          "A:Ta#1": "p22",
+          "A:Ta#2": "p23",
+          "A:Tb#1": "p24",
+          "A:Tb#2": "p25",
+          "B:<Ka,Ta#1|Tb#1|B>": "p36",
+          "B:<Ka,Ta#2|Tb#2|B>": "p37",
+          "B:<Kb,Ta#1|A>": "p38",
+          "B:<Kb,Ta#2|A>": "p39",
+          "B:<Kb,Tb#1>": "p40",
+          "B:<Kb,Tb#2>": "p41",
+          "B:Ta#1": "p42",
+          "B:Ta#2": "p43",
+          "B:Tb#1": "p44",
+          "B:Tb#2": "p45",
+          "I:<Ka,Ta#1|Tb#1|B>": "p63",
+          "I:<Ka,Ta#2|Tb#2|B>": "p64",
+          "I:<Kb,Ta#1|A>": "p65",
+          "I:<Kb,Ta#2|A>": "p66",
+          "I:<Kb,Tb#1>": "p67",
+          "I:<Kb,Tb#2>": "p68",
+          "I:Ta#1": "p69",
+          "I:Ta#2": "p70",
+          "I:Tb#1": "p71",
+          "I:Tb#2": "p72"
+        },
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          "inverses": {
+            "Ka": "Ka-",
+            "Ka-": "Ka",
+            "Kb": "Kb-",
+            "Kb-": "Kb"
+          },
+          "initial": {
+            "A": [
+              "Ka-"
+            ],
+            "B": [
+              "Kb-"
+            ],
+            "I": []
+          },
+          "extra_generation": {},
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ]
+        },
+        "component_counts": {
+          "A": 9,
+          "B": 16,
+          "I": 64
+        },
+        "secret": "Tb#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "fe3cf0b3e123f19bdaffc2318335ce205e0ad7060b9d0362fefef3422cda3f0c",
+        "model_protoc_sha256": "fe3cf0b3e123f19bdaffc2318335ce205e0ad7060b9d0362fefef3422cda3f0c",
+        "metadata_sha256": "8a9b7ff98550df16c19b5e6f6b1f3aea99b7ce073cbc3734610d47eed1c715bd",
+        "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof. Joint selector belongs to the environment, excluded from every agent map."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "joint_experiment": {
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "scheduler_component": 5,
+        "scheduler_atom": "p139",
+        "bundles": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            1,
+            4
+          ],
+          "14": [
+            1,
+            5
+          ],
+          "15": [
+            1,
+            6
+          ],
+          "16": [
+            1,
+            10
+          ],
+          "17": [
+            1,
+            11
+          ],
+          "18": [
+            1,
+            12
+          ],
+          "19": [
+            2,
+            4
+          ],
+          "20": [
+            2,
+            5
+          ],
+          "21": [
+            2,
+            6
+          ],
+          "22": [
+            2,
+            10
+          ],
+          "23": [
+            2,
+            11
+          ],
+          "24": [
+            2,
+            12
+          ],
+          "25": [
+            3,
+            4
+          ],
+          "26": [
+            3,
+            5
+          ],
+          "27": [
+            3,
+            6
+          ],
+          "28": [
+            3,
+            10
+          ],
+          "29": [
+            3,
+            11
+          ],
+          "30": [
+            3,
+            12
+          ],
+          "31": [
+            4,
+            7
+          ],
+          "32": [
+            4,
+            8
+          ],
+          "33": [
+            4,
+            9
+          ],
+          "34": [
+            5,
+            7
+          ],
+          "35": [
+            5,
+            8
+          ],
+          "36": [
+            5,
+            9
+          ],
+          "37": [
+            6,
+            7
+          ],
+          "38": [
+            6,
+            8
+          ],
+          "39": [
+            6,
+            9
+          ],
+          "40": [
+            7,
+            10
+          ],
+          "41": [
+            7,
+            11
+          ],
+          "42": [
+            7,
+            12
+          ],
+          "43": [
+            8,
+            10
+          ],
+          "44": [
+            8,
+            11
+          ],
+          "45": [
+            8,
+            12
+          ],
+          "46": [
+            9,
+            10
+          ],
+          "47": [
+            9,
+            11
+          ],
+          "48": [
+            9,
+            12
+          ]
+        },
+        "multi_event_bundles": 36,
+        "added_transitions": {
+          "0": 48,
+          "1": 48,
+          "2": 175,
+          "3": 340,
+          "4": 1728
+        },
+        "permanently_blocked_by_agent": {
+          "A": [],
+          "B": [],
+          "I": []
+        },
+        "source_nta_sha256": "f2a3f0b963056ef08002b898b94e535b1a3e1b3f4b58548c053c8d1f99ff0c46",
+        "allowed_engines": [
+          "tis",
+          "sstis"
+        ]
+      }
+    },
+    "sstis_kpp_nspkt_lowe_disclosed": {
+      "id": "sstis_kpp_nspkt_lowe_disclosed",
+      "source_protocol": "nspkt_lowe",
+      "label": "NSPKT-Lowe - honest schedule - 1 session - singleton actions - key disclosure",
+      "ab": "source_benchmarks/nspkt_lowe/nspk_lowe_timed.ab",
+      "interpretations": "source_benchmarks/nspkt_lowe/nspk_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ee895def6df1d97c9c5a72e97585f773ad2b87fadc7de131bf6719754949ca24",
+        "json": "e1f3e5da1b0bfb3a4cc2c31c8253bc6513f07dc5f364fdcb16ceeadf65b5f98e"
+      },
+      "model_sha256": "9697b414e3a3896896defc38a70aa128e6d2fb5c3d40f9a255db05aeaa078b24",
+      "sessions": 1,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 4,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p31",
+      "predicate_meaning": "Intruder can derive Tb#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. I initially knows Ka- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "disclosed",
+        "properties": {
+          "A:<Ka,Ta#1|Tb#1|B>": "p8",
+          "A:<Kb,Ta#1|A>": "p9",
+          "A:<Kb,Tb#1>": "p10",
+          "A:Ta#1": "p11",
+          "A:Tb#1": "p12",
+          "B:<Ka,Ta#1|Tb#1|B>": "p17",
+          "B:<Kb,Ta#1|A>": "p18",
+          "B:<Kb,Tb#1>": "p19",
+          "B:Ta#1": "p20",
+          "B:Tb#1": "p21",
+          "I:<Ka,Ta#1|Tb#1|B>": "p27",
+          "I:<Kb,Ta#1|A>": "p28",
+          "I:<Kb,Tb#1>": "p29",
+          "I:Ta#1": "p30",
+          "I:Tb#1": "p31"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. I initially knows Ka- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          "inverses": {
+            "Ka": "Ka-",
+            "Ka-": "Ka",
+            "Kb": "Kb-",
+            "Kb-": "Kb"
+          },
+          "initial": {
+            "A": [
+              "Ka-"
+            ],
+            "B": [
+              "Kb-"
+            ],
+            "I": [
+              "Ka-"
+            ]
+          },
+          "extra_generation": {},
+          "description": "Explicit initial key ownership. I initially knows Ka- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ]
+        },
+        "component_counts": {
+          "A": 3,
+          "B": 4,
+          "I": 5
+        },
+        "secret": "Tb#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "15df15a77bd5e8b4925c20a3abf16974667063ea30364426c35501902a4919c5",
+        "model_protoc_sha256": "15df15a77bd5e8b4925c20a3abf16974667063ea30364426c35501902a4919c5",
+        "metadata_sha256": "388e01dd30b933ea64ff01809e45a70c44642b406e5973d8fe2ae11fdfaf6462",
+        "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 3,
+        "send_labels": 3,
+        "deliver_labels": 3,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 4,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 5,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 6,
+            "deliver_label": 3
+          }
+        ]
+      }
+    },
+    "sstis_kpp_sp2sp_two_serial": {
+      "id": "sstis_kpp_sp2sp_two_serial",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP - honest schedule - 2 sessions - singleton actions - protected keys",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "36826aec3625c749b55cdbe5d14678912978f96ec96139e09d8da4d03e57b309",
+      "sessions": 2,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 24,
+      "predicate": "p104",
+      "predicate_meaning": "Intruder can derive K_B#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_serial",
+        "properties": {
+          "A:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p16",
+          "A:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p17",
+          "A:<_PuK_B,K_A#1|RND_B#1>": "p18",
+          "A:<_PuK_B,K_A#2|RND_B#2>": "p19",
+          "A:K_A#1": "p20",
+          "A:K_A#2": "p21",
+          "A:K_B#1": "p22",
+          "A:K_B#2": "p23",
+          "A:RND_A#1": "p24",
+          "A:RND_A#1|ID_A": "p25",
+          "A:RND_A#2": "p26",
+          "A:RND_A#2|ID_A": "p27",
+          "A:RND_B#1": "p28",
+          "A:RND_B#2": "p29",
+          "B:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p47",
+          "B:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p48",
+          "B:<_PuK_B,K_A#1|RND_B#1>": "p49",
+          "B:<_PuK_B,K_A#2|RND_B#2>": "p50",
+          "B:K_A#1": "p51",
+          "B:K_A#2": "p52",
+          "B:K_B#1": "p53",
+          "B:K_B#2": "p54",
+          "B:RND_A#1": "p55",
+          "B:RND_A#1|ID_A": "p56",
+          "B:RND_A#2": "p57",
+          "B:RND_A#2|ID_A": "p58",
+          "B:RND_B#1": "p59",
+          "B:RND_B#2": "p60",
+          "I:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p98",
+          "I:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p99",
+          "I:<_PuK_B,K_A#1|RND_B#1>": "p100",
+          "I:<_PuK_B,K_A#2|RND_B#2>": "p101",
+          "I:K_A#1": "p102",
+          "I:K_A#2": "p103",
+          "I:K_B#1": "p104",
+          "I:K_B#2": "p105",
+          "I:RND_A#1": "p106",
+          "I:RND_A#1|ID_A": "p107",
+          "I:RND_A#2": "p108",
+          "I:RND_A#2|ID_A": "p109",
+          "I:RND_B#1": "p110",
+          "I:RND_B#2": "p111"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ],
+          "inverses": {
+            "_PuK_A": "_PuK_A-",
+            "_PuK_A-": "_PuK_A",
+            "_PuK_B": "_PuK_B-",
+            "_PuK_B-": "_PuK_B"
+          },
+          "initial": {
+            "A": [
+              "_PuK_A-"
+            ],
+            "B": [
+              "_PuK_B-"
+            ],
+            "I": []
+          },
+          "extra_generation": {
+            "1:2": [
+              "K_B#1"
+            ],
+            "1:3": [
+              "K_A#1"
+            ],
+            "2:2": [
+              "K_B#2"
+            ],
+            "2:3": [
+              "K_A#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ]
+        },
+        "component_counts": {
+          "A": 16,
+          "B": 36,
+          "I": 64
+        },
+        "secret": "K_B#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "c2134446020931b8e4940123648cc9b80c608de3c4afaae09d178670ba01981e",
+        "model_protoc_sha256": "c2134446020931b8e4940123648cc9b80c608de3c4afaae09d178670ba01981e",
+        "metadata_sha256": "185dff8df5b2504665d4696bcd6d505b12bff81684a307e11ac1f8e3a1863afc",
+        "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      }
+    },
+    "sstis_kpp_sp2sp_two_joint": {
+      "id": "sstis_kpp_sp2sp_two_joint",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP - honest schedule - 2 sessions - joint-step TIS - protected keys",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "72236b13689aba2b2c3ad9e7e19baac5bc31f5bf066083fd0746685939a0c7a9",
+      "sessions": 2,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 6,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p104",
+      "predicate_meaning": "Intruder can derive K_B#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+      "limitations": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_joint",
+        "properties": {
+          "A:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p16",
+          "A:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p17",
+          "A:<_PuK_B,K_A#1|RND_B#1>": "p18",
+          "A:<_PuK_B,K_A#2|RND_B#2>": "p19",
+          "A:K_A#1": "p20",
+          "A:K_A#2": "p21",
+          "A:K_B#1": "p22",
+          "A:K_B#2": "p23",
+          "A:RND_A#1": "p24",
+          "A:RND_A#1|ID_A": "p25",
+          "A:RND_A#2": "p26",
+          "A:RND_A#2|ID_A": "p27",
+          "A:RND_B#1": "p28",
+          "A:RND_B#2": "p29",
+          "B:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p47",
+          "B:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p48",
+          "B:<_PuK_B,K_A#1|RND_B#1>": "p49",
+          "B:<_PuK_B,K_A#2|RND_B#2>": "p50",
+          "B:K_A#1": "p51",
+          "B:K_A#2": "p52",
+          "B:K_B#1": "p53",
+          "B:K_B#2": "p54",
+          "B:RND_A#1": "p55",
+          "B:RND_A#1|ID_A": "p56",
+          "B:RND_A#2": "p57",
+          "B:RND_A#2|ID_A": "p58",
+          "B:RND_B#1": "p59",
+          "B:RND_B#2": "p60",
+          "I:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p98",
+          "I:<_PuK_A,RND_B#2|K_B#2|RND_A#2>": "p99",
+          "I:<_PuK_B,K_A#1|RND_B#1>": "p100",
+          "I:<_PuK_B,K_A#2|RND_B#2>": "p101",
+          "I:K_A#1": "p102",
+          "I:K_A#2": "p103",
+          "I:K_B#1": "p104",
+          "I:K_B#2": "p105",
+          "I:RND_A#1": "p106",
+          "I:RND_A#1|ID_A": "p107",
+          "I:RND_A#2": "p108",
+          "I:RND_A#2|ID_A": "p109",
+          "I:RND_B#1": "p110",
+          "I:RND_B#2": "p111"
+        },
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ],
+          "inverses": {
+            "_PuK_A": "_PuK_A-",
+            "_PuK_A-": "_PuK_A",
+            "_PuK_B": "_PuK_B-",
+            "_PuK_B-": "_PuK_B"
+          },
+          "initial": {
+            "A": [
+              "_PuK_A-"
+            ],
+            "B": [
+              "_PuK_B-"
+            ],
+            "I": []
+          },
+          "extra_generation": {
+            "1:2": [
+              "K_B#1"
+            ],
+            "1:3": [
+              "K_A#1"
+            ],
+            "2:2": [
+              "K_B#2"
+            ],
+            "2:3": [
+              "K_A#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ]
+        },
+        "component_counts": {
+          "A": 16,
+          "B": 36,
+          "I": 64
+        },
+        "secret": "K_B#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "c2134446020931b8e4940123648cc9b80c608de3c4afaae09d178670ba01981e",
+        "model_protoc_sha256": "c2134446020931b8e4940123648cc9b80c608de3c4afaae09d178670ba01981e",
+        "metadata_sha256": "f5eb7c6e349e94c5d4dfd1ec3cf4096ab1edf9c97c44b76c69c9d03809b3a150",
+        "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof. Joint selector belongs to the environment, excluded from every agent map."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "joint_experiment": {
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "scheduler_component": 5,
+        "scheduler_atom": "p178",
+        "bundles": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            1,
+            4
+          ],
+          "14": [
+            1,
+            5
+          ],
+          "15": [
+            1,
+            6
+          ],
+          "16": [
+            1,
+            10
+          ],
+          "17": [
+            1,
+            11
+          ],
+          "18": [
+            1,
+            12
+          ],
+          "19": [
+            2,
+            4
+          ],
+          "20": [
+            2,
+            5
+          ],
+          "21": [
+            2,
+            6
+          ],
+          "22": [
+            2,
+            10
+          ],
+          "23": [
+            2,
+            11
+          ],
+          "24": [
+            2,
+            12
+          ],
+          "25": [
+            3,
+            4
+          ],
+          "26": [
+            3,
+            5
+          ],
+          "27": [
+            3,
+            6
+          ],
+          "28": [
+            3,
+            10
+          ],
+          "29": [
+            3,
+            11
+          ],
+          "30": [
+            3,
+            12
+          ],
+          "31": [
+            4,
+            7
+          ],
+          "32": [
+            4,
+            8
+          ],
+          "33": [
+            4,
+            9
+          ],
+          "34": [
+            5,
+            7
+          ],
+          "35": [
+            5,
+            8
+          ],
+          "36": [
+            5,
+            9
+          ],
+          "37": [
+            6,
+            7
+          ],
+          "38": [
+            6,
+            8
+          ],
+          "39": [
+            6,
+            9
+          ],
+          "40": [
+            7,
+            10
+          ],
+          "41": [
+            7,
+            11
+          ],
+          "42": [
+            7,
+            12
+          ],
+          "43": [
+            8,
+            10
+          ],
+          "44": [
+            8,
+            11
+          ],
+          "45": [
+            8,
+            12
+          ],
+          "46": [
+            9,
+            10
+          ],
+          "47": [
+            9,
+            11
+          ],
+          "48": [
+            9,
+            12
+          ]
+        },
+        "multi_event_bundles": 36,
+        "added_transitions": {
+          "0": 48,
+          "1": 48,
+          "2": 340,
+          "3": 832,
+          "4": 1728
+        },
+        "permanently_blocked_by_agent": {
+          "A": [],
+          "B": [],
+          "I": []
+        },
+        "source_nta_sha256": "36826aec3625c749b55cdbe5d14678912978f96ec96139e09d8da4d03e57b309",
+        "allowed_engines": [
+          "tis",
+          "sstis"
+        ]
+      }
+    },
+    "sstis_kpp_sp2sp_disclosed": {
+      "id": "sstis_kpp_sp2sp_disclosed",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP - honest schedule - 1 session - singleton actions - key disclosure",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "188341565daefa341e710a70c8fde579639d16cf916a4f5945622daffe31a293",
+      "sessions": 1,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 4,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p37",
+      "predicate_meaning": "Intruder can derive K_B#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. I initially knows _PuK_A- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "disclosed",
+        "properties": {
+          "A:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p8",
+          "A:<_PuK_B,K_A#1|RND_B#1>": "p9",
+          "A:K_A#1": "p10",
+          "A:K_B#1": "p11",
+          "A:RND_A#1": "p12",
+          "A:RND_A#1|ID_A": "p13",
+          "A:RND_B#1": "p14",
+          "B:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p20",
+          "B:<_PuK_B,K_A#1|RND_B#1>": "p21",
+          "B:K_A#1": "p22",
+          "B:K_B#1": "p23",
+          "B:RND_A#1": "p24",
+          "B:RND_A#1|ID_A": "p25",
+          "B:RND_B#1": "p26",
+          "I:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p34",
+          "I:<_PuK_B,K_A#1|RND_B#1>": "p35",
+          "I:K_A#1": "p36",
+          "I:K_B#1": "p37",
+          "I:RND_A#1": "p38",
+          "I:RND_A#1|ID_A": "p39",
+          "I:RND_B#1": "p40"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. I initially knows _PuK_A- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ],
+          "inverses": {
+            "_PuK_A": "_PuK_A-",
+            "_PuK_A-": "_PuK_A",
+            "_PuK_B": "_PuK_B-",
+            "_PuK_B-": "_PuK_B"
+          },
+          "initial": {
+            "A": [
+              "_PuK_A-"
+            ],
+            "B": [
+              "_PuK_B-"
+            ],
+            "I": [
+              "_PuK_A-"
+            ]
+          },
+          "extra_generation": {
+            "1:2": [
+              "K_B#1"
+            ],
+            "1:3": [
+              "K_A#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. I initially knows _PuK_A- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 6,
+          "I": 6
+        },
+        "secret": "K_B#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "93e84fdfbc4a7b1ffbe6f07d53bb07bb5267ad45ac174cde629fa409ca48a4e2",
+        "model_protoc_sha256": "93e84fdfbc4a7b1ffbe6f07d53bb07bb5267ad45ac174cde629fa409ca48a4e2",
+        "metadata_sha256": "2222c9c92a767995936dcb524dd33037fe405b216958549fb58ed879d2cb077c",
+        "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 3,
+        "send_labels": 3,
+        "deliver_labels": 3,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 4,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 5,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 6,
+            "deliver_label": 3
+          }
+        ]
+      }
+    },
+    "sstis_kpp_wmf_two_serial": {
+      "id": "sstis_kpp_wmf_two_serial",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - honest schedule - 2 sessions - singleton actions - protected keys",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "8f68698a19031445d16badf0ba633bfe6e36ef41fa346b569a12ca0723ed2f40",
+      "sessions": 2,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 6,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 16,
+      "predicate": "p44",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_serial",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p10",
+          "A:<KBS,Ts#2|A|KAB#2>": "p11",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p12",
+          "A:A|<KAS,Ta#2|B|KAB#2>": "p13",
+          "A:KAB#1": "p14",
+          "A:KAB#2": "p15",
+          "A:Ta#1": "p16",
+          "A:Ta#2": "p17",
+          "A:Ts#1": "p18",
+          "A:Ts#2": "p19",
+          "B:<KBS,Ts#1|A|KAB#1>": "p25",
+          "B:<KBS,Ts#2|A|KAB#2>": "p26",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p27",
+          "B:A|<KAS,Ta#2|B|KAB#2>": "p28",
+          "B:KAB#1": "p29",
+          "B:KAB#2": "p30",
+          "B:Ta#1": "p31",
+          "B:Ta#2": "p32",
+          "B:Ts#1": "p33",
+          "B:Ts#2": "p34",
+          "I:<KBS,Ts#1|A|KAB#1>": "p40",
+          "I:<KBS,Ts#2|A|KAB#2>": "p41",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p42",
+          "I:A|<KAS,Ta#2|B|KAB#2>": "p43",
+          "I:KAB#1": "p44",
+          "I:KAB#2": "p45",
+          "I:Ta#1": "p46",
+          "I:Ta#2": "p47",
+          "I:Ts#1": "p48",
+          "I:Ts#2": "p49",
+          "S:<KBS,Ts#1|A|KAB#1>": "p67",
+          "S:<KBS,Ts#2|A|KAB#2>": "p68",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p69",
+          "S:A|<KAS,Ta#2|B|KAB#2>": "p70",
+          "S:KAB#1": "p71",
+          "S:KAB#2": "p72",
+          "S:Ta#1": "p73",
+          "S:Ta#2": "p74",
+          "S:Ts#1": "p75",
+          "S:Ts#2": "p76"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ],
+            "2:1": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 4,
+          "I": 16,
+          "S": 9
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc",
+        "model_protoc_sha256": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc",
+        "metadata_sha256": "1f68c6825f90706b1cf476a0472c4584af1e31f3296c038df2be00161c87769b",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    },
+    "sstis_kpp_wmf_two_joint": {
+      "id": "sstis_kpp_wmf_two_joint",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - honest schedule - 2 sessions - joint-step TIS - protected keys",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "2762bf1963cd88d28ad83c416e0d251e33b48a1cbb1d8a3cf01ea6b4e62c8cf2",
+      "sessions": 2,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 7,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 8,
+      "predicate": "p44",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_joint",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p10",
+          "A:<KBS,Ts#2|A|KAB#2>": "p11",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p12",
+          "A:A|<KAS,Ta#2|B|KAB#2>": "p13",
+          "A:KAB#1": "p14",
+          "A:KAB#2": "p15",
+          "A:Ta#1": "p16",
+          "A:Ta#2": "p17",
+          "A:Ts#1": "p18",
+          "A:Ts#2": "p19",
+          "B:<KBS,Ts#1|A|KAB#1>": "p25",
+          "B:<KBS,Ts#2|A|KAB#2>": "p26",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p27",
+          "B:A|<KAS,Ta#2|B|KAB#2>": "p28",
+          "B:KAB#1": "p29",
+          "B:KAB#2": "p30",
+          "B:Ta#1": "p31",
+          "B:Ta#2": "p32",
+          "B:Ts#1": "p33",
+          "B:Ts#2": "p34",
+          "I:<KBS,Ts#1|A|KAB#1>": "p40",
+          "I:<KBS,Ts#2|A|KAB#2>": "p41",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p42",
+          "I:A|<KAS,Ta#2|B|KAB#2>": "p43",
+          "I:KAB#1": "p44",
+          "I:KAB#2": "p45",
+          "I:Ta#1": "p46",
+          "I:Ta#2": "p47",
+          "I:Ts#1": "p48",
+          "I:Ts#2": "p49",
+          "S:<KBS,Ts#1|A|KAB#1>": "p67",
+          "S:<KBS,Ts#2|A|KAB#2>": "p68",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p69",
+          "S:A|<KAS,Ta#2|B|KAB#2>": "p70",
+          "S:KAB#1": "p71",
+          "S:KAB#2": "p72",
+          "S:Ta#1": "p73",
+          "S:Ta#2": "p74",
+          "S:Ts#1": "p75",
+          "S:Ts#2": "p76"
+        },
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ],
+            "2:1": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 4,
+          "I": 16,
+          "S": 9
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc",
+        "model_protoc_sha256": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc",
+        "metadata_sha256": "32049abbcf666540e84623d11c1ead31aee4a17df90a40b7dd932d00233a3a40",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof. Joint selector belongs to the environment, excluded from every agent map."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      },
+      "joint_experiment": {
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "scheduler_component": 6,
+        "scheduler_atom": "p88",
+        "bundles": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            1,
+            3
+          ],
+          "10": [
+            1,
+            4
+          ],
+          "11": [
+            1,
+            7
+          ],
+          "12": [
+            1,
+            8
+          ],
+          "13": [
+            2,
+            3
+          ],
+          "14": [
+            2,
+            4
+          ],
+          "15": [
+            2,
+            7
+          ],
+          "16": [
+            2,
+            8
+          ],
+          "17": [
+            3,
+            5
+          ],
+          "18": [
+            3,
+            6
+          ],
+          "19": [
+            4,
+            5
+          ],
+          "20": [
+            4,
+            6
+          ],
+          "21": [
+            5,
+            7
+          ],
+          "22": [
+            5,
+            8
+          ],
+          "23": [
+            6,
+            7
+          ],
+          "24": [
+            6,
+            8
+          ]
+        },
+        "multi_event_bundles": 16,
+        "added_transitions": {
+          "0": 16,
+          "1": 16,
+          "2": 28,
+          "3": 28,
+          "4": 192,
+          "5": 85
+        },
+        "permanently_blocked_by_agent": {
+          "A": [],
+          "B": [],
+          "I": [],
+          "S": []
+        },
+        "source_nta_sha256": "8f68698a19031445d16badf0ba633bfe6e36ef41fa346b569a12ca0723ed2f40",
+        "allowed_engines": [
+          "tis",
+          "sstis"
+        ]
+      }
+    },
+    "sstis_kpp_wmf_disclosed": {
+      "id": "sstis_kpp_wmf_disclosed",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - honest schedule - 1 session - singleton actions - key disclosure",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "d4080ac52313add52019313bdd467b667d28c8b43879a6b6a2b9c5d4b68cbf69",
+      "sessions": 1,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 8,
+      "predicate": "p23",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "disclosed",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p5",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p6",
+          "A:KAB#1": "p7",
+          "A:Ta#1": "p8",
+          "A:Ts#1": "p9",
+          "B:<KBS,Ts#1|A|KAB#1>": "p13",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p14",
+          "B:KAB#1": "p15",
+          "B:Ta#1": "p16",
+          "B:Ts#1": "p17",
+          "I:<KBS,Ts#1|A|KAB#1>": "p21",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p22",
+          "I:KAB#1": "p23",
+          "I:Ta#1": "p24",
+          "I:Ts#1": "p25",
+          "S:<KBS,Ts#1|A|KAB#1>": "p31",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p32",
+          "S:KAB#1": "p33",
+          "S:Ta#1": "p34",
+          "S:Ts#1": "p35"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [
+              "KAS"
+            ],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 2,
+          "B": 2,
+          "I": 4,
+          "S": 3
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "model_protoc_sha256": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "metadata_sha256": "5bc7b9484c06f496af26a80705e2d54ee4863f87c43afbdd0adf937980f50e24",
+        "obs_sha256": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 2,
+        "send_labels": 2,
+        "deliver_labels": 2,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 3,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 4,
+            "deliver_label": 2
+          }
+        ]
+      }
+    },
+    "sstis_kpp_yahalom_two_serial": {
+      "id": "sstis_kpp_yahalom_two_serial",
+      "source_protocol": "yahalom",
+      "label": "Yahalom - honest schedule - 2 sessions - singleton actions - protected keys",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "671ce4e4a49654b0127654705061d4448c41d6e584cd6602af2b96e120f0ef44",
+      "sessions": 2,
+      "steps": 4,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 11,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 6,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 24,
+      "predicate": "p92",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_serial",
+        "properties": {
+          "A:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p20",
+          "A:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p21",
+          "A:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p22",
+          "A:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p23",
+          "A:A|Ta#1": "p24",
+          "A:A|Ta#2": "p25",
+          "A:B|<KBS,A|Ta#1|Tb#1>": "p26",
+          "A:B|<KBS,A|Ta#2|Tb#2>": "p27",
+          "A:KAB#1": "p28",
+          "A:KAB#2": "p29",
+          "A:Ta#1": "p30",
+          "A:Ta#2": "p31",
+          "A:Tb#1": "p32",
+          "A:Tb#2": "p33",
+          "B:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p44",
+          "B:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p45",
+          "B:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p46",
+          "B:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p47",
+          "B:A|Ta#1": "p48",
+          "B:A|Ta#2": "p49",
+          "B:B|<KBS,A|Ta#1|Tb#1>": "p50",
+          "B:B|<KBS,A|Ta#2|Tb#2>": "p51",
+          "B:KAB#1": "p52",
+          "B:KAB#2": "p53",
+          "B:Ta#1": "p54",
+          "B:Ta#2": "p55",
+          "B:Tb#1": "p56",
+          "B:Tb#2": "p57",
+          "I:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p84",
+          "I:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p85",
+          "I:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p86",
+          "I:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p87",
+          "I:A|Ta#1": "p88",
+          "I:A|Ta#2": "p89",
+          "I:B|<KBS,A|Ta#1|Tb#1>": "p90",
+          "I:B|<KBS,A|Ta#2|Tb#2>": "p91",
+          "I:KAB#1": "p92",
+          "I:KAB#2": "p93",
+          "I:Ta#1": "p94",
+          "I:Ta#2": "p95",
+          "I:Tb#1": "p96",
+          "I:Tb#2": "p97",
+          "S:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p355",
+          "S:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p356",
+          "S:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p357",
+          "S:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p358",
+          "S:A|Ta#1": "p359",
+          "S:A|Ta#2": "p360",
+          "S:B|<KBS,A|Ta#1|Tb#1>": "p361",
+          "S:B|<KBS,A|Ta#2|Tb#2>": "p362",
+          "S:KAB#1": "p363",
+          "S:KAB#2": "p364",
+          "S:Ta#1": "p365",
+          "S:Ta#2": "p366",
+          "S:Tb#1": "p367",
+          "S:Tb#2": "p368"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS",
+            "KAB#1": "KAB#1",
+            "KAB#2": "KAB#2"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:3": [
+              "KAB#1"
+            ],
+            "2:3": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 9,
+          "B": 25,
+          "I": 256,
+          "S": 9
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "1fbd9b69f7a585c4551237184d2481d25c8356c460073c5c0885bbe02de12ae2",
+        "model_protoc_sha256": "1fbd9b69f7a585c4551237184d2481d25c8356c460073c5c0885bbe02de12ae2",
+        "metadata_sha256": "01161efc855bcdc78a0e984f212fcdfd0380c4757a0616727f541b4ef5fa51bf",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      }
+    },
+    "sstis_kpp_yahalom_two_joint": {
+      "id": "sstis_kpp_yahalom_two_joint",
+      "source_protocol": "yahalom",
+      "label": "Yahalom - honest schedule - 2 sessions - joint-step TIS - protected keys",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "6812f738145fadd652caf217af44e23113bb0718a9bd675433269086450b38a7",
+      "sessions": 2,
+      "steps": 4,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 11,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 7,
+      "clocks": 6,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 16,
+      "predicate": "p92",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "two_joint",
+        "properties": {
+          "A:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p20",
+          "A:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p21",
+          "A:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p22",
+          "A:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p23",
+          "A:A|Ta#1": "p24",
+          "A:A|Ta#2": "p25",
+          "A:B|<KBS,A|Ta#1|Tb#1>": "p26",
+          "A:B|<KBS,A|Ta#2|Tb#2>": "p27",
+          "A:KAB#1": "p28",
+          "A:KAB#2": "p29",
+          "A:Ta#1": "p30",
+          "A:Ta#2": "p31",
+          "A:Tb#1": "p32",
+          "A:Tb#2": "p33",
+          "B:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p44",
+          "B:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p45",
+          "B:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p46",
+          "B:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p47",
+          "B:A|Ta#1": "p48",
+          "B:A|Ta#2": "p49",
+          "B:B|<KBS,A|Ta#1|Tb#1>": "p50",
+          "B:B|<KBS,A|Ta#2|Tb#2>": "p51",
+          "B:KAB#1": "p52",
+          "B:KAB#2": "p53",
+          "B:Ta#1": "p54",
+          "B:Ta#2": "p55",
+          "B:Tb#1": "p56",
+          "B:Tb#2": "p57",
+          "I:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p84",
+          "I:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p85",
+          "I:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p86",
+          "I:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p87",
+          "I:A|Ta#1": "p88",
+          "I:A|Ta#2": "p89",
+          "I:B|<KBS,A|Ta#1|Tb#1>": "p90",
+          "I:B|<KBS,A|Ta#2|Tb#2>": "p91",
+          "I:KAB#1": "p92",
+          "I:KAB#2": "p93",
+          "I:Ta#1": "p94",
+          "I:Ta#2": "p95",
+          "I:Tb#1": "p96",
+          "I:Tb#2": "p97",
+          "S:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p355",
+          "S:<KAS,B|KAB#2|Ta#2|Tb#2>|<KBS,A|KAB#2>": "p356",
+          "S:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p357",
+          "S:<KBS,A|KAB#2>|<KAB#2,Tb#2>": "p358",
+          "S:A|Ta#1": "p359",
+          "S:A|Ta#2": "p360",
+          "S:B|<KBS,A|Ta#1|Tb#1>": "p361",
+          "S:B|<KBS,A|Ta#2|Tb#2>": "p362",
+          "S:KAB#1": "p363",
+          "S:KAB#2": "p364",
+          "S:Ta#1": "p365",
+          "S:Ta#2": "p366",
+          "S:Tb#1": "p367",
+          "S:Tb#2": "p368"
+        },
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS",
+            "KAB#1": "KAB#1",
+            "KAB#2": "KAB#2"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:3": [
+              "KAB#1"
+            ],
+            "2:3": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 9,
+          "B": 25,
+          "I": 256,
+          "S": 9
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "1fbd9b69f7a585c4551237184d2481d25c8356c460073c5c0885bbe02de12ae2",
+        "model_protoc_sha256": "1fbd9b69f7a585c4551237184d2481d25c8356c460073c5c0885bbe02de12ae2",
+        "metadata_sha256": "60004fb8c75dbbf07234c52eae3560791c9715ac26d4c6a8cec043a5eb774b83",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof. Joint selector belongs to the environment, excluded from every agent map."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "joint_experiment": {
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "scheduler_component": 6,
+        "scheduler_atom": "p380",
+        "bundles": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            13
+          ],
+          "14": [
+            14
+          ],
+          "15": [
+            15
+          ],
+          "16": [
+            16
+          ],
+          "17": [
+            1,
+            5
+          ],
+          "18": [
+            1,
+            6
+          ],
+          "19": [
+            1,
+            7
+          ],
+          "20": [
+            1,
+            8
+          ],
+          "21": [
+            1,
+            13
+          ],
+          "22": [
+            1,
+            14
+          ],
+          "23": [
+            1,
+            15
+          ],
+          "24": [
+            1,
+            16
+          ],
+          "25": [
+            2,
+            5
+          ],
+          "26": [
+            2,
+            6
+          ],
+          "27": [
+            2,
+            7
+          ],
+          "28": [
+            2,
+            8
+          ],
+          "29": [
+            2,
+            13
+          ],
+          "30": [
+            2,
+            14
+          ],
+          "31": [
+            2,
+            15
+          ],
+          "32": [
+            2,
+            16
+          ],
+          "33": [
+            3,
+            5
+          ],
+          "34": [
+            3,
+            6
+          ],
+          "35": [
+            3,
+            7
+          ],
+          "36": [
+            3,
+            8
+          ],
+          "37": [
+            3,
+            13
+          ],
+          "38": [
+            3,
+            14
+          ],
+          "39": [
+            3,
+            15
+          ],
+          "40": [
+            3,
+            16
+          ],
+          "41": [
+            4,
+            5
+          ],
+          "42": [
+            4,
+            6
+          ],
+          "43": [
+            4,
+            7
+          ],
+          "44": [
+            4,
+            8
+          ],
+          "45": [
+            4,
+            13
+          ],
+          "46": [
+            4,
+            14
+          ],
+          "47": [
+            4,
+            15
+          ],
+          "48": [
+            4,
+            16
+          ],
+          "49": [
+            5,
+            9
+          ],
+          "50": [
+            5,
+            10
+          ],
+          "51": [
+            5,
+            11
+          ],
+          "52": [
+            5,
+            12
+          ],
+          "53": [
+            6,
+            9
+          ],
+          "54": [
+            6,
+            10
+          ],
+          "55": [
+            6,
+            11
+          ],
+          "56": [
+            6,
+            12
+          ],
+          "57": [
+            7,
+            9
+          ],
+          "58": [
+            7,
+            10
+          ],
+          "59": [
+            7,
+            11
+          ],
+          "60": [
+            7,
+            12
+          ],
+          "61": [
+            8,
+            9
+          ],
+          "62": [
+            8,
+            10
+          ],
+          "63": [
+            8,
+            11
+          ],
+          "64": [
+            8,
+            12
+          ],
+          "65": [
+            9,
+            13
+          ],
+          "66": [
+            9,
+            14
+          ],
+          "67": [
+            9,
+            15
+          ],
+          "68": [
+            9,
+            16
+          ],
+          "69": [
+            10,
+            13
+          ],
+          "70": [
+            10,
+            14
+          ],
+          "71": [
+            10,
+            15
+          ],
+          "72": [
+            10,
+            16
+          ],
+          "73": [
+            11,
+            13
+          ],
+          "74": [
+            11,
+            14
+          ],
+          "75": [
+            11,
+            15
+          ],
+          "76": [
+            11,
+            16
+          ],
+          "77": [
+            12,
+            13
+          ],
+          "78": [
+            12,
+            14
+          ],
+          "79": [
+            12,
+            15
+          ],
+          "80": [
+            12,
+            16
+          ]
+        },
+        "multi_event_bundles": 64,
+        "added_transitions": {
+          "0": 96,
+          "1": 96,
+          "2": 259,
+          "3": 819,
+          "4": 12288,
+          "5": 205
+        },
+        "permanently_blocked_by_agent": {
+          "A": [],
+          "B": [],
+          "I": [],
+          "S": []
+        },
+        "source_nta_sha256": "671ce4e4a49654b0127654705061d4448c41d6e584cd6602af2b96e120f0ef44",
+        "allowed_engines": [
+          "tis",
+          "sstis"
+        ]
+      }
+    },
+    "sstis_kpp_yahalom_disclosed": {
+      "id": "sstis_kpp_yahalom_disclosed",
+      "source_protocol": "yahalom",
+      "label": "Yahalom - honest schedule - 1 session - singleton actions - key disclosure",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "4f5744ef94ceb57e2ab634fd9a1c8b50358c93a438d3f30fdd9c907ebb97bddc",
+      "sessions": 1,
+      "steps": 4,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 11,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 16,
+      "predicate": "p38",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "disclosed",
+        "properties": {
+          "A:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p10",
+          "A:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p11",
+          "A:A|Ta#1": "p12",
+          "A:B|<KBS,A|Ta#1|Tb#1>": "p13",
+          "A:KAB#1": "p14",
+          "A:Ta#1": "p15",
+          "A:Tb#1": "p16",
+          "B:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p21",
+          "B:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p22",
+          "B:A|Ta#1": "p23",
+          "B:B|<KBS,A|Ta#1|Tb#1>": "p24",
+          "B:KAB#1": "p25",
+          "B:Ta#1": "p26",
+          "B:Tb#1": "p27",
+          "I:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p34",
+          "I:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p35",
+          "I:A|Ta#1": "p36",
+          "I:B|<KBS,A|Ta#1|Tb#1>": "p37",
+          "I:KAB#1": "p38",
+          "I:Ta#1": "p39",
+          "I:Tb#1": "p40",
+          "S:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p52",
+          "S:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p53",
+          "S:A|Ta#1": "p54",
+          "S:B|<KBS,A|Ta#1|Tb#1>": "p55",
+          "S:KAB#1": "p56",
+          "S:Ta#1": "p57",
+          "S:Tb#1": "p58"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS",
+            "KAB#1": "KAB#1"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [
+              "KAS"
+            ],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:3": [
+              "KAB#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. I initially knows KAS (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 3,
+          "B": 5,
+          "I": 10,
+          "S": 3
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "66d994041b0e819262c320a6086b257ac751eb46a072690bc0c7a73de4d56bf1",
+        "model_protoc_sha256": "66d994041b0e819262c320a6086b257ac751eb46a072690bc0c7a73de4d56bf1",
+        "metadata_sha256": "9490882248668db0bceafeb60ad1fc7eff0d45899f2c278a88bcaf265a994fcb",
+        "obs_sha256": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    },
+    "sstis_kpp_wmf_replay_serial": {
+      "id": "sstis_kpp_wmf_replay_serial",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - historical replay schedule - 2 sessions - singleton actions - protected keys",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "69eea8b5e67b71749eccc680ecf36cd2fc48a3ccb657045d8c28e7b35fffd8eb",
+      "sessions": 2,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "replay_step2_from_sid1_into_sid2",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 6,
+      "clocks": 5,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 16,
+      "predicate": "p38",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Exact source override schedule with reviewed step-local grounding (no implicit propagation of foreign key references); not a claim of authentication failure.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "replay_serial",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p11",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p12",
+          "A:A|<KAS,Ta#2|B|KAB#2>": "p13",
+          "A:KAB#1": "p14",
+          "A:KAB#2": "p15",
+          "A:Ta#1": "p16",
+          "A:Ta#2": "p17",
+          "A:Ts#1": "p18",
+          "B:<KBS,Ts#1|A|KAB#1>": "p24",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p25",
+          "B:A|<KAS,Ta#2|B|KAB#2>": "p26",
+          "B:KAB#1": "p27",
+          "B:KAB#2": "p28",
+          "B:Ta#1": "p29",
+          "B:Ta#2": "p30",
+          "B:Ts#1": "p31",
+          "I:<KBS,Ts#1|A|KAB#1>": "p35",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p36",
+          "I:A|<KAS,Ta#2|B|KAB#2>": "p37",
+          "I:KAB#1": "p38",
+          "I:KAB#2": "p39",
+          "I:Ta#1": "p40",
+          "I:Ta#2": "p41",
+          "I:Ts#1": "p42",
+          "S:<KBS,Ts#1|A|KAB#1>": "p52",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p53",
+          "S:A|<KAS,Ta#2|B|KAB#2>": "p54",
+          "S:KAB#1": "p55",
+          "S:KAB#2": "p56",
+          "S:Ta#1": "p57",
+          "S:Ta#2": "p58",
+          "S:Ts#1": "p59"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Exact source override schedule with reviewed step-local grounding (no implicit propagation of foreign key references); not a claim of authentication failure.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ],
+            "2:1": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 2,
+          "I": 8,
+          "S": 6
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "a757efda308c568e6a61425ea6d9f8555e191c157e7078f0d68bec59d8454ef7",
+        "model_protoc_sha256": "a757efda308c568e6a61425ea6d9f8555e191c157e7078f0d68bec59d8454ef7",
+        "metadata_sha256": "027c205386e3daeb5ee03c25192b488f8358b4970f3a80629bbd09bd9703eac2",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    },
+    "sstis_kpp_wmf_replay_joint": {
+      "id": "sstis_kpp_wmf_replay_joint",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - historical replay schedule - 2 sessions - joint-step TIS - protected keys",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "fe15fab6b6b43a0a4f3940347384e2772128e2a5b91f8d43b15bd1b3b8964aa1",
+      "sessions": 2,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "replay_step2_from_sid1_into_sid2",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 7,
+      "clocks": 5,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 8,
+      "predicate": "p38",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Exact source override schedule with reviewed step-local grounding (no implicit propagation of foreign key references); not a claim of authentication failure.",
+      "limitations": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "replay_joint",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p11",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p12",
+          "A:A|<KAS,Ta#2|B|KAB#2>": "p13",
+          "A:KAB#1": "p14",
+          "A:KAB#2": "p15",
+          "A:Ta#1": "p16",
+          "A:Ta#2": "p17",
+          "A:Ts#1": "p18",
+          "B:<KBS,Ts#1|A|KAB#1>": "p24",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p25",
+          "B:A|<KAS,Ta#2|B|KAB#2>": "p26",
+          "B:KAB#1": "p27",
+          "B:KAB#2": "p28",
+          "B:Ta#1": "p29",
+          "B:Ta#2": "p30",
+          "B:Ts#1": "p31",
+          "I:<KBS,Ts#1|A|KAB#1>": "p35",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p36",
+          "I:A|<KAS,Ta#2|B|KAB#2>": "p37",
+          "I:KAB#1": "p38",
+          "I:KAB#2": "p39",
+          "I:Ta#1": "p40",
+          "I:Ta#2": "p41",
+          "I:Ts#1": "p42",
+          "S:<KBS,Ts#1|A|KAB#1>": "p52",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p53",
+          "S:A|<KAS,Ta#2|B|KAB#2>": "p54",
+          "S:KAB#1": "p55",
+          "S:KAB#2": "p56",
+          "S:Ta#1": "p57",
+          "S:Ta#2": "p58",
+          "S:Ts#1": "p59"
+        },
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Exact source override schedule with reviewed step-local grounding (no implicit propagation of foreign key references); not a claim of authentication failure.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ],
+            "2:1": [
+              "KAB#2"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 2,
+          "I": 8,
+          "S": 6
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "a757efda308c568e6a61425ea6d9f8555e191c157e7078f0d68bec59d8454ef7",
+        "model_protoc_sha256": "a757efda308c568e6a61425ea6d9f8555e191c157e7078f0d68bec59d8454ef7",
+        "metadata_sha256": "27a6bf4b9d821909a7e8879b2b58f3e66ded596ef7dced43d37a31bb92da9891",
+        "obs_sha256": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof. Joint selector belongs to the environment, excluded from every agent map."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      },
+      "joint_experiment": {
+        "scope": "Experimental finite joint-step TIS compilation. All enabled nonempty sets of distinct execution-component events are considered, with sender gates on pre-step knowledge and simultaneous knowledge updates. Only TIS/SSTIS; finite prescribed ground schedules, not an unrestricted intruder or a proof of equivalence to the original formalism.",
+        "scheduler_component": 6,
+        "scheduler_atom": "p68",
+        "bundles": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            1,
+            3
+          ],
+          "10": [
+            1,
+            4
+          ],
+          "11": [
+            1,
+            7
+          ],
+          "12": [
+            1,
+            8
+          ],
+          "13": [
+            2,
+            3
+          ],
+          "14": [
+            2,
+            4
+          ],
+          "15": [
+            2,
+            7
+          ],
+          "16": [
+            2,
+            8
+          ],
+          "17": [
+            3,
+            5
+          ],
+          "18": [
+            3,
+            6
+          ],
+          "19": [
+            4,
+            5
+          ],
+          "20": [
+            4,
+            6
+          ],
+          "21": [
+            5,
+            7
+          ],
+          "22": [
+            5,
+            8
+          ],
+          "23": [
+            6,
+            7
+          ],
+          "24": [
+            6,
+            8
+          ]
+        },
+        "multi_event_bundles": 16,
+        "added_transitions": {
+          "0": 16,
+          "1": 20,
+          "2": 28,
+          "3": 8,
+          "4": 96,
+          "5": 52
+        },
+        "permanently_blocked_by_agent": {
+          "A": [],
+          "B": [],
+          "I": [],
+          "S": []
+        },
+        "source_nta_sha256": "69eea8b5e67b71749eccc680ecf36cd2fc48a3ccb657045d8c28e7b35fffd8eb",
+        "allowed_engines": [
+          "tis",
+          "sstis"
+        ]
+      }
+    },
+    "sstis_kpp_nspkt_lowe_one_protected": {
+      "id": "sstis_kpp_nspkt_lowe_one_protected",
+      "source_protocol": "nspkt_lowe",
+      "label": "NSPKT-Lowe - honest schedule - 1 session - singleton actions - protected keys",
+      "ab": "source_benchmarks/nspkt_lowe/nspk_lowe_timed.ab",
+      "interpretations": "source_benchmarks/nspkt_lowe/nspk_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ee895def6df1d97c9c5a72e97585f773ad2b87fadc7de131bf6719754949ca24",
+        "json": "e1f3e5da1b0bfb3a4cc2c31c8253bc6513f07dc5f364fdcb16ceeadf65b5f98e"
+      },
+      "model_sha256": "5d641c4c197e74d986219651a2a8bb1676ef7b6985e298de6dd9d244c9903d9d",
+      "sessions": 1,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 4,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p31",
+      "predicate_meaning": "Intruder can derive Tb#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "one_protected",
+        "properties": {
+          "A:<Ka,Ta#1|Tb#1|B>": "p8",
+          "A:<Kb,Ta#1|A>": "p9",
+          "A:<Kb,Tb#1>": "p10",
+          "A:Ta#1": "p11",
+          "A:Tb#1": "p12",
+          "B:<Ka,Ta#1|Tb#1|B>": "p17",
+          "B:<Kb,Ta#1|A>": "p18",
+          "B:<Kb,Tb#1>": "p19",
+          "B:Ta#1": "p20",
+          "B:Tb#1": "p21",
+          "I:<Ka,Ta#1|Tb#1|B>": "p27",
+          "I:<Kb,Ta#1|A>": "p28",
+          "I:<Kb,Tb#1>": "p29",
+          "I:Ta#1": "p30",
+          "I:Tb#1": "p31"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          "inverses": {
+            "Ka": "Ka-",
+            "Ka-": "Ka",
+            "Kb": "Kb-",
+            "Kb-": "Kb"
+          },
+          "initial": {
+            "A": [
+              "Ka-"
+            ],
+            "B": [
+              "Kb-"
+            ],
+            "I": []
+          },
+          "extra_generation": {},
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ]
+        },
+        "component_counts": {
+          "A": 3,
+          "B": 4,
+          "I": 8
+        },
+        "secret": "Tb#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "15df15a77bd5e8b4925c20a3abf16974667063ea30364426c35501902a4919c5",
+        "model_protoc_sha256": "15df15a77bd5e8b4925c20a3abf16974667063ea30364426c35501902a4919c5",
+        "metadata_sha256": "929bb5d7623575005c77dcc84c615fedd4978a64d14aea99f3c510aaba9708cf",
+        "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 3,
+        "send_labels": 3,
+        "deliver_labels": 3,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 4,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 5,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 6,
+            "deliver_label": 3
+          }
+        ]
+      }
+    },
+    "sstis_kpp_sp2sp_one_protected": {
+      "id": "sstis_kpp_sp2sp_one_protected",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP - honest schedule - 1 session - singleton actions - protected keys",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "96db5f274dc70e935d38282c2f5e92433341756cdef7883b0b0326d9e3d77b73",
+      "sessions": 1,
+      "steps": 3,
+      "roles": [
+        "A",
+        "B",
+        "I"
+      ],
+      "run": "honest",
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 4,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 12,
+      "predicate": "p37",
+      "predicate_meaning": "Intruder can derive K_B#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "one_protected",
+        "properties": {
+          "A:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p8",
+          "A:<_PuK_B,K_A#1|RND_B#1>": "p9",
+          "A:K_A#1": "p10",
+          "A:K_B#1": "p11",
+          "A:RND_A#1": "p12",
+          "A:RND_A#1|ID_A": "p13",
+          "A:RND_B#1": "p14",
+          "B:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p20",
+          "B:<_PuK_B,K_A#1|RND_B#1>": "p21",
+          "B:K_A#1": "p22",
+          "B:K_B#1": "p23",
+          "B:RND_A#1": "p24",
+          "B:RND_A#1|ID_A": "p25",
+          "B:RND_B#1": "p26",
+          "I:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p34",
+          "I:<_PuK_B,K_A#1|RND_B#1>": "p35",
+          "I:K_A#1": "p36",
+          "I:K_B#1": "p37",
+          "I:RND_A#1": "p38",
+          "I:RND_A#1|ID_A": "p39",
+          "I:RND_B#1": "p40"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim. Only the three-message SSTIS source; MAC is not represented in that source.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ],
+          "inverses": {
+            "_PuK_A": "_PuK_A-",
+            "_PuK_A-": "_PuK_A",
+            "_PuK_B": "_PuK_B-",
+            "_PuK_B-": "_PuK_B"
+          },
+          "initial": {
+            "A": [
+              "_PuK_A-"
+            ],
+            "B": [
+              "_PuK_B-"
+            ],
+            "I": []
+          },
+          "extra_generation": {
+            "1:2": [
+              "K_B#1"
+            ],
+            "1:3": [
+              "K_A#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B"
+          ]
+        },
+        "component_counts": {
+          "A": 4,
+          "B": 6,
+          "I": 8
+        },
+        "secret": "K_B#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "93e84fdfbc4a7b1ffbe6f07d53bb07bb5267ad45ac174cde629fa409ca48a4e2",
+        "model_protoc_sha256": "93e84fdfbc4a7b1ffbe6f07d53bb07bb5267ad45ac174cde629fa409ca48a4e2",
+        "metadata_sha256": "d6c4fb243ec386bcf74609395f4c8b2aa00272b4010d80692469884b928c130a",
+        "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 3,
+        "send_labels": 3,
+        "deliver_labels": 3,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 4,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 5,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 6,
+            "deliver_label": 3
+          }
+        ]
+      }
+    },
+    "sstis_kpp_wmf_one_protected": {
+      "id": "sstis_kpp_wmf_one_protected",
+      "source_protocol": "wmf",
+      "label": "Wide-Mouthed Frog - honest schedule - 1 session - singleton actions - protected keys",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "d0961117fe7e585d4bec6f30c9db602b530afd4bc8047fb913f9d19825a8a631",
+      "sessions": 1,
+      "steps": 2,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 13,
+      "timed_lifetimes": "Ta:9;Ts:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 8,
+      "predicate": "p23",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "one_protected",
+        "properties": {
+          "A:<KBS,Ts#1|A|KAB#1>": "p5",
+          "A:A|<KAS,Ta#1|B|KAB#1>": "p6",
+          "A:KAB#1": "p7",
+          "A:Ta#1": "p8",
+          "A:Ts#1": "p9",
+          "B:<KBS,Ts#1|A|KAB#1>": "p13",
+          "B:A|<KAS,Ta#1|B|KAB#1>": "p14",
+          "B:KAB#1": "p15",
+          "B:Ta#1": "p16",
+          "B:Ts#1": "p17",
+          "I:<KBS,Ts#1|A|KAB#1>": "p21",
+          "I:A|<KAS,Ta#1|B|KAB#1>": "p22",
+          "I:KAB#1": "p23",
+          "I:Ta#1": "p24",
+          "I:Ts#1": "p25",
+          "S:<KBS,Ts#1|A|KAB#1>": "p31",
+          "S:A|<KAS,Ta#1|B|KAB#1>": "p32",
+          "S:KAB#1": "p33",
+          "S:Ta#1": "p34",
+          "S:Ts#1": "p35"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:1": [
+              "KAB#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 2,
+          "B": 2,
+          "I": 4,
+          "S": 3
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "model_protoc_sha256": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "metadata_sha256": "27761156a495391be4a873d72e19ab5c4b428a0fc56e774ef736ad1de807346e",
+        "obs_sha256": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 2,
+        "send_labels": 2,
+        "deliver_labels": 2,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 3,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 4,
+            "deliver_label": 2
+          }
+        ]
+      }
+    },
+    "sstis_kpp_yahalom_one_protected": {
+      "id": "sstis_kpp_yahalom_one_protected",
+      "source_protocol": "yahalom",
+      "label": "Yahalom - honest schedule - 1 session - singleton actions - protected keys",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "2655f187d5bf9ba3b6cad7299d91b564f7482a198e24a632daf0130fe4a24c63",
+      "sessions": 1,
+      "steps": 4,
+      "roles": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "run": "honest",
+      "scenario_count": 11,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 5,
+      "clocks": 3,
+      "profile_names": [
+        "kp_message"
+      ],
+      "bound": 16,
+      "predicate": "p38",
+      "predicate_meaning": "Intruder can derive KAB#1 in this declared finite schedule; no unbounded guarantee.",
+      "source_warning": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+      "limitations": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+      "derived_scenario": true,
+      "kp_experiment": {
+        "mode": "one_protected",
+        "properties": {
+          "A:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p10",
+          "A:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p11",
+          "A:A|Ta#1": "p12",
+          "A:B|<KBS,A|Ta#1|Tb#1>": "p13",
+          "A:KAB#1": "p14",
+          "A:Ta#1": "p15",
+          "A:Tb#1": "p16",
+          "B:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p21",
+          "B:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p22",
+          "B:A|Ta#1": "p23",
+          "B:B|<KBS,A|Ta#1|Tb#1>": "p24",
+          "B:KAB#1": "p25",
+          "B:Ta#1": "p26",
+          "B:Tb#1": "p27",
+          "I:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p34",
+          "I:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p35",
+          "I:A|Ta#1": "p36",
+          "I:B|<KBS,A|Ta#1|Tb#1>": "p37",
+          "I:KAB#1": "p38",
+          "I:Ta#1": "p39",
+          "I:Tb#1": "p40",
+          "S:<KAS,B|KAB#1|Ta#1|Tb#1>|<KBS,A|KAB#1>": "p58",
+          "S:<KBS,A|KAB#1>|<KAB#1,Tb#1>": "p59",
+          "S:A|Ta#1": "p60",
+          "S:B|<KBS,A|Ta#1|Tb#1>": "p61",
+          "S:KAB#1": "p62",
+          "S:Ta#1": "p63",
+          "S:Tb#1": "p64"
+        },
+        "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+        "source_correction": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock. Prescribed schedule only; finite term universe; no automatic role acceptance, MAC/signature or unbounded intruder claim.",
+        "compromised_KA_private": false,
+        "key_policy": {
+          "agents": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "public": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "inverses": {
+            "KAS": "KAS",
+            "KBS": "KBS",
+            "KAB#1": "KAB#1"
+          },
+          "initial": {
+            "A": [
+              "KAS"
+            ],
+            "B": [
+              "KBS"
+            ],
+            "I": [],
+            "S": [
+              "KAS",
+              "KBS"
+            ]
+          },
+          "extra_generation": {
+            "1:3": [
+              "KAB#1"
+            ]
+          },
+          "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+        },
+        "initial": {
+          "A": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          "B": [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          "I": [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          "S": [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ]
+        },
+        "component_counts": {
+          "A": 3,
+          "B": 5,
+          "I": 16,
+          "S": 3
+        },
+        "secret": "KAB#1",
+        "constructor_send_atom": null,
+        "source_protoc_sha256": "66d994041b0e819262c320a6086b257ac751eb46a072690bc0c7a73de4d56bf1",
+        "model_protoc_sha256": "66d994041b0e819262c320a6086b257ac751eb46a072690bc0c7a73de4d56bf1",
+        "metadata_sha256": "8ddc4139dd8b5dfe5b590ffc0186ef396e9e5d1f7c24facbf8c3afd3a9452c81",
+        "obs_sha256": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f"
+      },
+      "observation_audit": {
+        "checked": true,
+        "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+      },
+      "split_step_audit": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 1,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      }
+    }
+  }
+}

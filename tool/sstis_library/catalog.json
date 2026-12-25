@@ -1,0 +1,817 @@
+{
+  "generated_by": "TimeSec-K experimental SSTIS adapter (strict parser + role observer lift)",
+  "generation_scope": "Reference-run NTA models from 21 Alice--Bob sources, plus explicit experimental lifetime=9 models (including three Andrew NbP variants)",
+  "risk_note": "No verification of all attacks, role-complete epistemic adequacy, published results, or exact C for groups; do not infer security from smoke checks.",
+  "models": {
+    "sstis_andrew": {
+      "id": "sstis_andrew",
+      "source_protocol": "andrew",
+      "label": "ANDREW · reference execution",
+      "ab": "source_benchmarks/andrew/andrew_secure_rpc_timed.ab",
+      "interpretations": "source_benchmarks/andrew/andrew_secure_rpc_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ddd96dc1870894674cec591416af947d64c850c029fe4732b8af54ea429b7eec",
+        "json": "7ba2a15bb79ea50e0f2154c9492a9740a822f07a295896489686d77bf4717fea"
+      },
+      "model_sha256": "9e654fd128610e5662f82c1db41a5d4ca9437883ce2d4e7eeb4f1ea08116bfa4",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 45,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Source stale(NbP) scenarios need an explicit additional lifetime assumption; standard NbP is a nonce."
+    },
+    "sstis_andrew_lf9": {
+      "id": "sstis_andrew_lf9",
+      "source_protocol": "andrew",
+      "label": "ANDREW · experimental lifetimes Ta/Tb/NbP = 9",
+      "ab": "source_benchmarks/andrew/andrew_secure_rpc_timed.ab",
+      "interpretations": "source_benchmarks/andrew/andrew_secure_rpc_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ddd96dc1870894674cec591416af947d64c850c029fe4732b8af54ea429b7eec",
+        "json": "7ba2a15bb79ea50e0f2154c9492a9740a822f07a295896489686d77bf4717fea"
+      },
+      "model_sha256": "e501ea8aec0fc1c5ba62598bdadbde668504d92e9aa7d7a670bb260da2aa22ec",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9;NbP:9",
+      "timed_variant": true,
+      "components": 67,
+      "clocks": 24,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Ta/Tb/NbP lifetimes of 9 are EXPLICIT HYPOTHETICAL assumptions, not part of standard Andrew. Source stale(NbP) attack cases remain unverified."
+    },
+    "sstis_andrew_BAN": {
+      "id": "sstis_andrew_BAN",
+      "source_protocol": "andrew_BAN",
+      "label": "ANDREW BAN · reference execution",
+      "ab": "source_benchmarks/andrew_BAN/andrew_secure_rpc_ban_modified.ab",
+      "interpretations": "source_benchmarks/andrew_BAN/andrew_secure_rpc_ban_modified_attacks.json",
+      "source_sha256": {
+        "ab": "dcde857d28163bc6a05d48e0cf2c55c8a25620b31f27536bf3f0bee5e436a836",
+        "json": "4675763024abc0c16983b7bad09dddbf80c442defe69878180697d1d6c4c1c19"
+      },
+      "model_sha256": "5f1508db4234c19ca5f4ec06217e057e0d7bfe9c27733258d6a8304f8b3c52d3",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 14,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 45,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Source stale(NbP) scenarios need an explicit additional lifetime assumption; standard NbP is a nonce."
+    },
+    "sstis_andrew_BAN_lf9": {
+      "id": "sstis_andrew_BAN_lf9",
+      "source_protocol": "andrew_BAN",
+      "label": "ANDREW BAN · experimental lifetimes Ta/Tb/NbP = 9",
+      "ab": "source_benchmarks/andrew_BAN/andrew_secure_rpc_ban_modified.ab",
+      "interpretations": "source_benchmarks/andrew_BAN/andrew_secure_rpc_ban_modified_attacks.json",
+      "source_sha256": {
+        "ab": "dcde857d28163bc6a05d48e0cf2c55c8a25620b31f27536bf3f0bee5e436a836",
+        "json": "4675763024abc0c16983b7bad09dddbf80c442defe69878180697d1d6c4c1c19"
+      },
+      "model_sha256": "4df6a59129970f5f79de383d11c1212d4a6ba373c99e2be5f2692b0d576d3e2f",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 14,
+      "timed_lifetimes": "Ta:9;Tb:9;NbP:9",
+      "timed_variant": true,
+      "components": 67,
+      "clocks": 24,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Ta/Tb/NbP lifetimes of 9 are EXPLICIT HYPOTHETICAL assumptions, not part of standard Andrew. Source stale(NbP) attack cases remain unverified."
+    },
+    "sstis_andrew_lowe": {
+      "id": "sstis_andrew_lowe",
+      "source_protocol": "andrew_lowe",
+      "label": "ANDREW LOWE · reference execution",
+      "ab": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified.ab",
+      "interpretations": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified_attacks.json",
+      "source_sha256": {
+        "ab": "1e577389159962a5f6fd758eba63792be98989c3b411efb27c31568b327835a9",
+        "json": "999647e9552877c0b38a8ea7032ffb80daa01afdf5a4dbc807585bfa7722fbdf"
+      },
+      "model_sha256": "b84a18b516cbe89ed4e717d176235b58b495e904247341293b2b15759e2cd0de",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 45,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Source stale(NbP) scenarios need an explicit additional lifetime assumption; standard NbP is a nonce."
+    },
+    "sstis_andrew_lowe_lf9": {
+      "id": "sstis_andrew_lowe_lf9",
+      "source_protocol": "andrew_lowe",
+      "label": "ANDREW LOWE · experimental lifetimes Ta/Tb/NbP = 9",
+      "ab": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified.ab",
+      "interpretations": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified_attacks.json",
+      "source_sha256": {
+        "ab": "1e577389159962a5f6fd758eba63792be98989c3b411efb27c31568b327835a9",
+        "json": "999647e9552877c0b38a8ea7032ffb80daa01afdf5a4dbc807585bfa7722fbdf"
+      },
+      "model_sha256": "ff68572a2412a169a10751a1b2566ea234796fe8ddb7125dfbaefb9bc6bdd7da",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 12,
+      "timed_lifetimes": "Ta:9;Tb:9;NbP:9",
+      "timed_variant": true,
+      "components": 67,
+      "clocks": 24,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": "Ta/Tb/NbP lifetimes of 9 are EXPLICIT HYPOTHETICAL assumptions, not part of standard Andrew. Source stale(NbP) attack cases remain unverified."
+    },
+    "sstis_cskip": {
+      "id": "sstis_cskip",
+      "source_protocol": "cskip",
+      "label": "CSKIP · reference execution",
+      "ab": "source_benchmarks/cskip/cskip.ab",
+      "interpretations": "source_benchmarks/cskip/cskip.json",
+      "source_sha256": {
+        "ab": "3c86196b939867db882842d84f9e872bb479cb595b63e99016d0e41012d6457a",
+        "json": "fbd57d1ee6eab8279a78127d499035b4988a34a6710cecbcb0cbce5b46a233ba"
+      },
+      "model_sha256": "60c32f7b4dd78feca2989e075e766bef996eb16c8fef53673c59044a588dee0a",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 62,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_denning_sacco": {
+      "id": "sstis_denning_sacco",
+      "source_protocol": "denning_sacco",
+      "label": "DENNING SACCO · reference execution",
+      "ab": "source_benchmarks/denning_sacco/ds.ab",
+      "interpretations": "source_benchmarks/denning_sacco/denning_sacco_timed_attacks.json",
+      "source_sha256": {
+        "ab": "97a6b5477c2ef0e932299888c001d2c561fdd3f887d8e350cc856bf6916792d2",
+        "json": "09a23cd8e6ab2e9e8601fed2b26d04266a4e3cc3cb8b8d63231363e176735e85"
+      },
+      "model_sha256": "28df628dbbeea53c234dfd8d1c6e4340bcf5e99f5bf3dbc779baeb7a7714b149",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 11,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 32,
+      "clocks": 14,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_kao_chow": {
+      "id": "sstis_kao_chow",
+      "source_protocol": "kao_chow",
+      "label": "KAO CHOW · reference execution",
+      "ab": "source_benchmarks/kao_chow/kao_chow.ab",
+      "interpretations": "source_benchmarks/kao_chow/kao_chow1.json",
+      "source_sha256": {
+        "ab": "7df37b358525b41f3da90df6095512fff00ba682f5300ed2698a4e684ca2f119",
+        "json": "c24c3057951e817b70e0051fc3c0a921f13bc796b5a2d34e229ee6da80b49213"
+      },
+      "model_sha256": "75b2533e20d0603d24036f8265817490f7c5226a5ab5f27fed903e0c7e41a109",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 13,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 51,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_nspkt": {
+      "id": "sstis_nspkt",
+      "source_protocol": "nspkt",
+      "label": "NSPKT · reference execution",
+      "ab": "source_benchmarks/nspkt/nspkt.ab",
+      "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+      "source_sha256": {
+        "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+        "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+      },
+      "model_sha256": "639390b5bb1c5b1d6577fb9dcecfdaf1ac2cf92cc4b4d04ffc27da9d3f2d997f",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 10,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 29,
+      "clocks": 14,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_nspkt_lf9": {
+      "id": "sstis_nspkt_lf9",
+      "source_protocol": "nspkt",
+      "label": "NSPKT · experimental lifetime 9",
+      "ab": "source_benchmarks/nspkt/nspkt.ab",
+      "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+      "source_sha256": {
+        "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+        "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+      },
+      "model_sha256": "683067289eb87ced2be9c2cab98e6445a419d89c8865316ac51e96320f991824",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 10,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 44,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_nspkt_lowe": {
+      "id": "sstis_nspkt_lowe",
+      "source_protocol": "nspkt_lowe",
+      "label": "NSPKT LOWE · reference execution",
+      "ab": "source_benchmarks/nspkt_lowe/nspk_lowe_timed.ab",
+      "interpretations": "source_benchmarks/nspkt_lowe/nspk_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "ee895def6df1d97c9c5a72e97585f773ad2b87fadc7de131bf6719754949ca24",
+        "json": "e1f3e5da1b0bfb3a4cc2c31c8253bc6513f07dc5f364fdcb16ceeadf65b5f98e"
+      },
+      "model_sha256": "2173288a6aa00097bd0725d32e4ae60fb5eb2ebd5ad5aa7caa6173a1ffb6c193",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 29,
+      "clocks": 14,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_nssk": {
+      "id": "sstis_nssk",
+      "source_protocol": "nssk",
+      "label": "NSSK · reference execution",
+      "ab": "source_benchmarks/nssk/nssk.ab",
+      "interpretations": "source_benchmarks/nssk/nssk.json",
+      "source_sha256": {
+        "ab": "ddd23ea45395f5ff79e26973bc091f0495d05274bcc799364c2ab4e840387ec9",
+        "json": "2d66dee16ead07fa212c4bba9bfd753b95a47244abdba8e21c7082001a11655d"
+      },
+      "model_sha256": "3e98adf08917f1f1b7b92e271923e5c2aab384a8372c527622b03bc4cf94b716",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 13,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 50,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_sp2sp": {
+      "id": "sstis_sp2sp",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP · reference execution",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "85d29abe4380ff3cce67c2a4ea354f486dc57420c4a41a3aa971f1939fceed0e",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 5,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 23,
+      "clocks": 14,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_sp2sp_lf9": {
+      "id": "sstis_sp2sp_lf9",
+      "source_protocol": "sp2sp",
+      "label": "SP2SP · explicit lifetime 9 (experimental)",
+      "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+      "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+      "source_sha256": {
+        "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+        "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+      },
+      "model_sha256": "feeb34ff46184df0122afb0a55e87b2eeb4988edc5c5bfb2c7f4d01699f2399a",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 3,
+      "scenario_count": 5,
+      "timed_lifetimes": "RND_A:9;RND_B:9",
+      "timed_variant": true,
+      "components": 40,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wlp": {
+      "id": "sstis_wlp",
+      "source_protocol": "wlp",
+      "label": "WLP · reference execution",
+      "ab": "source_benchmarks/wlp/wlp.ab",
+      "interpretations": "source_benchmarks/wlp/wlp_attacks_extended.json",
+      "source_sha256": {
+        "ab": "206a172f2d824586c8bf3f5d57f214fa2b48377a3e5c8eebe3a246ff973ff6cc",
+        "json": "954f60ddce67ec5e14139a6f0beb578df2fb343543c76f3f5c338fa8c33169d7"
+      },
+      "model_sha256": "d3b9a667b8c07413756f9158dd16394534ffd1cde972ec7392da2024c7f523bb",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 38,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wlp_1": {
+      "id": "sstis_wlp_1",
+      "source_protocol": "wlp_1",
+      "label": "WLP 1 · reference execution",
+      "ab": "source_benchmarks/wlp_1/wlp_pi1_imed.ab",
+      "interpretations": "source_benchmarks/wlp_1/wlp_pi1_imed_attacks.json",
+      "source_sha256": {
+        "ab": "b4839da3b134ff3e59375532a6faa4e8b6352133e46abce125ca73d99c226183",
+        "json": "ecb36ac3c2dde4838d670fe1335187fedb2436169a1a9440b62f9973c4514eb1"
+      },
+      "model_sha256": "1a80447593ad66ea7d2a16ad484c99e6d9958486e2adb1ccea1b692653b92bf0",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 12,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 41,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wlp_2": {
+      "id": "sstis_wlp_2",
+      "source_protocol": "wlp_2",
+      "label": "WLP 2 · reference execution",
+      "ab": "source_benchmarks/wlp_2/wlp_pi2_timed.ab",
+      "interpretations": "source_benchmarks/wlp_2/wlp_pi2_timed_attacks.json",
+      "source_sha256": {
+        "ab": "f51abbfa28d536fca9dd24817009d870ef671c15f2d9d2449b7b45b7ad0bad03",
+        "json": "b093a51b55afbfa1ea1a5947c494e169e5ca3a9dded1f44573a303e03080e3d5"
+      },
+      "model_sha256": "4a3216589ad5ffce4f24bae390b70abebcc7b836ae5217dc157cbe5d0e485e93",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 14,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 41,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wlp_3": {
+      "id": "sstis_wlp_3",
+      "source_protocol": "wlp_3",
+      "label": "WLP 3 · reference execution",
+      "ab": "source_benchmarks/wlp_3/wlp_pi3_timed.ab",
+      "interpretations": "source_benchmarks/wlp_3/wlp_pi3_timed_attacks.json",
+      "source_sha256": {
+        "ab": "274722682f5b6453da4facb1b3b997f379ba9e600a99c5039356c4fa4de37c04",
+        "json": "cf900ad917d5ae9288c396d7b43474ee3833baaea0bce93b0608122e73288121"
+      },
+      "model_sha256": "2a97be27bd8bfff39fbafe82c91a9f788e20cac517fd5cc894dc25a7ef084880",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 14,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 42,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wmf": {
+      "id": "sstis_wmf",
+      "source_protocol": "wmf",
+      "label": "WMF · reference execution",
+      "ab": "source_benchmarks/wmf/wmf.ab",
+      "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+      "source_sha256": {
+        "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+      },
+      "model_sha256": "51594094ad713d6a45a32dc251acae3af029bd767c17473d17030499fcfc946f",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 2,
+      "scenario_count": 13,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 28,
+      "clocks": 10,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_wmft_lowe": {
+      "id": "sstis_wmft_lowe",
+      "source_protocol": "wmft_lowe",
+      "label": "WMFT LOWE · reference execution",
+      "ab": "source_benchmarks/wmft_lowe/wmf_lowe_timed.ab",
+      "interpretations": "source_benchmarks/wmft_lowe/wmf_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "079db91ba9bc211afad339764a217dc81e9f2fecf35249c9efcba88004c9e404",
+        "json": "f73ecaf091a04aaeb70b19d6d5db111c9bd744434f16ee85ef9d326d9e43ff24"
+      },
+      "model_sha256": "40d0f84ce024fc93a24f5055a43e2338482f634d8efb5aee7c4837d88c47ebbd",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 11,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 44,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom": {
+      "id": "sstis_yahalom",
+      "source_protocol": "yahalom",
+      "label": "YAHALOM · reference execution",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "25b58c038258a268380d09be72184127cf6314a13688984295d5b5cb1d73c9c9",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 11,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 57,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom_lf9": {
+      "id": "sstis_yahalom_lf9",
+      "source_protocol": "yahalom",
+      "label": "YAHALOM · explicit lifetime 9 (experimental)",
+      "ab": "source_benchmarks/yahalom/yahalom.ab",
+      "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+      "source_sha256": {
+        "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+        "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+      },
+      "model_sha256": "3405386fdeb3e6127c143992068c07e889e9ac70fee99c710fb58c18b81ae22f",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 11,
+      "timed_lifetimes": "Ta:9;Tb:9",
+      "timed_variant": true,
+      "components": 89,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom_BAN": {
+      "id": "sstis_yahalom_BAN",
+      "source_protocol": "yahalom_BAN",
+      "label": "YAHALOM BAN · reference execution",
+      "ab": "source_benchmarks/yahalom_BAN/yahalom_ban_timed.ab",
+      "interpretations": "source_benchmarks/yahalom_BAN/yahalom_ban_timed_attacks.json",
+      "source_sha256": {
+        "ab": "4c2cf6525d41a8f9c3ebdcc4f1b734acd37bc276e725a52f50139c432878cf59",
+        "json": "6072d76510a6ab306c0559f122c68008c88b5369a25c8b59888631b0377ff2c8"
+      },
+      "model_sha256": "abdc039ea77a15190654e2eb9dcc2d076abf4ab37b13175b6cdc1d273e43e5a8",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 15,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 57,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom_lowe": {
+      "id": "sstis_yahalom_lowe",
+      "source_protocol": "yahalom_lowe",
+      "label": "YAHALOM LOWE · reference execution",
+      "ab": "source_benchmarks/yahalom_lowe/yahalom_lowe_timed.ab",
+      "interpretations": "source_benchmarks/yahalom_lowe/yahalom_lowe_timed_attacks.json",
+      "source_sha256": {
+        "ab": "729029ce78593211f1dcf965c90e69517ac631cd4bb5bbceeb078e1a3c6f21a8",
+        "json": "683e8166620acef541b688f448637e688da98590fb40d0f78ffa59689836ae01"
+      },
+      "model_sha256": "5c3c2594cd0151bb504c408bb61d02a6b5048a167225d748f6b206d02e9e2881",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 5,
+      "scenario_count": 15,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 56,
+      "clocks": 22,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom_lowe_3sessions": {
+      "id": "sstis_yahalom_lowe_3sessions",
+      "source_protocol": "yahalom_lowe_3sessions",
+      "label": "YAHALOM LOWE 3SESSIONS · reference execution",
+      "ab": "source_benchmarks/yahalom_lowe_3sessions/yahalom_lowe_timed.ab",
+      "interpretations": "source_benchmarks/yahalom_lowe_3sessions/yahalom_attacks_3sessions.json",
+      "source_sha256": {
+        "ab": "729029ce78593211f1dcf965c90e69517ac631cd4bb5bbceeb078e1a3c6f21a8",
+        "json": "81180beb6e527be4dc9f6a31da0c789e53d6752aaf556c96052144ef217c28bb"
+      },
+      "model_sha256": "f1fc2d5c4f59380e1b95d68d092ac38972abfc963f1e6865ff5baf53ba5b7b01",
+      "sessions": 3,
+      "run": "honest_3sessions",
+      "steps": 5,
+      "scenario_count": 8,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 67,
+      "clocks": 33,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    },
+    "sstis_yahalom_paulson": {
+      "id": "sstis_yahalom_paulson",
+      "source_protocol": "yahalom_paulson",
+      "label": "YAHALOM PAULSON · reference execution",
+      "ab": "source_benchmarks/yahalom_paulson/yahalom_paulson_timed.ab",
+      "interpretations": "source_benchmarks/yahalom_paulson/yahalom_paulson_timed_attacks.json",
+      "source_sha256": {
+        "ab": "e861a419251715617f5c730d763d70e36f3fa4a59c4565a121a273bd20131154",
+        "json": "4b850fe9c4cc533416c75389b4c1e1cf9a4714240bb0bdb15b1fd69986e73840"
+      },
+      "model_sha256": "20650d02b50af21bb65d3306876a109bcba558ddf535fc959aad867e84a3ff48",
+      "sessions": 2,
+      "run": "honest",
+      "steps": 4,
+      "scenario_count": 14,
+      "timed_lifetimes": null,
+      "timed_variant": false,
+      "components": 57,
+      "clocks": 18,
+      "profile_names": [
+        "message",
+        "role_flags",
+        "role_ages"
+      ],
+      "bound": 2,
+      "predicate": "p1",
+      "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+      "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+      "source_warning": ""
+    }
+  }
+}

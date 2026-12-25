@@ -1,0 +1,1745 @@
+{
+  "description": "24 SSTIIS input contracts for TIS/TIIS security protocol catalog",
+  "scope": "restricted split-step NTA / TIIS; NOT a separate proved semantics",
+  "models": {
+    "sstis_andrew": {
+      "source_nta_sha256": "28e05a27f633b3d94ba93b4d115b06a47cb9b1d930ed1e96d7d32f5a52944fd0",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_andrew_BAN": {
+      "source_nta_sha256": "64cb9e0143a8982700e4d5221883de93c7f014610c98235800d6801177cd406f",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_andrew_lowe": {
+      "source_nta_sha256": "b2609a7edbed2a0d0fc192a9dfa42baf82d34a9df3ae421f323f60dfbd8cb887",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_cskip": {
+      "source_nta_sha256": "71eb49e57e7511158826e9240a854a0775a48485b6847c7e9660a7eb5d1611ee",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_denning_sacco": {
+      "source_nta_sha256": "0181a5596a825509988a8abc4b495069d57efd8e9ff75c4e20c01ec6c4e804c0",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_kao_chow": {
+      "source_nta_sha256": "78fb2335a708fc2b591a3e82b74856602de9e21b4c37cfc6d0ec81cc5e740aca",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_nspkt": {
+      "source_nta_sha256": "fef032cb131c5c3dcbf8d798d0193fde6246d88b867f35e038bf6857e9957d80",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_nspkt_lf9": {
+      "source_nta_sha256": "8a17af703e5335bd163c1602c914272170d61b79e1a2ecf08ce54c047436b3c2",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_nspkt_lowe": {
+      "source_nta_sha256": "448a5a82f7a7748a921a7e880476ee745983ac3aaf44981567f5ee6e4bf2d128",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_nssk": {
+      "source_nta_sha256": "cb60f95591ff1958fb54ee645c2c61526cd38028c30203e3dc005ee6a03edf35",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_sp2sp": {
+      "source_nta_sha256": "1b60b0ab6d4b68f2fdf15474ef4bf02d1be23de47e802852a9bc55f1c4b542b7",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_sp2sp_lf9": {
+      "source_nta_sha256": "fd5a4e4d13e425b2a08a88768508e40b7dade56821920e66895e950af71510c5",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 6,
+        "send_labels": 6,
+        "deliver_labels": 6,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 9,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 10,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 11,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 12,
+            "deliver_label": 6
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wlp": {
+      "source_nta_sha256": "59dbefee594efe626a2c0b05f9304f84795ff02a5606cc9b15910c811b01e653",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wlp_1": {
+      "source_nta_sha256": "8a0bdacb8555d9d6dc870ae471d3ed490caaab43916934b15dcd3fce70736796",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wlp_2": {
+      "source_nta_sha256": "3c3b81705888630fc7b1f41622760723f72299c0ae7c87358208b0d09445d8af",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wlp_3": {
+      "source_nta_sha256": "db8ec432a1956bd2832d5b9852dba36f95f667aa885039888c086441b96a749c",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wmf": {
+      "source_nta_sha256": "b0da9e0f4a288ee7d2a03159d33a4d9c6fea50ae9524da806cfa2acd8b55eb6e",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 4,
+        "send_labels": 4,
+        "deliver_labels": 4,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 5,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 6,
+            "deliver_label": 2
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 7,
+            "deliver_label": 3
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 8,
+            "deliver_label": 4
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_wmft_lowe": {
+      "source_nta_sha256": "e608bf95b56f13dcacea7cb654b3c648119b56e6ea2a7b93330ca658d8601114",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom": {
+      "source_nta_sha256": "8dac96d562fed537016da8ac62b334f850bafd91c9b3c0708bc8b4bc9ea44f90",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom_BAN": {
+      "source_nta_sha256": "c58e38b67e1b57aacc3b2d9a398b22b833aa80aebb65c88f7c5d38693bbd980c",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom_lf9": {
+      "source_nta_sha256": "16847998a9d523a8b384b3dbbeaf4f1ae8717d9f62c864d8ff94dada228f26e5",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom_lowe": {
+      "source_nta_sha256": "a9d57f1b8fb31704689cf2f02cf1b2340a8586b3941479b906ffafd74171be9b",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 10,
+        "send_labels": 10,
+        "deliver_labels": 10,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 11,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 12,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 13,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 14,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 15,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 10
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom_lowe_3sessions": {
+      "source_nta_sha256": "1f6565a5a1f3e66573e3fd6e1b65cfc8d47c83bac7b971c3a1358a0c4d31412a",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 15,
+        "send_labels": 15,
+        "deliver_labels": 15,
+        "participating_execution_automata": 3,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 16,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 17,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 18,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 19,
+            "deliver_label": 4
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "5",
+            "send_label": 20,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 21,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 22,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 23,
+            "deliver_label": 8
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 24,
+            "deliver_label": 9
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "5",
+            "send_label": 25,
+            "deliver_label": 10
+          },
+          {
+            "run": "r3",
+            "session": "3",
+            "step": "1",
+            "send_label": 26,
+            "deliver_label": 11
+          },
+          {
+            "run": "r3",
+            "session": "3",
+            "step": "2",
+            "send_label": 27,
+            "deliver_label": 12
+          },
+          {
+            "run": "r3",
+            "session": "3",
+            "step": "3",
+            "send_label": 28,
+            "deliver_label": 13
+          },
+          {
+            "run": "r3",
+            "session": "3",
+            "step": "4",
+            "send_label": 29,
+            "deliver_label": 14
+          },
+          {
+            "run": "r3",
+            "session": "3",
+            "step": "5",
+            "send_label": 30,
+            "deliver_label": 15
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    },
+    "sstis_yahalom_paulson": {
+      "source_nta_sha256": "01751b4e07c1b21839786691660f9f49cb9f47c32b3ee26d76fb38a4c3d4776a",
+      "validation": {
+        "verified": true,
+        "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+        "phase_pairs": 8,
+        "send_labels": 8,
+        "deliver_labels": 8,
+        "participating_execution_automata": 2,
+        "pairs": [
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "1",
+            "send_label": 9,
+            "deliver_label": 1
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "2",
+            "send_label": 10,
+            "deliver_label": 2
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "3",
+            "send_label": 11,
+            "deliver_label": 3
+          },
+          {
+            "run": "r1",
+            "session": "1",
+            "step": "4",
+            "send_label": 12,
+            "deliver_label": 4
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "1",
+            "send_label": 13,
+            "deliver_label": 5
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "2",
+            "send_label": 14,
+            "deliver_label": 6
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "3",
+            "send_label": 15,
+            "deliver_label": 7
+          },
+          {
+            "run": "r2",
+            "session": "2",
+            "step": "4",
+            "send_label": 16,
+            "deliver_label": 8
+          }
+        ]
+      },
+      "native_backend": "smtreach4tiis-K-archive",
+      "status": "validated split-step + TIIS; no separate SSTIIS equivalence theorem"
+    }
+  }
+}
