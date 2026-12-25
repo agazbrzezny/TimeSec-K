@@ -1,0 +1,65 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB",
+    "KI"
+  ],
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB",
+    "KI": "KI-",
+    "KI-": "KI"
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": [
+      "KI-"
+    ]
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ],
+    "2:1": [
+      "Nonce#2"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1",
+  "delivery_choices": {
+    "2:2": {
+      "drop": true,
+      "inject": [
+        "<KA,Nonce#1>",
+        "<KA,Nonce#2>",
+        "A"
+      ]
+    }
+  },
+  "description": "Explicit relay: A binds at checked ACCEPT; B binds on decryptable step 3 receipt; step 4 SEND uses B binding.",
+  "receiver_checks": {
+    "2:2": "session_nonce"
+  },
+  "observe_receiver_decisions": true,
+  "receiver_bindings": {
+    "2:2": "Nonce#2"
+  },
+  "binding_relays": [
+    "2:3"
+  ]
+}

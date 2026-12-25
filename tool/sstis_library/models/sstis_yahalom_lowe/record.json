@@ -1,0 +1,30 @@
+{
+  "id": "sstis_yahalom_lowe",
+  "source_protocol": "yahalom_lowe",
+  "label": "YAHALOM LOWE · reference execution",
+  "ab": "source_benchmarks/yahalom_lowe/yahalom_lowe_timed.ab",
+  "interpretations": "source_benchmarks/yahalom_lowe/yahalom_lowe_timed_attacks.json",
+  "source_sha256": {
+    "ab": "729029ce78593211f1dcf965c90e69517ac631cd4bb5bbceeb078e1a3c6f21a8",
+    "json": "683e8166620acef541b688f448637e688da98590fb40d0f78ffa59689836ae01"
+  },
+  "model_sha256": "5c3c2594cd0151bb504c408bb61d02a6b5048a167225d748f6b206d02e9e2881",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 5,
+  "scenario_count": 15,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 56,
+  "clocks": 22,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

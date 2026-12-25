@@ -1,0 +1,8 @@
+{
+  "status": "validated",
+  "active_branches_checked": 5,
+  "active_environment_edges_checked": 9,
+  "local_gate_updates_checked": 208,
+  "disabled_prestate_cases": 39,
+  "scope": "Exhaustive local singleton table check using independent Horn saturation."
+}

@@ -1,0 +1,23 @@
+{
+  "runs": [
+    {
+      "name": "controlled_honest",
+      "comment": "Derived SP2SP response-prefix experiment; use build_replay_experiments.py, not generic JSON override compilation.",
+      "overrides": []
+    }
+  ],
+  "controlled_experiment": {
+    "mode": "honest",
+    "source_protocol": "sp2sp",
+    "capture": {
+      "session": 1,
+      "step": 2
+    },
+    "target": {
+      "session": 2,
+      "step": 2
+    },
+    "response_policy": "freshness only",
+    "message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>"
+  }
+}

@@ -1,0 +1,49 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  python-smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash tool/test_smoke.sh
+
+  # Builds every native engine from source and runs the complete regression
+  # suite against them. The smoke job above stays dependency-free.
+  native-full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # tests/test_formula_builder_parser.py runs the browser formula parser under Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ make patch libboost-filesystem-dev z3 libz3-dev
+      - name: Build native engines
+        run: |
+          bash tool/native/BUILD_NATIVE.sh
+          bash tool/bmc_archive/BUILD_ARCHIVE_EXTENDED.sh
+          bash tool/build_nested_native.sh
+      - name: Full regression suite
+        working-directory: tool
+        run: python3 -m unittest discover -s tests -p "test_*.py"
+      - name: Opt-in native C++/SMT comparisons
+        working-directory: tool
+        env:
+          TIMESEC_NATIVE_TESTS: '1'
+        run: |
+          for suite in test_kp_compositional_nta.py test_kp_factored_observers.py test_kp_native_point.py test_kp_nested_native.py test_kp_nta_bridge.py test_kp_release_audit.py; do
+            python3 -m unittest discover -s tests -p "$suite"
+          done

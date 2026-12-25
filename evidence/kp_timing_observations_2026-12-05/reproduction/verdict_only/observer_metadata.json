@@ -1,0 +1,1347 @@
+{
+  "active_delivery": {
+    "scope": "Finite active delivery with a receiver response deadline measured from its own challenge SEND to the decision. Content-valid responses accept at age <= limit, reject at age > limit; invalid content always rejects. No urgency, no timestamp-origin or unbounded security claim. Clocks are hidden from agents. Acceptance additionally requires the idealised actual-payload age guard at decision, reset only at declared fresh-atom generation; no timestamp implementation or observable clock. If both limits fail, response-deadline rejection takes priority. Agent observations include own slot verdicts.",
+    "choices": {
+      "2:2": {
+        "drop": true,
+        "inject": [
+          "<KA,Nonce#1>",
+          "<KA,Nonce#2>",
+          "A"
+        ]
+      }
+    },
+    "branches": [
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "expected": "<KA,Nonce#2>",
+        "receiver": "A",
+        "kind": "drop",
+        "label": 9,
+        "location": 5,
+        "atom": "p10"
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "expected": "<KA,Nonce#2>",
+        "receiver": "A",
+        "kind": "inject",
+        "message": "<KA,Nonce#1>",
+        "match": false,
+        "send_label": 10,
+        "deliver_label": 11,
+        "transit_location": 6,
+        "transit_atom": "p11",
+        "delivery_location": 7,
+        "unmatched_atom": "p12"
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "expected": "<KA,Nonce#2>",
+        "receiver": "A",
+        "kind": "inject",
+        "message": "<KA,Nonce#2>",
+        "match": true,
+        "send_label": 12,
+        "deliver_label": 13,
+        "transit_location": 8,
+        "transit_atom": "p13",
+        "delivery_location": 4,
+        "unmatched_atom": null
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "expected": "<KA,Nonce#2>",
+        "receiver": "A",
+        "kind": "inject",
+        "message": "A",
+        "match": false,
+        "send_label": 14,
+        "deliver_label": 15,
+        "transit_location": 9,
+        "transit_atom": "p14",
+        "delivery_location": 10,
+        "unmatched_atom": "p15"
+      }
+    ],
+    "descriptions": {
+      "p10": "Session 2, step 2: original message suppressed (terminal)",
+      "p11": "Session 2, step 2: intruder injection in transit: <KA,Nonce#1>",
+      "p12": "Session 2, step 2: raw mismatching receipt, receiver check pending: <KA,Nonce#1>",
+      "p13": "Session 2, step 2: intruder injection in transit: <KA,Nonce#2>",
+      "p14": "Session 2, step 2: intruder injection in transit: A",
+      "p15": "Session 2, step 2: raw mismatching receipt, receiver check pending: A",
+      "p16": "Session 2, step 2: raw receipt, receiver check pending: <KA,Nonce#2>",
+      "p17": "Session 2, step 2: receiver accepted wrong ground term (terminal): <KA,Nonce#1>",
+      "p18": "Session 2, step 2: receiver rejected wrong ground term (terminal): <KA,Nonce#1>",
+      "p19": "Session 2, step 2: raw receipt, receiver check pending: <KA,Nonce#2>",
+      "p20": "Session 2, step 2: receiver accepted wrong ground term (terminal): A",
+      "p21": "Session 2, step 2: receiver rejected wrong ground term (terminal): A",
+      "p22": "Session 2, step 2: receiver rejected late response: <KA,Nonce#2>",
+      "p23": "Session 2, step 2: receiver rejected late response: <KA,Nonce#1>",
+      "p24": "Session 2, step 2: receiver rejected late response: <KA,Nonce#2>",
+      "p25": "Session 2, step 2: idealised age rejection of Nonce#2 (actual payload)",
+      "p26": "Session 2, step 2: idealised age rejection of Nonce#1 (actual payload)",
+      "p27": "Session 2, step 2: idealised age rejection of Nonce#2 (actual payload)"
+    },
+    "receiver_checks": {
+      "2:2": "ciphertext_shape"
+    },
+    "decisions": [
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "ciphertext_shape",
+        "delivery_label": 4,
+        "decision_label": 16,
+        "message": "<KA,Nonce#2>",
+        "expected": "<KA,Nonce#2>",
+        "match": true,
+        "receipt_location": 11,
+        "receipt_atom": "p16",
+        "accepted_location": 4,
+        "accepted_atom": null,
+        "rejected_location": null,
+        "rejected_atom": null,
+        "outcome": "accept",
+        "deadline": {
+          "clock": "x2",
+          "limit": 5,
+          "generation_label": 7,
+          "component": 1,
+          "receiver": "A"
+        },
+        "timeout_label": 20,
+        "timeout_location": 17,
+        "timeout_atom": "p22",
+        "received_age": {
+          "clock": "x4",
+          "term": "Nonce#2",
+          "generation_label": 7,
+          "generation_session": 2,
+          "generation_step": 1,
+          "generator": "A",
+          "component": 1,
+          "limit": 5
+        },
+        "age_reject_label": 23,
+        "age_reject_location": 20,
+        "age_reject_atom": "p25"
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "ciphertext_shape",
+        "delivery_label": 11,
+        "decision_label": 17,
+        "message": "<KA,Nonce#1>",
+        "expected": "<KA,Nonce#2>",
+        "match": false,
+        "receipt_location": 7,
+        "receipt_atom": "p12",
+        "accepted_location": 12,
+        "accepted_atom": "p17",
+        "rejected_location": 13,
+        "rejected_atom": "p18",
+        "outcome": "accept",
+        "deadline": {
+          "clock": "x2",
+          "limit": 5,
+          "generation_label": 7,
+          "component": 1,
+          "receiver": "A"
+        },
+        "timeout_label": 21,
+        "timeout_location": 18,
+        "timeout_atom": "p23",
+        "received_age": {
+          "clock": "x3",
+          "term": "Nonce#1",
+          "generation_label": 5,
+          "generation_session": 1,
+          "generation_step": 1,
+          "generator": "A",
+          "component": 0,
+          "limit": 5
+        },
+        "age_reject_label": 24,
+        "age_reject_location": 21,
+        "age_reject_atom": "p26"
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "ciphertext_shape",
+        "delivery_label": 13,
+        "decision_label": 18,
+        "message": "<KA,Nonce#2>",
+        "expected": "<KA,Nonce#2>",
+        "match": true,
+        "receipt_location": 14,
+        "receipt_atom": "p19",
+        "accepted_location": 4,
+        "accepted_atom": null,
+        "rejected_location": null,
+        "rejected_atom": null,
+        "outcome": "accept",
+        "deadline": {
+          "clock": "x2",
+          "limit": 5,
+          "generation_label": 7,
+          "component": 1,
+          "receiver": "A"
+        },
+        "timeout_label": 22,
+        "timeout_location": 19,
+        "timeout_atom": "p24",
+        "received_age": {
+          "clock": "x4",
+          "term": "Nonce#2",
+          "generation_label": 7,
+          "generation_session": 2,
+          "generation_step": 1,
+          "generator": "A",
+          "component": 1,
+          "limit": 5
+        },
+        "age_reject_label": 25,
+        "age_reject_location": 22,
+        "age_reject_atom": "p27"
+      },
+      {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "ciphertext_shape",
+        "delivery_label": 15,
+        "decision_label": 19,
+        "message": "A",
+        "expected": "<KA,Nonce#2>",
+        "match": false,
+        "receipt_location": 10,
+        "receipt_atom": "p15",
+        "accepted_location": 15,
+        "accepted_atom": "p20",
+        "rejected_location": 16,
+        "rejected_atom": "p21",
+        "outcome": "reject",
+        "deadline": {
+          "clock": "x2",
+          "limit": 5,
+          "generation_label": 7,
+          "component": 1,
+          "receiver": "A"
+        }
+      }
+    ],
+    "receiver_deadlines": {
+      "2:2": {
+        "clock": "x2",
+        "limit": 5,
+        "generation_label": 7,
+        "component": 1,
+        "receiver": "A"
+      }
+    },
+    "received_term_max_age": {
+      "2:2": 5
+    },
+    "received_term_timers": {
+      "Nonce#1": {
+        "clock": "x3",
+        "term": "Nonce#1",
+        "generation_label": 5,
+        "generation_session": 1,
+        "generation_step": 1,
+        "generator": "A",
+        "component": 0
+      },
+      "Nonce#2": {
+        "clock": "x4",
+        "term": "Nonce#2",
+        "generation_label": 7,
+        "generation_session": 2,
+        "generation_step": 1,
+        "generator": "A",
+        "component": 1
+      }
+    }
+  },
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 0,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 7,
+      "labels": [
+        7
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#2>",
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 8,
+      "labels": [
+        8
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "drop",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "I",
+      "source_label": 9,
+      "labels": [
+        9
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "I",
+      "source_label": 10,
+      "labels": [
+        10
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 11,
+      "labels": [
+        11
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "I",
+      "source_label": 12,
+      "labels": [
+        12
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 13,
+      "labels": [
+        13
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "I",
+      "source_label": 14,
+      "labels": [
+        14
+      ],
+      "execution_component": 1,
+      "message": "A",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 15,
+      "labels": [
+        15
+      ],
+      "execution_component": 1,
+      "message": "A",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "accept",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 16,
+      "labels": [
+        16
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "accept",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 17,
+      "labels": [
+        17
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "accept",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 18,
+      "labels": [
+        18
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 19,
+      "labels": [
+        19
+      ],
+      "execution_component": 1,
+      "message": "A",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 20,
+      "labels": [
+        20
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 21,
+      "labels": [
+        21
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 22,
+      "labels": [
+        22
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 23,
+      "labels": [
+        23
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 24,
+      "labels": [
+        24
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "reject",
+      "sender": "A",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 25,
+      "labels": [
+        25
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Finite active delivery with a receiver response deadline measured from its own challenge SEND to the decision. Content-valid responses accept at age <= limit, reject at age > limit; invalid content always rejects. No urgency, no timestamp-origin or unbounded security claim. Clocks are hidden from agents. Acceptance additionally requires the idealised actual-payload age guard at decision, reset only at declared fresh-atom generation; no timestamp implementation or observable clock. If both limits fail, response-deadline rejection takes priority. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "universe": [
+      "<KA,Nonce#1>",
+      "<KA,Nonce#2>",
+      "<KB,Nonce#1>",
+      "<KB,Nonce#2>",
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KA-",
+      "KB",
+      "KB-",
+      "KI",
+      "KI-",
+      "Nonce#1",
+      "Nonce#2"
+    ],
+    "components": {
+      "A": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 12,
+        "permanently_blocked_labels": [],
+        "transitions": 124,
+        "decision_memory": [
+          {},
+          {},
+          {},
+          {
+            "2:2": "accept"
+          },
+          {
+            "2:2": "reject"
+          },
+          {},
+          {
+            "2:2": "accept"
+          },
+          {
+            "2:2": "reject"
+          },
+          {
+            "2:2": "accept"
+          },
+          {
+            "2:2": "reject"
+          },
+          {
+            "2:2": "accept"
+          },
+          {
+            "2:2": "reject"
+          }
+        ]
+      },
+      "B": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 12,
+        "decision_memory": [
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "I": {
+        "component": 4,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ]
+        ],
+        "unreachable_reserved_location": 16,
+        "permanently_blocked_labels": [],
+        "transitions": 112,
+        "decision_memory": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "descriptions": {
+      "p28": "Agent A can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p29": "Agent A can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p30": "Agent A can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p31": "Agent A can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p32": "Agent A can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p33": "Agent A can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p34": "Agent A can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p35": "Agent A recorded own accept decision at session:step 2:2 (not global correctness)",
+      "p36": "Agent A recorded own reject decision at session:step 2:2 (not global correctness)",
+      "p37": "Agent A: finite knowledge state 0",
+      "p38": "Agent A: finite knowledge state 1",
+      "p39": "Agent A: finite knowledge state 2",
+      "p40": "Agent A: finite knowledge state 3",
+      "p41": "Agent A: finite knowledge state 4",
+      "p42": "Agent A: finite knowledge state 5",
+      "p43": "Agent A: finite knowledge state 6",
+      "p44": "Agent A: finite knowledge state 7",
+      "p45": "Agent A: finite knowledge state 8",
+      "p46": "Agent A: finite knowledge state 9",
+      "p47": "Agent A: finite knowledge state 10",
+      "p48": "Agent A: finite knowledge state 11",
+      "p49": "Agent A: finite knowledge state 12 (unreachable reserved valuation)",
+      "p50": "Agent B can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p51": "Agent B can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p52": "Agent B can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p53": "Agent B can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p54": "Agent B can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p55": "Agent B can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p56": "Agent B can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p57": "Agent B: finite knowledge state 0",
+      "p58": "Agent B: finite knowledge state 1",
+      "p59": "Agent B: finite knowledge state 2",
+      "p60": "Agent B: finite knowledge state 3",
+      "p61": "Agent B: finite knowledge state 4 (unreachable reserved valuation)",
+      "p62": "Agent I can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p63": "Agent I can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p64": "Agent I can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p65": "Agent I can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p66": "Agent I can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p67": "Agent I can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p68": "Agent I can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p69": "Agent I: finite knowledge state 0",
+      "p70": "Agent I: finite knowledge state 1",
+      "p71": "Agent I: finite knowledge state 2",
+      "p72": "Agent I: finite knowledge state 3",
+      "p73": "Agent I: finite knowledge state 4",
+      "p74": "Agent I: finite knowledge state 5",
+      "p75": "Agent I: finite knowledge state 6",
+      "p76": "Agent I: finite knowledge state 7",
+      "p77": "Agent I: finite knowledge state 8",
+      "p78": "Agent I: finite knowledge state 9",
+      "p79": "Agent I: finite knowledge state 10",
+      "p80": "Agent I: finite knowledge state 11",
+      "p81": "Agent I: finite knowledge state 12",
+      "p82": "Agent I: finite knowledge state 13",
+      "p83": "Agent I: finite knowledge state 14",
+      "p84": "Agent I: finite knowledge state 15",
+      "p85": "Agent I: finite knowledge state 16 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<KA,Nonce#1>": "p28",
+      "A:<KA,Nonce#2>": "p29",
+      "A:<KB,Nonce#1>": "p30",
+      "A:<KB,Nonce#2>": "p31",
+      "A:A": "p32",
+      "A:Nonce#1": "p33",
+      "A:Nonce#2": "p34",
+      "A:decision:2:2:accept": "p35",
+      "A:decision:2:2:reject": "p36",
+      "B:<KA,Nonce#1>": "p50",
+      "B:<KA,Nonce#2>": "p51",
+      "B:<KB,Nonce#1>": "p52",
+      "B:<KB,Nonce#2>": "p53",
+      "B:A": "p54",
+      "B:Nonce#1": "p55",
+      "B:Nonce#2": "p56",
+      "I:<KA,Nonce#1>": "p62",
+      "I:<KA,Nonce#2>": "p63",
+      "I:<KB,Nonce#1>": "p64",
+      "I:<KB,Nonce#2>": "p65",
+      "I:A": "p66",
+      "I:Nonce#1": "p67",
+      "I:Nonce#2": "p68"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "2:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A"
+          ]
+        }
+      },
+      "description": "Threshold reports: verdict only; clocks hidden. Actual-age reports assume an idealised trusted sensor.",
+      "receiver_checks": {
+        "2:2": "ciphertext_shape"
+      },
+      "observe_receiver_decisions": true,
+      "receiver_deadlines": {
+        "2:2": 5
+      },
+      "received_term_max_age": {
+        "2:2": 5
+      }
+    },
+    "decision_observation": {
+      "enabled": true,
+      "scope": "Per receiver and checked local session:step, initially none, then accept or reject. No candidate identity or global match flag is added by the verdict."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge and own-decision products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

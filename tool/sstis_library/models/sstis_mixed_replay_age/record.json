@@ -1,0 +1,163 @@
+{
+  "id": "sstis_mixed_replay_age",
+  "source_protocol": "sp2sp",
+  "label": "SP2SP mixed response prefix - age only",
+  "ab": "models/sstis_mixed_replay_age/protocol.ab",
+  "interpretations": "models/sstis_mixed_replay_age/interpretations.json",
+  "source_sha256": {
+    "ab": "74c64cbb16b7a76fbf1231767de0f2ef743095eb5b7eaa2d6b788666a626f0a1",
+    "json": "1c93014723a7b54ff00f7e2179d1a0749b0e2f7311e8861d66ca1f4e00bbb0fc"
+  },
+  "model_sha256": "6c43b7610b91914e229f566b6d4d237b302ad1a0811e39b7db2ed581b5752f4b",
+  "sessions": 2,
+  "run": "controlled_mixed_age",
+  "steps": 2,
+  "scenario_count": 1,
+  "timed_lifetimes": "RND_A:9;RND_B:9",
+  "timed_variant": true,
+  "components": 10,
+  "clocks": 6,
+  "profile_names": [
+    "mixed_decision",
+    "mixed_decoded"
+  ],
+  "bound": 16,
+  "predicate": "p18",
+  "predicate_meaning": "Objective matching challenge acceptance on the response prefix.",
+  "limitations": "One reduced two-session response-prefix NTA with mutually exclusive honest/replay sends; not a full SP2SP model or a general Dolev-Yao intruder.",
+  "source_warning": "One reduced two-session response-prefix NTA with mutually exclusive honest/replay sends; not a full SP2SP model or a general Dolev-Yao intruder. Two explicit local observation abstractions; not full agent local states.",
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "derived_scenario": true,
+  "mixed_experiment": {
+    "policy": "freshness_only",
+    "scope": "One reduced two-session response-prefix NTA with mutually exclusive honest/replay sends; not a full SP2SP model or a general Dolev-Yao intruder.",
+    "source_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+    "honest_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+    "replayed_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+    "expected_challenge": "RND_A#2",
+    "replay_challenge": "RND_A#1",
+    "lifetime": 9,
+    "capture_label": 3,
+    "replay_send_label": 11,
+    "honest_send_label": 8,
+    "honest_deliver_labels": [
+      9,
+      10
+    ],
+    "replay_deliver_labels": [
+      12,
+      13
+    ],
+    "store_component": 2,
+    "decision_component": 3,
+    "local_decision_component": 4,
+    "decoded_component": 5,
+    "properties": {
+      "pending_atom": "p17",
+      "matched_accept_atom": "p18",
+      "mismatched_accept_atom": "p19",
+      "stale_reject_atom": "p20",
+      "binding_reject_atom": "p21"
+    },
+    "local_decision_properties": {
+      "pending_atom": "p22",
+      "accept_atom": "p23",
+      "stale_reject_atom": "p24",
+      "binding_reject_atom": "p25"
+    },
+    "decoded_properties": {
+      "pending_atom": "p26",
+      "matches_atom": "p27",
+      "mismatch_atom": "p28"
+    },
+    "profiles": {
+      "mixed_decision": {
+        "A": [
+          6,
+          7,
+          4
+        ],
+        "B": [
+          8,
+          9
+        ]
+      },
+      "mixed_decoded": {
+        "A": [
+          6,
+          7,
+          4,
+          5
+        ],
+        "B": [
+          8,
+          9
+        ]
+      }
+    },
+    "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+    "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+    "reference_protoc_sha256": "ca535cf20996c90397da6695d3ec7eace4181242cf9b6f49af3fc3b459dab561",
+    "assumptions": [
+      "Two independently generated symbolic challenges; fixed lifetime 9.",
+      "Attacker can copy only the exact opaque response captured at session-1 SEND; no synthesis/decryption or arbitrary scheduling of attacks beyond this branch.",
+      "Age-only receiver checks actual received challenge age, not expected challenge identity. The decoded profile assumes A decrypts under its private key, remembers its expected nonce, and can compare values.",
+      "Both profiles intentionally abstract full local state, histories, raw messages and time readings."
+    ]
+  },
+  "outcomes": [],
+  "scenario_target": null,
+  "observation_audit": {
+    "checked": true,
+    "scope": "Local event flags, A-only decision, optional A-only decoded challenge comparison. Global policy and store hidden. No full local-state equivalence claimed."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 5,
+    "send_labels": 5,
+    "deliver_labels": 5,
+    "participating_execution_automata": 2,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 1,
+        "deliver_label": 2
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 3,
+        "deliver_label": 4
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "1",
+        "send_label": 6,
+        "deliver_label": 7
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "2",
+        "send_label": 8,
+        "deliver_label": 9
+      },
+      {
+        "run": "r3",
+        "session": "2",
+        "step": "2",
+        "send_label": 11,
+        "deliver_label": 12
+      }
+    ]
+  }
+}

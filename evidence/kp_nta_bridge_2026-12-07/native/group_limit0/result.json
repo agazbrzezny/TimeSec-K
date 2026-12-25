@@ -1,0 +1,23 @@
+{
+  "status": "unknown",
+  "source_status": "unsat",
+  "native_status": "unknown",
+  "agreement": false,
+  "formula": "EF(p2 & E[A,B](p2))",
+  "native_formula": "EF((p2 & E[A,B](p2)))",
+  "action_cut": 6,
+  "native_depth": 12,
+  "alternative_depths": "0..12",
+  "source_worlds": 12,
+  "source_roots": 3,
+  "source_zones": 43,
+  "model_sha256": "0555f15dac474a71a128e6c330af955d57998f27ac78655de1e7e0be8b22722c",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "f8ba399026319b8d9f5fa6ec2231a1cb9e8cf134d7b243a61c2e51ea5980b107",
+  "smt_bytes": 1359797,
+  "elapsed_s": 2.118,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "not_applicable",
+  "error": "Native/source mismatch or inconclusive native solver; no combined verdict"
+}

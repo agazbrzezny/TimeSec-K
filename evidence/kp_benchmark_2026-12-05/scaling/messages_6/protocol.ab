@@ -1,0 +1,6 @@
+1. A -> B : {Nonce}KB
+2. B -> A : {Nonce}KA
+3. A -> B : {Nonce}KB
+4. B -> A : {Nonce}KA
+5. A -> B : {Nonce}KB
+6. B -> A : {Nonce}KA

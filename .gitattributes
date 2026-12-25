@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.command text eol=lf
+*.woff2 binary
+*.png binary
+
+# Stored results and compiled models: keep them out of diffs and language statistics.
+evidence/** linguist-generated
+tool/sstis_library/models/** linguist-generated

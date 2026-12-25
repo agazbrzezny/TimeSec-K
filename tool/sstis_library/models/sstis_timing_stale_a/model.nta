@@ -1,0 +1,1210 @@
+network
+
+clocks 18
+# Clock convention:
+#   x0..x1 : per-run delay clocks
+#       intransit: reset at SEND; guarded by D at DELIVER (minimum physical delay)
+#     delay(run#1:r1) -> x0
+#     delay(run#2:r2) -> x1
+#   x2..x5 : ticket/timestamp age clocks; x{idx} corresponds to c[<ticket>]
+#     c[RND_A#1] -> x2
+#     c[RND_A#2] -> x3
+#     c[RND_B#1] -> x4
+#     c[RND_B#2] -> x5
+
+# Automaton #1 — execution automaton for r1
+#   Delay semantics: intransit
+#   For each step: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (new unique action label)
+#     - deliver label = L      (original .protoc label)
+#     - reset: x0 + generated item-age clocks on SEND
+#     - guard: x0 >= D(L) on DELIVER
+#     - FAIL: delivery violating a declared time guard may enter FAIL
+#   Steps (action label -> description):
+#     7 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=RND_A#1|ID_A, PHASE=send
+#     1 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=RND_A#1|ID_A, PHASE=deliver
+#     8 -> r1:sid=1,step=2,B->A,kind=honest,D=0,L=<_PuK_A,RND_B#1|K_B|RND_A#1>, PHASE=send
+#     2 -> r1:sid=1,step=2,B->A,kind=honest,D=0,L=<_PuK_A,RND_B#1|K_B|RND_A#1>, PHASE=deliver
+#     9 -> r1:sid=1,step=3,A->B,kind=honest,D=0,L=<_PuK_B,K_A|RND_B#1>, PHASE=send
+#     3 -> r1:sid=1,step=3,A->B,kind=honest,D=0,L=<_PuK_B,K_A|RND_B#1>, PHASE=deliver
+automaton #1
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+transition 0 1 7
+reset x0 x2
+end
+
+transition 1 2 1
+x0 >= 0
+end
+
+transition 2 3 8
+reset x0 x4
+end
+
+transition 3 4 13
+x0 >= 0
+x2 <= 9
+x2 >= 10
+end
+transition 3 7 14
+x0 >= 0
+x2 > 9
+x2 >= 10
+end
+transition 4 5 9
+reset x0
+end
+
+transition 5 6 15
+x0 >= 0
+x4 <= 9
+end
+transition 5 7 16
+x0 >= 0
+x4 > 9
+end
+valuation
+0 0
+1 1
+2 2
+3 3
+4 4
+5 5
+6 6
+7 7
+end
+
+end #automaton 1
+
+# Automaton #2 — execution automaton for r2
+#   Delay semantics: intransit
+#   For each step: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (new unique action label)
+#     - deliver label = L      (original .protoc label)
+#     - reset: x1 + generated item-age clocks on SEND
+#     - guard: x1 >= D(L) on DELIVER
+#     - FAIL: delivery violating a declared time guard may enter FAIL
+#   Steps (action label -> description):
+#     10 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=RND_A#2|ID_A, PHASE=send
+#     4 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=RND_A#2|ID_A, PHASE=deliver
+#     11 -> r2:sid=2,step=2,B->A,kind=honest,D=0,L=<_PuK_A,RND_B#2|K_B|RND_A#2>, PHASE=send
+#     5 -> r2:sid=2,step=2,B->A,kind=honest,D=0,L=<_PuK_A,RND_B#2|K_B|RND_A#2>, PHASE=deliver
+#     12 -> r2:sid=2,step=3,A->B,kind=honest,D=0,L=<_PuK_B,K_A|RND_B#2>, PHASE=send
+#     6 -> r2:sid=2,step=3,A->B,kind=honest,D=0,L=<_PuK_B,K_A|RND_B#2>, PHASE=deliver
+automaton #2
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+transition 0 1 10
+reset x1 x3
+end
+
+transition 1 2 4
+x1 >= 0
+end
+
+transition 2 3 11
+reset x1 x5
+end
+
+transition 3 4 17
+x1 >= 0
+x3 <= 9
+end
+transition 3 7 18
+x1 >= 0
+x3 > 9
+end
+transition 4 5 12
+reset x1
+end
+
+transition 5 6 19
+x1 >= 0
+x5 <= 9
+end
+transition 5 7 20
+x1 >= 0
+x5 > 9
+end
+valuation
+0 8
+1 9
+2 10
+3 11
+4 12
+5 13
+6 14
+7 15
+end
+
+end #automaton 2
+
+# Automaton #3 — automat wiedzowy K(A,<_PuK_A,RND_B#1|K_B|RND_A#1>)
+#   Stan 0: A nie zna <_PuK_A,RND_B#1|K_B|RND_A#1>.  Stan 1: A zna <_PuK_A,RND_B#1|K_B|RND_A#1>.
+#   0->1 na labelach: 2
+automaton #3
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 0 1 14
+end
+transition 1 1 13
+end
+
+transition 1 1 14
+end
+valuation
+0 16
+1 17
+end
+
+end #automaton 3
+
+# Automaton #4 — automat wiedzowy K(A,<_PuK_A,RND_B#2|K_B|RND_A#2>)
+#   Stan 0: A nie zna <_PuK_A,RND_B#2|K_B|RND_A#2>.  Stan 1: A zna <_PuK_A,RND_B#2|K_B|RND_A#2>.
+#   0->1 na labelach: 5
+automaton #4
+location 0
+end
+
+location 1
+end
+
+transition 0 1 17
+end
+
+transition 0 1 18
+end
+transition 1 1 17
+end
+
+transition 1 1 18
+end
+valuation
+0 18
+1 19
+end
+
+end #automaton 4
+
+# Automaton #5 — automat wiedzowy K(A,<_PuK_B,K_A|RND_B#1>)
+#   Stan 0: A nie zna <_PuK_B,K_A|RND_B#1>.  Stan 1: A zna <_PuK_B,K_A|RND_B#1>.
+#   0->1 na labelach: 9
+automaton #5
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 20
+1 21
+end
+
+end #automaton 5
+
+# Automaton #6 — automat wiedzowy K(A,<_PuK_B,K_A|RND_B#2>)
+#   Stan 0: A nie zna <_PuK_B,K_A|RND_B#2>.  Stan 1: A zna <_PuK_B,K_A|RND_B#2>.
+#   0->1 na labelach: 12
+automaton #6
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 22
+1 23
+end
+
+end #automaton 6
+
+# Automaton #7 — automat wiedzowy K(A,RND_A#1)
+#   Stan 0: A nie zna RND_A#1.  Stan 1: A zna RND_A#1.
+#   0->1 na labelach: 7
+automaton #7
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 24
+1 25
+end
+
+end #automaton 7
+
+# Automaton #8 — automat wiedzowy K(A,RND_A#1|ID_A)
+#   Stan 0: A nie zna RND_A#1|ID_A.  Stan 1: A zna RND_A#1|ID_A.
+#   0->1 na labelach: 7
+automaton #8
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 26
+1 27
+end
+
+end #automaton 8
+
+# Automaton #9 — automat wiedzowy K(A,RND_A#2)
+#   Stan 0: A nie zna RND_A#2.  Stan 1: A zna RND_A#2.
+#   0->1 na labelach: 10
+automaton #9
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 28
+1 29
+end
+
+end #automaton 9
+
+# Automaton #10 — automat wiedzowy K(A,RND_A#2|ID_A)
+#   Stan 0: A nie zna RND_A#2|ID_A.  Stan 1: A zna RND_A#2|ID_A.
+#   0->1 na labelach: 10
+automaton #10
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 30
+1 31
+end
+
+end #automaton 10
+
+# Automaton #11 — automat wiedzowy K(B,<_PuK_A,RND_B#1|K_B|RND_A#1>)
+#   Stan 0: B nie zna <_PuK_A,RND_B#1|K_B|RND_A#1>.  Stan 1: B zna <_PuK_A,RND_B#1|K_B|RND_A#1>.
+#   0->1 na labelach: 8
+automaton #11
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 32
+1 33
+end
+
+end #automaton 11
+
+# Automaton #12 — automat wiedzowy K(B,<_PuK_A,RND_B#2|K_B|RND_A#2>)
+#   Stan 0: B nie zna <_PuK_A,RND_B#2|K_B|RND_A#2>.  Stan 1: B zna <_PuK_A,RND_B#2|K_B|RND_A#2>.
+#   0->1 na labelach: 11
+automaton #12
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 34
+1 35
+end
+
+end #automaton 12
+
+# Automaton #13 — automat wiedzowy K(B,<_PuK_B,K_A|RND_B#1>)
+#   Stan 0: B nie zna <_PuK_B,K_A|RND_B#1>.  Stan 1: B zna <_PuK_B,K_A|RND_B#1>.
+#   0->1 na labelach: 3
+automaton #13
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 0 1 16
+end
+transition 1 1 15
+end
+
+transition 1 1 16
+end
+valuation
+0 36
+1 37
+end
+
+end #automaton 13
+
+# Automaton #14 — automat wiedzowy K(B,<_PuK_B,K_A|RND_B#2>)
+#   Stan 0: B nie zna <_PuK_B,K_A|RND_B#2>.  Stan 1: B zna <_PuK_B,K_A|RND_B#2>.
+#   0->1 na labelach: 6
+automaton #14
+location 0
+end
+
+location 1
+end
+
+transition 0 1 19
+end
+
+transition 0 1 20
+end
+transition 1 1 19
+end
+
+transition 1 1 20
+end
+valuation
+0 38
+1 39
+end
+
+end #automaton 14
+
+# Automaton #15 — automat wiedzowy K(B,RND_A#1)
+#   Stan 0: B nie zna RND_A#1.  Stan 1: B zna RND_A#1.
+#   0->1 na labelach: 1
+automaton #15
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+transition 1 1 1
+end
+
+valuation
+0 40
+1 41
+end
+
+end #automaton 15
+
+# Automaton #16 — automat wiedzowy K(B,RND_A#1|ID_A)
+#   Stan 0: B nie zna RND_A#1|ID_A.  Stan 1: B zna RND_A#1|ID_A.
+#   0->1 na labelach: 1
+automaton #16
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+transition 1 1 1
+end
+
+valuation
+0 42
+1 43
+end
+
+end #automaton 16
+
+# Automaton #17 — automat wiedzowy K(B,RND_A#2)
+#   Stan 0: B nie zna RND_A#2.  Stan 1: B zna RND_A#2.
+#   0->1 na labelach: 4
+automaton #17
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+valuation
+0 44
+1 45
+end
+
+end #automaton 17
+
+# Automaton #18 — automat wiedzowy K(B,RND_A#2|ID_A)
+#   Stan 0: B nie zna RND_A#2|ID_A.  Stan 1: B zna RND_A#2|ID_A.
+#   0->1 na labelach: 4
+automaton #18
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+valuation
+0 46
+1 47
+end
+
+end #automaton 18
+
+# Automaton #19 — automat wiedzowy K(B,RND_B#1)
+#   Stan 0: B nie zna RND_B#1.  Stan 1: B zna RND_B#1.
+#   0->1 na labelach: 8
+automaton #19
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 48
+1 49
+end
+
+end #automaton 19
+
+# Automaton #20 — automat wiedzowy K(B,RND_B#2)
+#   Stan 0: B nie zna RND_B#2.  Stan 1: B zna RND_B#2.
+#   0->1 na labelach: 11
+automaton #20
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 50
+1 51
+end
+
+end #automaton 20
+
+# Automaton #21 — automat wiedzowy K(I,<_PuK_A,RND_B#1|K_B|RND_A#1>)
+#   Stan 0: I nie zna <_PuK_A,RND_B#1|K_B|RND_A#1>.  Stan 1: I zna <_PuK_A,RND_B#1|K_B|RND_A#1>.
+#   0->1 na labelach: 8
+automaton #21
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 52
+1 53
+end
+
+end #automaton 21
+
+# Automaton #22 — automat wiedzowy K(I,<_PuK_A,RND_B#2|K_B|RND_A#2>)
+#   Stan 0: I nie zna <_PuK_A,RND_B#2|K_B|RND_A#2>.  Stan 1: I zna <_PuK_A,RND_B#2|K_B|RND_A#2>.
+#   0->1 na labelach: 11
+automaton #22
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 54
+1 55
+end
+
+end #automaton 22
+
+# Automaton #23 — automat wiedzowy K(I,<_PuK_B,K_A|RND_B#1>)
+#   Stan 0: I nie zna <_PuK_B,K_A|RND_B#1>.  Stan 1: I zna <_PuK_B,K_A|RND_B#1>.
+#   0->1 na labelach: 9
+automaton #23
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 56
+1 57
+end
+
+end #automaton 23
+
+# Automaton #24 — automat wiedzowy K(I,<_PuK_B,K_A|RND_B#2>)
+#   Stan 0: I nie zna <_PuK_B,K_A|RND_B#2>.  Stan 1: I zna <_PuK_B,K_A|RND_B#2>.
+#   0->1 na labelach: 12
+automaton #24
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 58
+1 59
+end
+
+end #automaton 24
+
+# Automaton #25 — automat wiedzowy K(I,RND_A#1)
+#   Stan 0: I nie zna RND_A#1.  Stan 1: I zna RND_A#1.
+#   0->1 na labelach: 7
+automaton #25
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 60
+1 61
+end
+
+end #automaton 25
+
+# Automaton #26 — automat wiedzowy K(I,RND_A#1|ID_A)
+#   Stan 0: I nie zna RND_A#1|ID_A.  Stan 1: I zna RND_A#1|ID_A.
+#   0->1 na labelach: 7
+automaton #26
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 62
+1 63
+end
+
+end #automaton 26
+
+# Automaton #27 — automat wiedzowy K(I,RND_A#2)
+#   Stan 0: I nie zna RND_A#2.  Stan 1: I zna RND_A#2.
+#   0->1 na labelach: 10
+automaton #27
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 64
+1 65
+end
+
+end #automaton 27
+
+# Automaton #28 — automat wiedzowy K(I,RND_A#2|ID_A)
+#   Stan 0: I nie zna RND_A#2|ID_A.  Stan 1: I zna RND_A#2|ID_A.
+#   0->1 na labelach: 10
+automaton #28
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 66
+1 67
+end
+
+end #automaton 28
+
+
+# Automaton #29 — SSTIS_RECEIVER_STATUS receiver=A original_label=2 GOOD=13 FAIL=14
+automaton #29
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+transition 0 1 13
+end
+
+transition 0 2 14
+end
+
+valuation
+0 68
+1 69
+2 70
+end
+
+end #automaton 29
+
+# Automaton #30 — SSTIS_RECEIVER_STATUS receiver=B original_label=3 GOOD=15 FAIL=16
+automaton #30
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+transition 0 1 15
+end
+
+transition 0 2 16
+end
+
+valuation
+0 71
+1 72
+2 73
+end
+
+end #automaton 30
+
+# Automaton #31 — SSTIS_RECEIVER_STATUS receiver=A original_label=5 GOOD=17 FAIL=18
+automaton #31
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+transition 0 1 17
+end
+
+transition 0 2 18
+end
+
+valuation
+0 74
+1 75
+2 76
+end
+
+end #automaton 31
+
+# Automaton #32 — SSTIS_RECEIVER_STATUS receiver=B original_label=6 GOOD=19 FAIL=20
+automaton #32
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+transition 0 1 19
+end
+
+transition 0 2 20
+end
+
+valuation
+0 77
+1 78
+2 79
+end
+
+end #automaton 32
+
+# Automaton #33 — SSTIS_ROLE_OBSERVER owner=A run=r1 step=1 phase=send original=7
+automaton #33
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+reset x6
+end
+
+transition 1 1 7
+reset x6
+end
+
+valuation
+0 80
+1 81
+end
+
+end #automaton 33
+
+# Automaton #34 — SSTIS_ROLE_OBSERVER owner=B run=r1 step=1 phase=deliver original=1
+automaton #34
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+reset x7
+end
+
+transition 1 1 1
+reset x7
+end
+
+valuation
+0 82
+1 83
+end
+
+end #automaton 34
+
+# Automaton #35 — SSTIS_ROLE_OBSERVER owner=B run=r1 step=2 phase=send original=8
+automaton #35
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+reset x8
+end
+
+transition 1 1 8
+reset x8
+end
+
+valuation
+0 84
+1 85
+end
+
+end #automaton 35
+
+# Automaton #36 — SSTIS_ROLE_OBSERVER owner=A run=r1 step=2 phase=deliver original=2
+automaton #36
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+reset x9
+end
+
+transition 1 1 13
+reset x9
+end
+
+transition 0 1 14
+reset x9
+end
+
+transition 1 1 14
+reset x9
+end
+
+valuation
+0 86
+1 87
+end
+
+end #automaton 36
+
+# Automaton #37 — SSTIS_ROLE_OBSERVER owner=A run=r1 step=3 phase=send original=9
+automaton #37
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+reset x10
+end
+
+transition 1 1 9
+reset x10
+end
+
+valuation
+0 88
+1 89
+end
+
+end #automaton 37
+
+# Automaton #38 — SSTIS_ROLE_OBSERVER owner=B run=r1 step=3 phase=deliver original=3
+automaton #38
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+reset x11
+end
+
+transition 1 1 15
+reset x11
+end
+
+transition 0 1 16
+reset x11
+end
+
+transition 1 1 16
+reset x11
+end
+
+valuation
+0 90
+1 91
+end
+
+end #automaton 38
+
+# Automaton #39 — SSTIS_ROLE_OBSERVER owner=A run=r2 step=1 phase=send original=10
+automaton #39
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+reset x12
+end
+
+transition 1 1 10
+reset x12
+end
+
+valuation
+0 92
+1 93
+end
+
+end #automaton 39
+
+# Automaton #40 — SSTIS_ROLE_OBSERVER owner=B run=r2 step=1 phase=deliver original=4
+automaton #40
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+reset x13
+end
+
+transition 1 1 4
+reset x13
+end
+
+valuation
+0 94
+1 95
+end
+
+end #automaton 40
+
+# Automaton #41 — SSTIS_ROLE_OBSERVER owner=B run=r2 step=2 phase=send original=11
+automaton #41
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+reset x14
+end
+
+transition 1 1 11
+reset x14
+end
+
+valuation
+0 96
+1 97
+end
+
+end #automaton 41
+
+# Automaton #42 — SSTIS_ROLE_OBSERVER owner=A run=r2 step=2 phase=deliver original=5
+automaton #42
+location 0
+end
+
+location 1
+end
+
+transition 0 1 17
+reset x15
+end
+
+transition 1 1 17
+reset x15
+end
+
+transition 0 1 18
+reset x15
+end
+
+transition 1 1 18
+reset x15
+end
+
+valuation
+0 98
+1 99
+end
+
+end #automaton 42
+
+# Automaton #43 — SSTIS_ROLE_OBSERVER owner=A run=r2 step=3 phase=send original=12
+automaton #43
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+reset x16
+end
+
+transition 1 1 12
+reset x16
+end
+
+valuation
+0 100
+1 101
+end
+
+end #automaton 43
+
+# Automaton #44 — SSTIS_ROLE_OBSERVER owner=B run=r2 step=3 phase=deliver original=6
+automaton #44
+location 0
+end
+
+location 1
+end
+
+transition 0 1 19
+reset x17
+end
+
+transition 1 1 19
+reset x17
+end
+
+transition 0 1 20
+reset x17
+end
+
+transition 1 1 20
+reset x17
+end
+
+valuation
+0 102
+1 103
+end
+
+end #automaton 44
+
+end #network

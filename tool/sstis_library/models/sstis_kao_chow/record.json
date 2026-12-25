@@ -1,0 +1,30 @@
+{
+  "id": "sstis_kao_chow",
+  "source_protocol": "kao_chow",
+  "label": "KAO CHOW · reference execution",
+  "ab": "source_benchmarks/kao_chow/kao_chow.ab",
+  "interpretations": "source_benchmarks/kao_chow/kao_chow1.json",
+  "source_sha256": {
+    "ab": "7df37b358525b41f3da90df6095512fff00ba682f5300ed2698a4e684ca2f119",
+    "json": "c24c3057951e817b70e0051fc3c0a921f13bc796b5a2d34e229ee6da80b49213"
+  },
+  "model_sha256": "75b2533e20d0603d24036f8265817490f7c5226a5ab5f27fed903e0c7e41a109",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 13,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 51,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

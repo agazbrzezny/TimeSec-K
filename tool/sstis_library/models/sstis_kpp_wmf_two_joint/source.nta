@@ -1,0 +1,481 @@
+network
+
+clocks 6
+
+# Clock convention:
+#   x0..x1 : per-run delay clocks
+#       intransit: reset at SEND; guarded by D at DELIVER (minimum physical delay)
+#     delay(run#1:r1) -> x0
+#     delay(run#2:r2) -> x1
+#   x2..x5 : ticket/timestamp age clocks; x{idx} corresponds to c[<ticket>]
+#     c[Ta#1] -> x2
+#     c[Ta#2] -> x3
+#     c[Ts#1] -> x4
+#     c[Ts#2] -> x5
+
+# Automaton #1 — execution automaton for r1
+#   Delay semantics: intransit
+#   For each step: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (new unique action label)
+#     - deliver label = L      (original .protoc label)
+#     - reset: x0 + generated item-age clocks on SEND
+#     - guard: x0 >= D(L) on DELIVER
+#     - FAIL: delivery violating a declared time guard may enter FAIL
+#   Steps (action label -> description):
+#     5 -> r1:sid=1,step=1,A->S,kind=honest,D=0,L=A|<KAS,Ta#1|B|KAB#1>, PHASE=send
+#     1 -> r1:sid=1,step=1,A->S,kind=honest,D=0,L=A|<KAS,Ta#1|B|KAB#1>, PHASE=deliver
+#     6 -> r1:sid=1,step=2,S->B,kind=honest,D=0,L=<KBS,Ts#1|A|KAB#1>, PHASE=send
+#     2 -> r1:sid=1,step=2,S->B,kind=honest,D=0,L=<KBS,Ts#1|A|KAB#1>, PHASE=deliver
+automaton #1
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+transition 0 1 5
+reset x0 x2
+end
+
+transition 1 2 1
+x0 >= 0
+end
+
+transition 2 3 6
+reset x0 x4
+end
+
+transition 3 4 2
+x0 >= 0
+end
+
+valuation
+0 0
+1 1
+2 2
+3 3
+4 4
+end
+
+end #automaton 1
+
+# Automaton #2 — execution automaton for r2
+#   Delay semantics: intransit
+#   For each step: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (new unique action label)
+#     - deliver label = L      (original .protoc label)
+#     - reset: x1 + generated item-age clocks on SEND
+#     - guard: x1 >= D(L) on DELIVER
+#     - FAIL: delivery violating a declared time guard may enter FAIL
+#   Steps (action label -> description):
+#     7 -> r2:sid=2,step=1,A->S,kind=honest,D=0,L=A|<KAS,Ta#2|B|KAB#2>, PHASE=send
+#     3 -> r2:sid=2,step=1,A->S,kind=honest,D=0,L=A|<KAS,Ta#2|B|KAB#2>, PHASE=deliver
+#     8 -> r2:sid=2,step=2,S->B,kind=honest,D=0,L=<KBS,Ts#2|A|KAB#2>, PHASE=send
+#     4 -> r2:sid=2,step=2,S->B,kind=honest,D=0,L=<KBS,Ts#2|A|KAB#2>, PHASE=deliver
+automaton #2
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+transition 0 1 7
+reset x1 x3
+end
+
+transition 1 2 3
+x1 >= 0
+end
+
+transition 2 3 8
+reset x1 x5
+end
+
+transition 3 4 4
+x1 >= 0
+end
+
+valuation
+0 5
+1 6
+2 7
+3 8
+4 9
+end
+
+end #automaton 2
+
+# Automaton #3 - Finite term-knowledge product for agent A
+automaton #3
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+transition 0 1 5
+end
+transition 0 2 7
+end
+transition 1 1 5
+end
+transition 1 3 7
+end
+transition 2 3 5
+end
+transition 2 2 7
+end
+transition 3 3 5
+end
+transition 3 3 7
+end
+valuation
+0 20
+1 21 12 14 16
+2 22 13 15 17
+3 23 12 13 14 15 16 17
+4 24 10 11 18 19
+end
+end #automaton 3
+
+# Automaton #4 - Finite term-knowledge product for agent B
+automaton #4
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+transition 0 1 2
+end
+transition 0 2 4
+end
+transition 1 1 2
+end
+transition 1 3 4
+end
+transition 2 3 2
+end
+transition 2 2 4
+end
+transition 3 3 2
+end
+transition 3 3 4
+end
+valuation
+0 35
+1 36 25 29 33
+2 37 26 30 34
+3 38 25 26 29 30 33 34
+4 39 27 28 31 32
+end
+end #automaton 4
+
+# Automaton #5 - Finite term-knowledge product for agent I
+automaton #5
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+location 10
+end
+location 11
+end
+location 12
+end
+location 13
+end
+location 14
+end
+location 15
+end
+location 16
+end
+transition 0 1 5
+end
+transition 0 2 6
+end
+transition 0 3 7
+end
+transition 0 4 8
+end
+transition 1 1 5
+end
+transition 1 5 6
+end
+transition 1 6 7
+end
+transition 1 7 8
+end
+transition 2 5 5
+end
+transition 2 2 6
+end
+transition 2 8 7
+end
+transition 2 9 8
+end
+transition 3 6 5
+end
+transition 3 8 6
+end
+transition 3 3 7
+end
+transition 3 10 8
+end
+transition 4 7 5
+end
+transition 4 9 6
+end
+transition 4 10 7
+end
+transition 4 4 8
+end
+transition 5 5 5
+end
+transition 5 5 6
+end
+transition 5 11 7
+end
+transition 5 12 8
+end
+transition 6 6 5
+end
+transition 6 11 6
+end
+transition 6 6 7
+end
+transition 6 13 8
+end
+transition 7 7 5
+end
+transition 7 12 6
+end
+transition 7 13 7
+end
+transition 7 7 8
+end
+transition 8 11 5
+end
+transition 8 8 6
+end
+transition 8 8 7
+end
+transition 8 14 8
+end
+transition 9 12 5
+end
+transition 9 9 6
+end
+transition 9 14 7
+end
+transition 9 9 8
+end
+transition 10 13 5
+end
+transition 10 14 6
+end
+transition 10 10 7
+end
+transition 10 10 8
+end
+transition 11 11 5
+end
+transition 11 11 6
+end
+transition 11 11 7
+end
+transition 11 15 8
+end
+transition 12 12 5
+end
+transition 12 12 6
+end
+transition 12 15 7
+end
+transition 12 12 8
+end
+transition 13 13 5
+end
+transition 13 15 6
+end
+transition 13 13 7
+end
+transition 13 13 8
+end
+transition 14 15 5
+end
+transition 14 14 6
+end
+transition 14 14 7
+end
+transition 14 14 8
+end
+transition 15 15 5
+end
+transition 15 15 6
+end
+transition 15 15 7
+end
+transition 15 15 8
+end
+valuation
+0 50
+1 51 42
+2 52 40
+3 53 43
+4 54 41
+5 55 40 42
+6 56 42 43
+7 57 41 42
+8 58 40 43
+9 59 40 41
+10 60 41 43
+11 61 40 42 43
+12 62 40 41 42
+13 63 41 42 43
+14 64 40 41 43
+15 65 40 41 42 43
+16 66 44 45 46 47 48 49
+end
+end #automaton 5
+
+# Automaton #6 - Finite term-knowledge product for agent S
+automaton #6
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+transition 0 1 1
+end
+transition 0 2 3
+end
+transition 1 1 1
+end
+transition 1 3 3
+end
+transition 1 4 6
+end
+transition 2 3 1
+end
+transition 2 2 3
+end
+transition 2 5 8
+end
+transition 3 3 1
+end
+transition 3 3 3
+end
+transition 3 6 6
+end
+transition 3 7 8
+end
+transition 4 4 1
+end
+transition 4 6 3
+end
+transition 4 4 6
+end
+transition 5 7 1
+end
+transition 5 5 3
+end
+transition 5 5 8
+end
+transition 6 6 1
+end
+transition 6 6 3
+end
+transition 6 6 6
+end
+transition 6 8 8
+end
+transition 7 7 1
+end
+transition 7 7 3
+end
+transition 7 8 6
+end
+transition 7 7 8
+end
+transition 8 8 1
+end
+transition 8 8 3
+end
+transition 8 8 6
+end
+transition 8 8 8
+end
+valuation
+0 77
+1 78 69 71 73
+2 79 70 72 74
+3 80 69 70 71 72 73 74
+4 81 67 69 71 73 75
+5 82 68 70 72 74 76
+6 83 67 69 70 71 72 73 74 75
+7 84 68 69 70 71 72 73 74 76
+8 85 67 68 69 70 71 72 73 74 75 76
+9 86
+end
+end #automaton 6
+
+end #network

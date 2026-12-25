@@ -1,0 +1,502 @@
+{
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "RND_A#1|ID_A",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 0,
+      "message": "<_PuK_B,K_A#1|RND_B#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 0,
+      "message": "RND_A#1|ID_A",
+      "generated": [
+        "RND_A#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 0,
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+      "generated": [
+        "K_B#1",
+        "RND_B#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 0,
+      "message": "<_PuK_B,K_A#1|RND_B#1>",
+      "generated": [
+        "K_A#1"
+      ]
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "ID_A",
+        "_PuK_A",
+        "_PuK_A-",
+        "_PuK_B"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "ID_A",
+        "_PuK_A",
+        "_PuK_B",
+        "_PuK_B-"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "ID_A",
+        "_PuK_A",
+        "_PuK_A-",
+        "_PuK_B"
+      ]
+    },
+    "universe": [
+      "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+      "<_PuK_B,K_A#1|RND_B#1>",
+      "A",
+      "B",
+      "I",
+      "ID_A",
+      "K_A#1",
+      "K_A#1|RND_B#1",
+      "K_B#1",
+      "RND_A#1",
+      "RND_A#1|ID_A",
+      "RND_B#1",
+      "RND_B#1|K_B#1|RND_A#1",
+      "_PuK_A",
+      "_PuK_A-",
+      "_PuK_B",
+      "_PuK_B-"
+    ],
+    "components": {
+      "A": {
+        "component": 1,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_A#1",
+            "K_A#1|RND_B#1",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 10
+      },
+      "B": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          [
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_A#1",
+            "K_A#1|RND_B#1",
+            "RND_B#1",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          [
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_A#1",
+            "K_A#1|RND_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_A#1",
+            "K_A#1|RND_B#1",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_B",
+            "_PuK_B-"
+          ]
+        ],
+        "unreachable_reserved_location": 6,
+        "permanently_blocked_labels": [],
+        "transitions": 16
+      },
+      "I": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ],
+          [
+            "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+            "<_PuK_B,K_A#1|RND_B#1>",
+            "A",
+            "B",
+            "I",
+            "ID_A",
+            "K_B#1",
+            "RND_A#1",
+            "RND_A#1|ID_A",
+            "RND_B#1",
+            "RND_B#1|K_B#1|RND_A#1",
+            "_PuK_A",
+            "_PuK_A-",
+            "_PuK_B"
+          ]
+        ],
+        "unreachable_reserved_location": 6,
+        "permanently_blocked_labels": [],
+        "transitions": 18
+      }
+    },
+    "descriptions": {
+      "p8": "Agent A can derive term <_PuK_A,RND_B#1|K_B#1|RND_A#1> (finite symbolic term possession, not modal knowledge)",
+      "p9": "Agent A can derive term <_PuK_B,K_A#1|RND_B#1> (finite symbolic term possession, not modal knowledge)",
+      "p10": "Agent A can derive term K_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p11": "Agent A can derive term K_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p12": "Agent A can derive term RND_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p13": "Agent A can derive term RND_A#1|ID_A (finite symbolic term possession, not modal knowledge)",
+      "p14": "Agent A can derive term RND_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p15": "Agent A: finite knowledge state 0",
+      "p16": "Agent A: finite knowledge state 1",
+      "p17": "Agent A: finite knowledge state 2",
+      "p18": "Agent A: finite knowledge state 3",
+      "p19": "Agent A: finite knowledge state 4 (unreachable reserved valuation)",
+      "p20": "Agent B can derive term <_PuK_A,RND_B#1|K_B#1|RND_A#1> (finite symbolic term possession, not modal knowledge)",
+      "p21": "Agent B can derive term <_PuK_B,K_A#1|RND_B#1> (finite symbolic term possession, not modal knowledge)",
+      "p22": "Agent B can derive term K_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p23": "Agent B can derive term K_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p24": "Agent B can derive term RND_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p25": "Agent B can derive term RND_A#1|ID_A (finite symbolic term possession, not modal knowledge)",
+      "p26": "Agent B can derive term RND_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p27": "Agent B: finite knowledge state 0",
+      "p28": "Agent B: finite knowledge state 1",
+      "p29": "Agent B: finite knowledge state 2",
+      "p30": "Agent B: finite knowledge state 3",
+      "p31": "Agent B: finite knowledge state 4",
+      "p32": "Agent B: finite knowledge state 5",
+      "p33": "Agent B: finite knowledge state 6 (unreachable reserved valuation)",
+      "p34": "Agent I can derive term <_PuK_A,RND_B#1|K_B#1|RND_A#1> (finite symbolic term possession, not modal knowledge)",
+      "p35": "Agent I can derive term <_PuK_B,K_A#1|RND_B#1> (finite symbolic term possession, not modal knowledge)",
+      "p36": "Agent I can derive term K_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p37": "Agent I can derive term K_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p38": "Agent I can derive term RND_A#1 (finite symbolic term possession, not modal knowledge)",
+      "p39": "Agent I can derive term RND_A#1|ID_A (finite symbolic term possession, not modal knowledge)",
+      "p40": "Agent I can derive term RND_B#1 (finite symbolic term possession, not modal knowledge)",
+      "p41": "Agent I: finite knowledge state 0",
+      "p42": "Agent I: finite knowledge state 1",
+      "p43": "Agent I: finite knowledge state 2",
+      "p44": "Agent I: finite knowledge state 3",
+      "p45": "Agent I: finite knowledge state 4",
+      "p46": "Agent I: finite knowledge state 5",
+      "p47": "Agent I: finite knowledge state 6 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p8",
+      "A:<_PuK_B,K_A#1|RND_B#1>": "p9",
+      "A:K_A#1": "p10",
+      "A:K_B#1": "p11",
+      "A:RND_A#1": "p12",
+      "A:RND_A#1|ID_A": "p13",
+      "A:RND_B#1": "p14",
+      "B:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p20",
+      "B:<_PuK_B,K_A#1|RND_B#1>": "p21",
+      "B:K_A#1": "p22",
+      "B:K_B#1": "p23",
+      "B:RND_A#1": "p24",
+      "B:RND_A#1|ID_A": "p25",
+      "B:RND_B#1": "p26",
+      "I:<_PuK_A,RND_B#1|K_B#1|RND_A#1>": "p34",
+      "I:<_PuK_B,K_A#1|RND_B#1>": "p35",
+      "I:K_A#1": "p36",
+      "I:K_B#1": "p37",
+      "I:RND_A#1": "p38",
+      "I:RND_A#1|ID_A": "p39",
+      "I:RND_B#1": "p40"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "ID_A",
+        "_PuK_A",
+        "_PuK_B"
+      ],
+      "inverses": {
+        "_PuK_A": "_PuK_A-",
+        "_PuK_A-": "_PuK_A",
+        "_PuK_B": "_PuK_B-",
+        "_PuK_B-": "_PuK_B"
+      },
+      "initial": {
+        "A": [
+          "_PuK_A-"
+        ],
+        "B": [
+          "_PuK_B-"
+        ],
+        "I": [
+          "_PuK_A-"
+        ]
+      },
+      "extra_generation": {
+        "1:2": [
+          "K_B#1"
+        ],
+        "1:3": [
+          "K_A#1"
+        ]
+      },
+      "description": "Explicit initial key ownership. I initially knows _PuK_A- (experimental compromise). Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

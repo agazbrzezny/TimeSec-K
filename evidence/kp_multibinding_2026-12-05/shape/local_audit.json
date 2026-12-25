@@ -1,0 +1,14 @@
+{
+  "status": "validated",
+  "binding_paths_checked": 5,
+  "binding_continuation_edges_checked": 4,
+  "binding_relays_checked": 1,
+  "active_branches_checked": 4,
+  "active_environment_edges_checked": 7,
+  "receiver_decisions_checked": 4,
+  "local_gate_updates_checked": 576,
+  "disabled_prestate_cases": 129,
+  "local_decision_valuations_checked": 32,
+  "local_binding_valuations_checked": 48,
+  "scope": "Exhaustive local singleton table check using independent Horn saturation."
+}

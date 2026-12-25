@@ -1,0 +1,18 @@
+u=3;
+p=4;
+s=5;
+n=1;
+# sessions k=1, interpretations expanded into per-sid runs
+protocol;
+A,B;L:<KB,Ta|A>;D=0;G=-;
+B,A;L:<KA,Ta|Tb>;D=0;G=-;
+A,B;L:<KB,Tb>;D=0;G=-;
+
+executions;
+// run r1  # honest [sid=1]
+sid=1;step=1;A->B;D=0;kind=honest;tc=-;G=Ta#1;L:<KB,Ta#1|A>;
+sid=1;step=2;B->A;D=0;kind=honest;tc=c - c[Ta#1] <= 9;G=Tb#1;L:<KA,Ta#1|Tb#1>;
+sid=1;step=3;A->B;D=0;kind=honest;tc=c - c[Tb#1] <= 9;G=-;L:<KB,Tb#1>;
+
+// run r2  # synthetic constructor control
+sid=2;step=1;I->B;D=0;kind=intruder;tc=c - c[Ta#1] <= 9, c - c[Tb#1] <= 9;G=-;L:<KB,Ta#1|Tb#1>;

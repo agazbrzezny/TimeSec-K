@@ -1,0 +1,910 @@
+{
+  "active_delivery": {
+    "scope": "Explicit finite delivery alternatives on untimed ground reference runs: direct delivery, intruder suppression and derivability-gated injection. Exact ground-term equality resumes the reference schedule; unmatched raw receipt terminates the modeled session without asserting a real receiver decision. No arbitrary message generation, timing or authentication verdict.",
+    "choices": {
+      "1:1": {
+        "drop": true,
+        "inject": [
+          "<KB,Nonce#1>",
+          "<KI,Nonce#1>",
+          "A"
+        ]
+      },
+      "2:1": {
+        "drop": false,
+        "inject": [
+          "<KB,Nonce#1>"
+        ]
+      }
+    },
+    "branches": [
+      {
+        "session": 1,
+        "step": 1,
+        "component": 0,
+        "expected": "<KB,Nonce#1>",
+        "receiver": "B",
+        "kind": "drop",
+        "label": 9,
+        "location": 5,
+        "atom": "p10"
+      },
+      {
+        "session": 1,
+        "step": 1,
+        "component": 0,
+        "expected": "<KB,Nonce#1>",
+        "receiver": "B",
+        "kind": "inject",
+        "message": "<KB,Nonce#1>",
+        "match": true,
+        "send_label": 10,
+        "deliver_label": 11,
+        "transit_location": 6,
+        "transit_atom": "p11",
+        "delivery_location": 2,
+        "unmatched_atom": null
+      },
+      {
+        "session": 1,
+        "step": 1,
+        "component": 0,
+        "expected": "<KB,Nonce#1>",
+        "receiver": "B",
+        "kind": "inject",
+        "message": "<KI,Nonce#1>",
+        "match": false,
+        "send_label": 12,
+        "deliver_label": 13,
+        "transit_location": 7,
+        "transit_atom": "p12",
+        "delivery_location": 8,
+        "unmatched_atom": "p13"
+      },
+      {
+        "session": 1,
+        "step": 1,
+        "component": 0,
+        "expected": "<KB,Nonce#1>",
+        "receiver": "B",
+        "kind": "inject",
+        "message": "A",
+        "match": false,
+        "send_label": 14,
+        "deliver_label": 15,
+        "transit_location": 9,
+        "transit_atom": "p14",
+        "delivery_location": 10,
+        "unmatched_atom": "p15"
+      },
+      {
+        "session": 2,
+        "step": 1,
+        "component": 1,
+        "expected": "<KB,Nonce#2>",
+        "receiver": "B",
+        "kind": "inject",
+        "message": "<KB,Nonce#1>",
+        "match": false,
+        "send_label": 16,
+        "deliver_label": 17,
+        "transit_location": 5,
+        "transit_atom": "p16",
+        "delivery_location": 6,
+        "unmatched_atom": "p17"
+      }
+    ],
+    "descriptions": {
+      "p10": "Session 1, step 1: original message suppressed (terminal)",
+      "p11": "Session 1, step 1: intruder injection in transit: <KB,Nonce#1>",
+      "p12": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>",
+      "p13": "Session 1, step 1: unmatched raw receipt (terminal): <KI,Nonce#1>",
+      "p14": "Session 1, step 1: intruder injection in transit: A",
+      "p15": "Session 1, step 1: unmatched raw receipt (terminal): A",
+      "p16": "Session 2, step 1: intruder injection in transit: <KB,Nonce#1>",
+      "p17": "Session 2, step 1: unmatched raw receipt (terminal): <KB,Nonce#1>"
+    }
+  },
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 0,
+      "message": "<KA,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 7,
+      "labels": [
+        7
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#2>",
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 8,
+      "labels": [
+        8
+      ],
+      "execution_component": 1,
+      "message": "<KA,Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "drop",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "I",
+      "source_label": 9,
+      "labels": [
+        9
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "I",
+      "source_label": 10,
+      "labels": [
+        10
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 11,
+      "labels": [
+        11
+      ],
+      "execution_component": 0,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "I",
+      "source_label": 12,
+      "labels": [
+        12
+      ],
+      "execution_component": 0,
+      "message": "<KI,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 13,
+      "labels": [
+        13
+      ],
+      "execution_component": 0,
+      "message": "<KI,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "I",
+      "source_label": 14,
+      "labels": [
+        14
+      ],
+      "execution_component": 0,
+      "message": "A",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 15,
+      "labels": [
+        15
+      ],
+      "execution_component": 0,
+      "message": "A",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "I",
+      "source_label": 16,
+      "labels": [
+        16
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 17,
+      "labels": [
+        17
+      ],
+      "execution_component": 1,
+      "message": "<KB,Nonce#1>",
+      "generated": []
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Explicit finite delivery alternatives on untimed ground reference runs: direct delivery, intruder suppression and derivability-gated injection. Exact ground-term equality resumes the reference schedule; unmatched raw receipt terminates the modeled session without asserting a real receiver decision. No arbitrary message generation, timing or authentication verdict. Agents observe finite closed term sets.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "universe": [
+      "<KA,Nonce#1>",
+      "<KA,Nonce#2>",
+      "<KB,Nonce#1>",
+      "<KB,Nonce#2>",
+      "<KI,Nonce#1>",
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KA-",
+      "KB",
+      "KB-",
+      "KI",
+      "KI-",
+      "Nonce#1",
+      "Nonce#2"
+    ],
+    "components": {
+      "A": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 16
+      },
+      "B": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          [
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "<KI,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 6,
+        "permanently_blocked_labels": [],
+        "transitions": 41
+      },
+      "I": {
+        "component": 4,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ]
+        ],
+        "unreachable_reserved_location": 16,
+        "permanently_blocked_labels": [
+          12
+        ],
+        "transitions": 113
+      }
+    },
+    "descriptions": {
+      "p18": "Agent A can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p19": "Agent A can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p20": "Agent A can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p21": "Agent A can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p22": "Agent A can derive term <KI,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p23": "Agent A can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p24": "Agent A can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p25": "Agent A can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p26": "Agent A: finite knowledge state 0",
+      "p27": "Agent A: finite knowledge state 1",
+      "p28": "Agent A: finite knowledge state 2",
+      "p29": "Agent A: finite knowledge state 3",
+      "p30": "Agent A: finite knowledge state 4 (unreachable reserved valuation)",
+      "p31": "Agent B can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p32": "Agent B can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p33": "Agent B can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p34": "Agent B can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p35": "Agent B can derive term <KI,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p36": "Agent B can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p37": "Agent B can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p38": "Agent B can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p39": "Agent B: finite knowledge state 0",
+      "p40": "Agent B: finite knowledge state 1",
+      "p41": "Agent B: finite knowledge state 2",
+      "p42": "Agent B: finite knowledge state 3",
+      "p43": "Agent B: finite knowledge state 4",
+      "p44": "Agent B: finite knowledge state 5",
+      "p45": "Agent B: finite knowledge state 6 (unreachable reserved valuation)",
+      "p46": "Agent I can derive term <KA,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p47": "Agent I can derive term <KA,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p48": "Agent I can derive term <KB,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p49": "Agent I can derive term <KB,Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p50": "Agent I can derive term <KI,Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p51": "Agent I can derive term A (finite symbolic term possession, not modal knowledge)",
+      "p52": "Agent I can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p53": "Agent I can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p54": "Agent I: finite knowledge state 0",
+      "p55": "Agent I: finite knowledge state 1",
+      "p56": "Agent I: finite knowledge state 2",
+      "p57": "Agent I: finite knowledge state 3",
+      "p58": "Agent I: finite knowledge state 4",
+      "p59": "Agent I: finite knowledge state 5",
+      "p60": "Agent I: finite knowledge state 6",
+      "p61": "Agent I: finite knowledge state 7",
+      "p62": "Agent I: finite knowledge state 8",
+      "p63": "Agent I: finite knowledge state 9",
+      "p64": "Agent I: finite knowledge state 10",
+      "p65": "Agent I: finite knowledge state 11",
+      "p66": "Agent I: finite knowledge state 12",
+      "p67": "Agent I: finite knowledge state 13",
+      "p68": "Agent I: finite knowledge state 14",
+      "p69": "Agent I: finite knowledge state 15",
+      "p70": "Agent I: finite knowledge state 16 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<KA,Nonce#1>": "p18",
+      "A:<KA,Nonce#2>": "p19",
+      "A:<KB,Nonce#1>": "p20",
+      "A:<KB,Nonce#2>": "p21",
+      "A:<KI,Nonce#1>": "p22",
+      "A:A": "p23",
+      "A:Nonce#1": "p24",
+      "A:Nonce#2": "p25",
+      "B:<KA,Nonce#1>": "p31",
+      "B:<KA,Nonce#2>": "p32",
+      "B:<KB,Nonce#1>": "p33",
+      "B:<KB,Nonce#2>": "p34",
+      "B:<KI,Nonce#1>": "p35",
+      "B:A": "p36",
+      "B:Nonce#1": "p37",
+      "B:Nonce#2": "p38",
+      "I:<KA,Nonce#1>": "p46",
+      "I:<KA,Nonce#2>": "p47",
+      "I:<KB,Nonce#1>": "p48",
+      "I:<KB,Nonce#2>": "p49",
+      "I:<KI,Nonce#1>": "p50",
+      "I:A": "p51",
+      "I:Nonce#1": "p52",
+      "I:Nonce#2": "p53"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:1": {
+          "drop": true,
+          "inject": [
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A"
+          ]
+        },
+        "2:1": {
+          "drop": false,
+          "inject": [
+            "<KB,Nonce#1>"
+          ]
+        }
+      },
+      "description": "Ground nonce example; private KB inverse protected."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

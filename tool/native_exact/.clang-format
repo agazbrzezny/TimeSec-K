@@ -1,0 +1,4 @@
+# Applies to the TimeSec-K checkers in this directory only. The engine sources
+# under tool/native/src and tool/bmc_archive keep their archive formatting.
+BasedOnStyle: LLVM
+ColumnLimit: 100

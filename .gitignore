@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Native build output
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.log
+tool/native/bin/
+tool/bmc_archive/bin/
+tool/nested_native/bin/
+tool/native/validation/build/
+# The linked executable in each engine directory. A `**/smtreach4tis` pattern
+# would also match the smtreach4tis/ source directories.
+tool/native/src/*/smtreach4tis
+tool/bmc_archive/*/*/smtreach4tis
+
+# Imported projects and experiment output. Reference results that the tests
+# read are kept under evidence/; new runs should write to results/.
+tool/sstis_library/user_projects/
+tool/sstis_library/.demo-test-*/
+results/
+artifacts/
+evidence/*_reproduction/
+*.smt2
+
+# Local settings
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local test and formatting tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+node_modules/
+playwright-report/
+test-results/
+
+# Local diagnostics, browser downloads and editor backups
+/evidence/core_diagnostics/
+*.crdownload
+*.swo
+*~
+*.orig
+*.rej
+._*

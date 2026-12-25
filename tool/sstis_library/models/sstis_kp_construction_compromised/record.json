@@ -1,0 +1,142 @@
+{
+  "id": "sstis_kp_construction_compromised",
+  "source_protocol": "nspkt",
+  "label": "NSPKT \u00b7 finite knowledge \u00b7 constructor control, A key compromised",
+  "ab": "source_benchmarks/nspkt/nspkt.ab",
+  "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+  "source_sha256": {
+    "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+    "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+  },
+  "model_sha256": "050a07353bcf26a3b6f1310f1c7428866eaca745d71e8bc1c43b696a9ae3ccbe",
+  "sessions": 2,
+  "steps": 3,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 10,
+  "timed_lifetimes": "Ta:9;Tb:9",
+  "timed_variant": true,
+  "components": 5,
+  "clocks": 4,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 16,
+  "predicate": "p9",
+  "predicate_meaning": "Synthetic constructor SEND reached; no protocol acceptance claim.",
+  "source_warning": "Finite term closure experiment; Synthetic constructor control appended to one honest session: I attempts to send a new ciphertext under KB, containing both original nonces. Not a source attack or acceptance claim.",
+  "limitations": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+  "derived_scenario": true,
+  "kp_experiment": {
+    "mode": "construction_compromised",
+    "properties": {
+      "A:<KA,Ta#1|Tb#1>": "p12",
+      "A:<KB,Ta#1|A>": "p13",
+      "A:<KB,Ta#1|Tb#1>": "p14",
+      "A:<KB,Tb#1>": "p15",
+      "A:Ta#1": "p16",
+      "A:Tb#1": "p17",
+      "B:<KA,Ta#1|Tb#1>": "p22",
+      "B:<KB,Ta#1|A>": "p23",
+      "B:<KB,Ta#1|Tb#1>": "p24",
+      "B:<KB,Tb#1>": "p25",
+      "B:Ta#1": "p26",
+      "B:Tb#1": "p27",
+      "I:<KA,Ta#1|Tb#1>": "p33",
+      "I:<KB,Ta#1|A>": "p34",
+      "I:<KB,Ta#1|Tb#1>": "p35",
+      "I:<KB,Tb#1>": "p36",
+      "I:Ta#1": "p37",
+      "I:Tb#1": "p38"
+    },
+    "scope": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+    "source_correction": "Synthetic constructor control appended to one honest session: I attempts to send a new ciphertext under KB, containing both original nonces. Not a source attack or acceptance claim.",
+    "compromised_KA_private": true,
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 3,
+      "B": 4,
+      "I": 5
+    },
+    "constructor_send_atom": "p9",
+    "source_protoc_sha256": "1950069e1c769b20585f7eb79b5fbb2d49f29b347c4263c8e302a9b81630e422",
+    "model_protoc_sha256": "425a5bd19295ea48f1c5ac3824d6ede567164a987f5ced20d693e96fc850dc99",
+    "metadata_sha256": "efd04ddba41c43a8631cfb8a7366f09711fc110274b12fc3b75007857a50882f",
+    "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 4,
+    "send_labels": 4,
+    "deliver_labels": 4,
+    "participating_execution_automata": 2,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 5,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 6,
+        "deliver_label": 2
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "3",
+        "send_label": 7,
+        "deliver_label": 3
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "1",
+        "send_label": 8,
+        "deliver_label": 4
+      }
+    ]
+  }
+}

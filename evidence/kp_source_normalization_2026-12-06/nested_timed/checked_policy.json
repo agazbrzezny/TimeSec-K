@@ -1,0 +1,42 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I"
+  ],
+  "inverses": {
+    "KAB": "KAB"
+  },
+  "initial": {
+    "A": [
+      "KAB"
+    ],
+    "B": [
+      "KAB"
+    ],
+    "I": []
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ],
+    "2:1": [
+      "Nonce#2"
+    ]
+  },
+  "timed_generation": {
+    "1:1": [
+      "Ta#1"
+    ],
+    "2:1": [
+      "Ta#2"
+    ]
+  },
+  "target_term": "Nonce#1",
+  "description": "User-declared initial key ownership and term generation."
+}

@@ -1,0 +1,6 @@
+# v48 role_flags: A/B/I owner events from SEND/DELIVER annotations; event monitors never observe the other party's actions.
+A: 2 3 4 5 6 7 8 9 42 49 50 52 59 60
+B: 10 11 12 13 14 15 16 17 18 19 20 21 43 44 47 48 51 53 54 57 58 61
+I: 22 23 24 25 26 27 28 29 30 31 32
+S: 33 34 35 36 37 38 39 40 41 45 46 55 56
+G: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 42 43 44 47 48 49 50 51 52 53 54 57 58 59 60 61

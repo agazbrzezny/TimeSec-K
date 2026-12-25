@@ -1,0 +1,557 @@
+{
+  "id": "sstis_user_9d88c52571094077bd75638d",
+  "label": "Multi-binding: nonce",
+  "source_protocol": "Multi-binding: nonce",
+  "ab": "user_projects/sstis_user_9d88c52571094077bd75638d/protocol.ab",
+  "interpretations": "user_projects/sstis_user_9d88c52571094077bd75638d/interpretations.json",
+  "source_sha256": {
+    "ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+    "json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d"
+  },
+  "model_sha256": "4370170ea506b31639eb588c993ee58409e50db2fc3535bbbdaad9d64f2b5a20",
+  "sessions": 2,
+  "steps": 4,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 1,
+  "timed_lifetimes": "",
+  "timed_variant": false,
+  "components": 5,
+  "clocks": 2,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 24,
+  "predicate": "p73",
+  "predicate_meaning": "Intruder can derive Nonce#1 in this finite schedule.",
+  "source_warning": "Finite explicit atomic relay chain; intermediate receivers bind decryptable actual payloads at delivery, and outgoing messages require their private binding. No new attacker alternatives or checks on relay slots.",
+  "limitations": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term can continue only at the explicitly bound slot, not a general authentication verdict. A checked atomic acceptance starts the declared relay chain. Rejections never bind. Explicit consecutive relay chain: intermediate encrypted atomic receipts bind the receiving agent only if decryptable; each next send uses the recorded value. No extra attacker choices on the suffix. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history. Receiver additionally observes its own accepted binding.",
+  "user_import": true,
+  "derived_scenario": true,
+  "import_settings": {
+    "sessions": 2,
+    "bound": 24,
+    "lifetimes": {},
+    "delays": {},
+    "session_vars": "Nonce",
+    "scenario": "honest",
+    "knowledge_mode": "active",
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "2:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A"
+          ]
+        }
+      },
+      "description": "Explicit relay: A binds at checked ACCEPT; B binds on decryptable step 3 receipt; step 4 SEND uses B binding.",
+      "receiver_checks": {
+        "2:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true,
+      "receiver_bindings": {
+        "2:2": "Nonce#2"
+      },
+      "binding_relays": [
+        "2:3"
+      ]
+    }
+  },
+  "kp_experiment": {
+    "mode": "active",
+    "properties": {
+      "A:<KA,Nonce#1>": "p30",
+      "A:<KA,Nonce#2>": "p31",
+      "A:<KB,Nonce#1>": "p32",
+      "A:<KB,Nonce#2>": "p33",
+      "A:A": "p34",
+      "A:Nonce#1": "p35",
+      "A:Nonce#2": "p36",
+      "A:decision:2:2:accept": "p37",
+      "A:decision:2:2:reject": "p38",
+      "A:binding:2:2:Nonce#2": "p39",
+      "B:<KA,Nonce#1>": "p53",
+      "B:<KA,Nonce#2>": "p54",
+      "B:<KB,Nonce#1>": "p55",
+      "B:<KB,Nonce#2>": "p56",
+      "B:A": "p57",
+      "B:Nonce#1": "p58",
+      "B:Nonce#2": "p59",
+      "B:binding:2:3:Nonce#2": "p60",
+      "I:<KA,Nonce#1>": "p68",
+      "I:<KA,Nonce#2>": "p69",
+      "I:<KB,Nonce#1>": "p70",
+      "I:<KB,Nonce#2>": "p71",
+      "I:A": "p72",
+      "I:Nonce#1": "p73",
+      "I:Nonce#2": "p74"
+    },
+    "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term can continue only at the explicitly bound slot, not a general authentication verdict. A checked atomic acceptance starts the declared relay chain. Rejections never bind. Explicit consecutive relay chain: intermediate encrypted atomic receipts bind the receiving agent only if decryptable; each next send uses the recorded value. No extra attacker choices on the suffix. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history. Receiver additionally observes its own accepted binding.",
+    "source_correction": "Finite explicit atomic relay chain; intermediate receivers bind decryptable actual payloads at delivery, and outgoing messages require their private binding. No new attacker alternatives or checks on relay slots.",
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "2:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A"
+          ]
+        }
+      },
+      "description": "Explicit relay: A binds at checked ACCEPT; B binds on decryptable step 3 receipt; step 4 SEND uses B binding.",
+      "receiver_checks": {
+        "2:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true,
+      "receiver_bindings": {
+        "2:2": "Nonce#2"
+      },
+      "binding_relays": [
+        "2:3"
+      ]
+    },
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 12,
+      "B": 6,
+      "I": 16
+    },
+    "secret": "Nonce#1",
+    "constructor_send_atom": null,
+    "completion_atoms": {
+      "1": "p8",
+      "2": "p17"
+    },
+    "source_protoc_sha256": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+    "model_protoc_sha256": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+    "metadata_sha256": "dd8ea60369c121cadf5c97e96e88fd7e31f16f5a5d045e7490635f7601eccc10",
+    "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+    "active_delivery": {
+      "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term can continue only at the explicitly bound slot, not a general authentication verdict. A checked atomic acceptance starts the declared relay chain. Rejections never bind. Explicit consecutive relay chain: intermediate encrypted atomic receipts bind the receiving agent only if decryptable; each next send uses the recorded value. No extra attacker choices on the suffix. Agent observations include own slot verdicts.",
+      "choices": {
+        "2:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "A"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "expected": "<KA,Nonce#2>",
+          "receiver": "A",
+          "kind": "drop",
+          "label": 17,
+          "location": 9,
+          "atom": "p18"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "expected": "<KA,Nonce#2>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "<KA,Nonce#1>",
+          "match": false,
+          "send_label": 18,
+          "deliver_label": 19,
+          "transit_location": 10,
+          "transit_atom": "p19",
+          "delivery_location": 11,
+          "unmatched_atom": "p20"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "expected": "<KA,Nonce#2>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "<KA,Nonce#2>",
+          "match": true,
+          "send_label": 20,
+          "deliver_label": 21,
+          "transit_location": 12,
+          "transit_atom": "p21",
+          "delivery_location": 4,
+          "unmatched_atom": null
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "expected": "<KA,Nonce#2>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "A",
+          "match": false,
+          "send_label": 22,
+          "deliver_label": 23,
+          "transit_location": 13,
+          "transit_atom": "p22",
+          "delivery_location": 14,
+          "unmatched_atom": "p23"
+        }
+      ],
+      "descriptions": {
+        "p18": "Session 2, step 2: original message suppressed (terminal)",
+        "p19": "Session 2, step 2: intruder injection in transit: <KA,Nonce#1>",
+        "p20": "Session 2, step 2: raw mismatching receipt, receiver check pending: <KA,Nonce#1>",
+        "p21": "Session 2, step 2: intruder injection in transit: <KA,Nonce#2>",
+        "p22": "Session 2, step 2: intruder injection in transit: A",
+        "p23": "Session 2, step 2: raw mismatching receipt, receiver check pending: A",
+        "p24": "Session 2, step 2: raw receipt, receiver check pending: <KA,Nonce#2>",
+        "p25": "Session 2, step 2: receiver accepted wrong ground term (terminal): <KA,Nonce#1>",
+        "p26": "Session 2, step 2: receiver rejected wrong ground term (terminal): <KA,Nonce#1>",
+        "p27": "Session 2, step 2: raw receipt, receiver check pending: <KA,Nonce#2>",
+        "p28": "Session 2, step 2: receiver accepted wrong ground term (terminal): A",
+        "p29": "Session 2, step 2: receiver rejected wrong ground term (terminal): A"
+      },
+      "receiver_checks": {
+        "2:2": "session_nonce"
+      },
+      "decisions": [
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 6,
+          "decision_label": 24,
+          "message": "<KA,Nonce#2>",
+          "expected": "<KA,Nonce#2>",
+          "match": true,
+          "receipt_location": 15,
+          "receipt_atom": "p24",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 19,
+          "decision_label": 25,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#2>",
+          "match": false,
+          "receipt_location": 11,
+          "receipt_atom": "p20",
+          "accepted_location": 16,
+          "accepted_atom": "p25",
+          "rejected_location": 17,
+          "rejected_atom": "p26",
+          "outcome": "reject"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 21,
+          "decision_label": 26,
+          "message": "<KA,Nonce#2>",
+          "expected": "<KA,Nonce#2>",
+          "match": true,
+          "receipt_location": 18,
+          "receipt_atom": "p27",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 23,
+          "decision_label": 27,
+          "message": "A",
+          "expected": "<KA,Nonce#2>",
+          "match": false,
+          "receipt_location": 14,
+          "receipt_atom": "p23",
+          "accepted_location": 19,
+          "accepted_atom": "p28",
+          "rejected_location": 20,
+          "rejected_atom": "p29",
+          "outcome": "reject"
+        }
+      ],
+      "receiver_bindings": {
+        "2:2": "Nonce#2"
+      },
+      "binding_paths": [
+        {
+          "slot": "2:2",
+          "component": 1,
+          "receiver": "A",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#2",
+          "decision_label": 24,
+          "accepted_location": 4,
+          "message": "<KB,Nonce#2>",
+          "match": true,
+          "next_step": 3,
+          "send_label": 15,
+          "deliver_label": 7,
+          "transit_location": 5,
+          "completion_location": 6,
+          "transit_atom": "p14",
+          "completion_atom": "p15"
+        },
+        {
+          "slot": "2:3",
+          "component": 1,
+          "receiver": "B",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#2",
+          "decision_label": 7,
+          "accepted_location": 6,
+          "message": "<KA,Nonce#2>",
+          "match": true,
+          "next_step": 4,
+          "send_label": 16,
+          "deliver_label": 8,
+          "transit_location": 7,
+          "completion_location": 8,
+          "transit_atom": "p16",
+          "completion_atom": "p17"
+        },
+        {
+          "slot": "2:2",
+          "component": 1,
+          "receiver": "A",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#2",
+          "decision_label": 26,
+          "accepted_location": 4,
+          "message": "<KB,Nonce#2>",
+          "match": true,
+          "next_step": 3,
+          "send_label": 15,
+          "deliver_label": 7,
+          "transit_location": 5,
+          "completion_location": 6,
+          "transit_atom": "p14",
+          "completion_atom": "p15"
+        }
+      ],
+      "binding_relays": [
+        "2:3"
+      ]
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment and clocks hidden; agent observations include their own accepted atomic bindings. Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge and own-decision products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 8,
+    "send_labels": 8,
+    "deliver_labels": 8,
+    "participating_execution_automata": 2,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 9,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 10,
+        "deliver_label": 2
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "3",
+        "send_label": 11,
+        "deliver_label": 3
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "4",
+        "send_label": 12,
+        "deliver_label": 4
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "1",
+        "send_label": 13,
+        "deliver_label": 5
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "2",
+        "send_label": 14,
+        "deliver_label": 6
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "3",
+        "send_label": 15,
+        "deliver_label": 7
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "4",
+        "send_label": 16,
+        "deliver_label": 8
+      }
+    ]
+  },
+  "policy_artifact_sha256": {
+    "key_policy.json": "a941e631b35f8fa6fa2046fe268627f35bc3db338a68fdb52568b6e0c4f1a7bf",
+    "checked_policy.json": "adb247de1c76befa51829fa8021968d8727d7516e4b5558ded822f7e9920dc2b",
+    "local_audit.json": "aba7ce8b7d877d1c761e83b4fa075c613bcfdb12a7cf594574fda525a8dc98fc"
+  }
+}

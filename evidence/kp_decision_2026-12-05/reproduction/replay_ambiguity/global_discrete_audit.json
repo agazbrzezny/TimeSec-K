@@ -1,0 +1,212 @@
+{
+  "status": "validated",
+  "scope": "Complete discrete interleaved location/term quotient for the declared untimed model; clock steps projected out. Not a proof for arbitrary TIS joint actions or general attacker.",
+  "states": 66,
+  "edges": 117,
+  "execution_term_projection": {
+    "states": 66,
+    "edges": 117,
+    "sha256": "71892c3df31f8ab837659d5a9452c86abd0262a9d32cdaae3efc0e74f728649d"
+  },
+  "reachable_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "unreachable_labels": [],
+  "first_label_paths": {
+    "1": [
+      5,
+      1
+    ],
+    "2": [
+      5,
+      1,
+      6,
+      2
+    ],
+    "3": [
+      7,
+      3
+    ],
+    "4": [
+      7,
+      3,
+      8,
+      4
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5,
+      1,
+      6
+    ],
+    "7": [
+      7
+    ],
+    "8": [
+      7,
+      3,
+      8
+    ],
+    "9": [
+      7,
+      3,
+      8,
+      9
+    ],
+    "10": [
+      5,
+      1,
+      6,
+      7,
+      3,
+      8,
+      10
+    ],
+    "11": [
+      5,
+      1,
+      6,
+      7,
+      3,
+      8,
+      10,
+      11
+    ],
+    "12": [
+      7,
+      3,
+      8,
+      12
+    ],
+    "13": [
+      7,
+      3,
+      8,
+      12,
+      13
+    ],
+    "14": [
+      7,
+      3,
+      8,
+      14
+    ],
+    "15": [
+      7,
+      3,
+      8,
+      14,
+      15
+    ],
+    "16": [
+      7,
+      3,
+      8,
+      4,
+      16
+    ],
+    "17": [
+      5,
+      1,
+      6,
+      7,
+      3,
+      8,
+      10,
+      11,
+      17
+    ],
+    "18": [
+      7,
+      3,
+      8,
+      12,
+      13,
+      18
+    ],
+    "19": [
+      7,
+      3,
+      8,
+      14,
+      15,
+      19
+    ]
+  },
+  "matching_relay_completion_paths": {
+    "13": [
+      7,
+      3,
+      8,
+      12,
+      13,
+      18
+    ]
+  },
+  "receiver_outcomes": [
+    {
+      "delivery_label": 4,
+      "decision_label": 16,
+      "message": "<KA,Nonce#2>",
+      "receipt_reachable": true,
+      "wrong_acceptance_reachable": null,
+      "wrong_rejection_reachable": null,
+      "decision_label_reachable": true,
+      "term_observations_unchanged": true,
+      "own_verdict_recorded_only": true
+    },
+    {
+      "delivery_label": 11,
+      "decision_label": 17,
+      "message": "<KA,Nonce#1>",
+      "receipt_reachable": true,
+      "wrong_acceptance_reachable": true,
+      "wrong_rejection_reachable": false,
+      "decision_label_reachable": true,
+      "term_observations_unchanged": true,
+      "own_verdict_recorded_only": true
+    },
+    {
+      "delivery_label": 13,
+      "decision_label": 18,
+      "message": "<KA,Nonce#2>",
+      "receipt_reachable": true,
+      "wrong_acceptance_reachable": null,
+      "wrong_rejection_reachable": null,
+      "decision_label_reachable": true,
+      "term_observations_unchanged": true,
+      "own_verdict_recorded_only": true
+    },
+    {
+      "delivery_label": 15,
+      "decision_label": 19,
+      "message": "A",
+      "receipt_reachable": true,
+      "wrong_acceptance_reachable": false,
+      "wrong_rejection_reachable": true,
+      "decision_label_reachable": true,
+      "term_observations_unchanged": true,
+      "own_verdict_recorded_only": true
+    }
+  ]
+}

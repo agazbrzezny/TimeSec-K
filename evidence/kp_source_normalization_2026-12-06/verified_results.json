@@ -1,0 +1,3779 @@
+{
+  "baseline_comparison": {
+    "byte_identical_artifact_hashes": 296,
+    "predecessor_python_files_matched_to_zip": 208,
+    "predecessor_zip_sha256": "ded42c96c5d1d516db4752731f222b1563bbecec30ac3f1f5c317ffe0fda1250",
+    "requests": 37,
+    "status": "validated"
+  },
+  "final_raw_policy_check": "raw/checked canonical JSON equality, tested forged raw policy with updated hash",
+  "initial_incomplete_runs": [
+    "predecessor corpus run exceeded short timeout; split into four complete batches; earlier log retained"
+  ],
+  "models": [
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_active/disclosed_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "18332e5e722c7197f1c580723faf691543e3d9620ff15198e052d4d14c15b6cf",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_active/protected_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "c4b00d6e27b11ca45da8313edb041be764762ce92357b3a73747d8298ef284d8",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_active/two_sessions_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "af5a221f381389f2c92dc3dddb94405246910a9ea7a5e295631c8088a80952ab",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_affine_synthesis/cross_protocol_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "efebfe2d94ef68f128945169f030596557438ab507886799643004152fff5a22",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "0f7e6eba948a1a1af6e16ebdbf85af7094fb2200ef9672954584227ce07d5395",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "efebfe2d94ef68f128945169f030596557438ab507886799643004152fff5a22",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1|A>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2|A>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+          "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_binding/nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "0dd280f3b1dabdc95e627f60d059e43452131042a7c6951959e90d47f44b3a69",
+        "model.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374",
+        "observer_metadata.json": "71858555499702ebf58eec1626e622a5ee19c4cf86818b5b9557b92c7ad67b3b",
+        "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+        "source.nta": "0dd280f3b1dabdc95e627f60d059e43452131042a7c6951959e90d47f44b3a69",
+        "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1|A>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2|A>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+          "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_binding/shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "3626ae7f82a50857a440de41756037bce2934785ad4584257b0dfc93ea805795",
+        "model.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374",
+        "observer_metadata.json": "b85337d1b907b17b2d6297ee9bce3f087d65b136026422a9d4c9afc15b166418",
+        "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+        "source.nta": "3626ae7f82a50857a440de41756037bce2934785ad4584257b0dfc93ea805795",
+        "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1|A>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2|A>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+          "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_binding/timed_nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "11ec8215b1a860f66bfa1cee4d9b5c79b304b0ee7859d0fe09d26a837014d98e",
+        "model.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374",
+        "observer_metadata.json": "4b31efd0c7dca1da5189b796722ca4674e6daeadcdc457080cbd1c6069f2e102",
+        "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+        "source.nta": "11ec8215b1a860f66bfa1cee4d9b5c79b304b0ee7859d0fe09d26a837014d98e",
+        "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1|A>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2|A>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+          "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_binding/timed_shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "c0b0f89a0cbcbe6269687ef3c56dc9a53b05ea9d76bfc2969d6fd89f000adaf4",
+        "model.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374",
+        "observer_metadata.json": "6aa163d595b7f3914d996f54cf7df64ad76d0ad166492a4613dc87f4c1528d20",
+        "protocol.ab": "5737b416b9f30e2e90da4eabe9585b9e16a89d60de9c9dea7357d1cb21f066a5",
+        "source.nta": "c0b0f89a0cbcbe6269687ef3c56dc9a53b05ea9d76bfc2969d6fd89f000adaf4",
+        "source.protoc": "c7ece2dcf2eca26c33f382d5a606cfd4eb77dcf4d4a1281adecf812cada70374"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_deadlines/replay_deadline_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "647a2d443fb66d6e1b3a221d1e6448d5becc73e5d7ab2d461cc729c686b77f36",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "76dbd6ce3a6ce8c4e47ee7ab936a3d69c2f84264f17617f651bbc8e5a604fc49",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "647a2d443fb66d6e1b3a221d1e6448d5becc73e5d7ab2d461cc729c686b77f36",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_deadlines/replay_nonce_deadline_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "b1851bc00188c1f6ee9d8e5720484ca9497617c0e1ff04d001713d1a0b2dcb55",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "0f684cca0dbaf97510c38144af92720c66f1b4ef2cbcad7298fecf613069b38a",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "b1851bc00188c1f6ee9d8e5720484ca9497617c0e1ff04d001713d1a0b2dcb55",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_deadlines/single_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "0e0f312b5e2c2ee16e7d08ace9e03cc8d5ea734782fd4b88e9cc83ddacdfc250",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "8acc2e17075ba58e1abb4e7f51675ec85e15b71c540d0cdb12061cd0c21c62ea",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "0e0f312b5e2c2ee16e7d08ace9e03cc8d5ea734782fd4b88e9cc83ddacdfc250",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_deadlines/zero_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "efbdc10b5a90439e0aa379c63f9cac57919e9c3e0f9a45b2e5014f450f0714cc",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "ce32f4d2787d2c310dd9931ea4309723b106a1dea12eeaaaee17019da89ae28f",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "efbdc10b5a90439e0aa379c63f9cac57919e9c3e0f9a45b2e5014f450f0714cc",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_decision/own_decisions_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "29f8861481045e0afdeedfbfeebd5a14b57b879e7349c63f0cc66c47858be587",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_decision/replay_ambiguity_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "022ede00baf7285b2f2a7dc0b6ec416dbae72e50467a05245d2b9020a86a9a0c",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_decision/terms_only_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "fcf321c56c456e4aae8b65a242b509d3a479b1d06ba68e5405fd08cf3b103a2e",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KAB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KAB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "92a1190792aafc7c8e1eb23b68d89527fb6e5cfbbe4f815c92cdc05aad99871b",
+          "source.protoc": "1438f69a0b8a95ed48924da804ae3ea228e434576d4a43873d6d7d48b8410a73"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_import/challenge_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "894f3c48fb7863404b24eeb89c105ae46a79725eefb7329caefbbf306f01d4cf",
+        "model.protoc": "1438f69a0b8a95ed48924da804ae3ea228e434576d4a43873d6d7d48b8410a73",
+        "observer_metadata.json": "4ec524393d4e27cb29ff25c6d9638df01f286cfca282de7445e0810e7feb8e25",
+        "protocol.ab": "92a1190792aafc7c8e1eb23b68d89527fb6e5cfbbe4f815c92cdc05aad99871b",
+        "source.nta": "894f3c48fb7863404b24eeb89c105ae46a79725eefb7329caefbbf306f01d4cf",
+        "source.protoc": "1438f69a0b8a95ed48924da804ae3ea228e434576d4a43873d6d7d48b8410a73"
+      },
+      "mode": "singleton",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "KAB#1"
+            ],
+            "receiver": "S",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "A|<KAS,Ta#1|B|KAB#1>",
+            "timed_generation": [
+              "Ta#1"
+            ],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "S",
+            "session": 1,
+            "step": 2,
+            "term": "<KBS,Ts#1|A|KAB#1>",
+            "timed_generation": [
+              "Ts#1"
+            ],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {
+            "Ta": 9,
+            "Ts": 9
+          },
+          "scenario": "honest",
+          "session_vars": "KAB",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+          "source.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96"
+        },
+        "status": "validated",
+        "timed_generation_count": 2,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_import/wmf_disclosed_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f",
+        "model.nta": "d4080ac52313add52019313bdd467b667d28c8b43879a6b6a2b9c5d4b68cbf69",
+        "model.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "observer_metadata.json": "7bb7535ff7fbee214abe849eb9d5f8d370f84ddc7f4329cba098cfae83574725",
+        "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "source.nta": "d4080ac52313add52019313bdd467b667d28c8b43879a6b6a2b9c5d4b68cbf69",
+        "source.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96"
+      },
+      "mode": "singleton",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "KAB#1"
+            ],
+            "receiver": "S",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "A|<KAS,Ta#1|B|KAB#1>",
+            "timed_generation": [
+              "Ta#1"
+            ],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "S",
+            "session": 1,
+            "step": 2,
+            "term": "<KBS,Ts#1|A|KAB#1>",
+            "timed_generation": [
+              "Ts#1"
+            ],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {
+            "Ta": 9,
+            "Ts": 9
+          },
+          "scenario": "honest",
+          "session_vars": "KAB",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+          "source.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96"
+        },
+        "status": "validated",
+        "timed_generation_count": 2,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_import/wmf_protected_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "59e8d01c936a2dffb905d889df63d3fcff419ad21694ce584b029b357e4d050f",
+        "model.nta": "d0961117fe7e585d4bec6f30c9db602b530afd4bc8047fb913f9d19825a8a631",
+        "model.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96",
+        "observer_metadata.json": "cc93f019810e903fed28876358451b451e46a130e790ee2615126017370a63b7",
+        "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "source.nta": "d0961117fe7e585d4bec6f30c9db602b530afd4bc8047fb913f9d19825a8a631",
+        "source.protoc": "6a2efe58997dc32f07320ee9f9ab1bd740f47f9f6288a4362581638ee71bea96"
+      },
+      "mode": "singleton",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "KAB#1"
+            ],
+            "receiver": "S",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "A|<KAS,Ta#1|B|KAB#1>",
+            "timed_generation": [
+              "Ta#1"
+            ],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "S",
+            "session": 1,
+            "step": 2,
+            "term": "<KBS,Ts#1|A|KAB#1>",
+            "timed_generation": [
+              "Ts#1"
+            ],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "KAB#2"
+            ],
+            "receiver": "S",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "A|<KAS,Ta#2|B|KAB#2>",
+            "timed_generation": [
+              "Ta#2"
+            ],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "S",
+            "session": 2,
+            "step": 2,
+            "term": "<KBS,Ts#2|A|KAB#2>",
+            "timed_generation": [
+              "Ts#2"
+            ],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {
+            "Ta": 9,
+            "Ts": 9
+          },
+          "scenario": "honest",
+          "session_vars": "KAB",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+          "source.protoc": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc"
+        },
+        "status": "validated",
+        "timed_generation_count": 4,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_import/wmf_two_joint_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "4e2ef4b92614b2daed506dde54a0536316874b66b45c0e4aaa4db4b77ce84099",
+        "model.nta": "2762bf1963cd88d28ad83c416e0d251e33b48a1cbb1d8a3cf01ea6b4e62c8cf2",
+        "model.protoc": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc",
+        "observer_metadata.json": "4e98fea8447109513153d3d30c96936a5ca31e14980d96ee88e704517feeae47",
+        "protocol.ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+        "source.nta": "8f68698a19031445d16badf0ba633bfe6e36ef41fa346b569a12ca0723ed2f40",
+        "source.protoc": "d1e52dccf18b184942a417ee4ce46837ac6a1fab062954992c265024b2fcbafc"
+      },
+      "mode": "joint",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 8,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 4,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 4,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 4,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+          "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_multibinding/nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "4370170ea506b31639eb588c993ee58409e50db2fc3535bbbdaad9d64f2b5a20",
+        "model.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+        "observer_metadata.json": "dd8ea60369c121cadf5c97e96e88fd7e31f16f5a5d045e7490635f7601eccc10",
+        "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+        "source.nta": "4370170ea506b31639eb588c993ee58409e50db2fc3535bbbdaad9d64f2b5a20",
+        "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 4
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 8,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 4,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 4,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 4,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+          "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_multibinding/shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "bf3dadc8f4e0c4796ed7327cee2911d3c033e7aab843567b6b7aa43eb1312352",
+        "model.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+        "observer_metadata.json": "5f74c06b08ddf8de8ebb4c39a21786939f8a4d6cafd752b54691f2bb112d33b3",
+        "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+        "source.nta": "bf3dadc8f4e0c4796ed7327cee2911d3c033e7aab843567b6b7aa43eb1312352",
+        "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 4
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 8,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 4,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 4,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 4,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+          "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_multibinding/timed_nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "f7cd9a55360cab2ecca67024d753c7ce82fe8a2a7b7f4bd0327b82b7a5df6209",
+        "model.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+        "observer_metadata.json": "715ed564d4be5cef712754b2391f6a49efef98d01b4c08d8eb9c5f044da23e35",
+        "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+        "source.nta": "f7cd9a55360cab2ecca67024d753c7ce82fe8a2a7b7f4bd0327b82b7a5df6209",
+        "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 4
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 8,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 4,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 4,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 4,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+          "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_multibinding/timed_shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "b5e51e9461cef56cf5c932aab7877d35db347c667776c04f28987590bb81ba4c",
+        "model.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc",
+        "observer_metadata.json": "c8b30f879e3c57cd64e89b59b08dbc000d8664c5c23cd4d694328be5426f859e",
+        "protocol.ab": "6154c43f1594b06fedd4e0aa0811e8684704ee712bc53feea0b25f8aa583d7aa",
+        "source.nta": "b5e51e9461cef56cf5c932aab7877d35db347c667776c04f28987590bb81ba4c",
+        "source.protoc": "28a340e5bb6d0838f0917920a0b42223a54e9041ac90017088e4f7b6de6868fc"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 4
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "4692ac94b7b63cdc906ffb990aecd59bae5369d96ae271c50bb29a0ecab7b45c",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_protocol_designer/custom_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "ed64d50d780a721fac27a230b91e323ae2d852d12d6feb8e0a9dcec8345d4b20",
+        "protocol.ab": "4692ac94b7b63cdc906ffb990aecd59bae5369d96ae271c50bb29a0ecab7b45c",
+        "source.nta": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 1,
+        "ground_steps": 2,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 1
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_received_age/age_only_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+        "model.nta": "245927ef04a8813be63703a6d22e44f4f853b47a1464a58289ecc1ee58321577",
+        "model.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+        "observer_metadata.json": "b17aaa95995aae683016c10b8b31d827ae0bf13969c429bfceee45ec18444c81",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "245927ef04a8813be63703a6d22e44f4f853b47a1464a58289ecc1ee58321577",
+        "source.protoc": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 1,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_received_age/nonce_both_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "bb69b8272719d6117ce3a97f2a0f914aac38ca3ddd1dec2c33fad42f5be2e97c",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "0f95031213858045ef91a4ad23fc876ecad59fd3c7e5bbfd9fcffa705430f152",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "bb69b8272719d6117ce3a97f2a0f914aac38ca3ddd1dec2c33fad42f5be2e97c",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_received_age/shape_both_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "e5a0d64d283950ef0c7722fc004640f9c9c5929f8aa5d4b276fbd7f81505ff4d",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "0ac0189f477b561d8f40a9da59442e62addb5f339af204a67a0e8e81531223d3",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "e5a0d64d283950ef0c7722fc004640f9c9c5929f8aa5d4b276fbd7f81505ff4d",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_receiver/ciphertext_shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "4cb17e956ba7abe4b588ee6c2305181f1c16ca1230ba30f034930ed0df98171c",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_receiver/session_nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "a78c1575ecfaf92ec80f5bc2c9303b213ce28c127b4f126e740d640221d2e6ef",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 3,
+        "ground_steps": 9,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#3"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 1,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 3,
+            "step": 2,
+            "term": "<KA,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 3,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 3
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "0dd298f434d87f5bd77166ebc8089c5c488016d2cb28920405082162997fec80",
+          "source.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_three_sessions/binding_nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "d5080deb4496741de6eb3e2a11a7c1a69d5e62d2dda8a77fdac60be409e84d84",
+        "model.nta": "469fc2eae86882dd93359ab62bf61065f95d77129e15dbd472391076e7d8927d",
+        "model.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd",
+        "observer_metadata.json": "c933c7763c09705aa043648ee6a19a36456c9ff0140775f3afec382150f88335",
+        "protocol.ab": "0dd298f434d87f5bd77166ebc8089c5c488016d2cb28920405082162997fec80",
+        "source.nta": "469fc2eae86882dd93359ab62bf61065f95d77129e15dbd472391076e7d8927d",
+        "source.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 3,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 3,
+        "ground_steps": 9,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 3,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 3,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#3"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 1,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 3,
+            "step": 2,
+            "term": "<KA,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 3,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 3
+        },
+        "skeleton_steps": 3,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "0dd298f434d87f5bd77166ebc8089c5c488016d2cb28920405082162997fec80",
+          "source.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_three_sessions/binding_shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "d5080deb4496741de6eb3e2a11a7c1a69d5e62d2dda8a77fdac60be409e84d84",
+        "model.nta": "e7e8fc7e3c7463216176e84614b26222292350602cca7bb4725612c85d2b3d98",
+        "model.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd",
+        "observer_metadata.json": "84bc042da7da798a6d96813a40dd42826e42cbdba10b3f49409db87c21f5c7b5",
+        "protocol.ab": "0dd298f434d87f5bd77166ebc8089c5c488016d2cb28920405082162997fec80",
+        "source.nta": "e7e8fc7e3c7463216176e84614b26222292350602cca7bb4725612c85d2b3d98",
+        "source.protoc": "3ab440e0c14a6f1eeb26dc9d92b4e57fec459b68850a31839fc7dc6c656264fd"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 3,
+      "steps": 3
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 3,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#3"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 1,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 3,
+            "step": 2,
+            "term": "<KA,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 3
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_three_sessions/timed_nonce_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "d5080deb4496741de6eb3e2a11a7c1a69d5e62d2dda8a77fdac60be409e84d84",
+        "model.nta": "5978fee37d2540f382a9643b05c282eb9e2b480ae3ff230a75895764fb8c6790",
+        "model.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54",
+        "observer_metadata.json": "dc4326b8e2d6607a04cf845c97e562d117cf0f892faabe01253ab74f67f96c59",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "5978fee37d2540f382a9643b05c282eb9e2b480ae3ff230a75895764fb8c6790",
+        "source.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 3,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 3,
+        "ground_steps": 6,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#3"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 3,
+            "step": 1,
+            "term": "<KB,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 3,
+            "step": 2,
+            "term": "<KA,Nonce#3>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 3
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_three_sessions/timed_shape_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "d5080deb4496741de6eb3e2a11a7c1a69d5e62d2dda8a77fdac60be409e84d84",
+        "model.nta": "5e6ba2d0eb079fc707621ab9db9ad1a47b189ef325ebd447b485811be0f8b28f",
+        "model.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54",
+        "observer_metadata.json": "b38b2af8393c256446172cb2c8892287312bed6ec3bcac47e8cddb34377d4275",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "5e6ba2d0eb079fc707621ab9db9ad1a47b189ef325ebd447b485811be0f8b28f",
+        "source.protoc": "b874067c74217ac21b6783912e9c980938a1d5c29765fe04d4b6859bf6451e54"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 3,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_timing_observations/ambiguous_origin_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "4ede7565c99342b1f5d3fbf812265ed8cc0812957d23d152a9000bf36225bf14",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "62aebe725571841f36a78bebce6ccbd3f7d53c183690cc8fca00fd8eb4a1110b",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "4ede7565c99342b1f5d3fbf812265ed8cc0812957d23d152a9000bf36225bf14",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_timing_observations/both_reports_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "0613de015ab90934f58a3c541ee67bed8b78478515ded6dd30be151a86f75f5f",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "52919b451508979462ddea40c7aa61fe46967838bd6a996c01a67eadff704de5",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "0613de015ab90934f58a3c541ee67bed8b78478515ded6dd30be151a86f75f5f",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_timing_observations/deadline_only_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "f24d6ffb4b879be2beceb9d973ac962c00f4afd4968a78fe5eea057cdba2d535",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "1b770b4eb5e58cfb86b1d62660bb71137e34bc392b8984e60dcbd5a99bf6f0d2",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "f24d6ffb4b879be2beceb9d973ac962c00f4afd4968a78fe5eea057cdba2d535",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    },
+    {
+      "certificate": {
+        "age_guard_count": 0,
+        "extra_generation_count": 2,
+        "ground_steps": 4,
+        "rows": [
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#1"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 1,
+            "step": 1,
+            "term": "<KB,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 1,
+            "step": 2,
+            "term": "<KA,Nonce#1>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [
+              "Nonce#2"
+            ],
+            "receiver": "B",
+            "sender": "A",
+            "session": 2,
+            "step": 1,
+            "term": "<KB,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          },
+          {
+            "delay": 0,
+            "extra_generation": [],
+            "receiver": "A",
+            "sender": "B",
+            "session": 2,
+            "step": 2,
+            "term": "<KA,Nonce#2>",
+            "timed_generation": [],
+            "uses": []
+          }
+        ],
+        "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+        "settings": {
+          "delays": {},
+          "lifetimes": {},
+          "scenario": "honest",
+          "session_vars": "Nonce",
+          "sessions": 2
+        },
+        "skeleton_steps": 2,
+        "source_sha256": {
+          "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+          "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+          "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+        },
+        "status": "validated",
+        "timed_generation_count": 0,
+        "version": "kp-reference-normalization-v1"
+      },
+      "example": "examples/kp_timing_observations/verdict_only_request.json",
+      "hashes": {
+        "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+        "kp_message.obs": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+        "model.nta": "e5a0d64d283950ef0c7722fc004640f9c9c5929f8aa5d4b276fbd7f81505ff4d",
+        "model.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+        "observer_metadata.json": "4f6c98a18bdfc059406b4d805f927e07bebdad6e516fbec173a54cc2de6ea4b6",
+        "protocol.ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+        "source.nta": "e5a0d64d283950ef0c7722fc004640f9c9c5929f8aa5d4b276fbd7f81505ff4d",
+        "source.protoc": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e"
+      },
+      "mode": "active",
+      "reload": "validated",
+      "sessions": 2,
+      "steps": 2
+    }
+  ],
+  "negative_controls": {
+    "current": {
+      "cases": [
+        {
+          "case": "duplicate_delay_alias",
+          "error": "Source normalization: invalid or noncanonical delay step",
+          "request": {
+            "ab": "1. A -> B : {Nonce}KAB\n2. B -> A : {Nonce}KAB\n",
+            "bound": 4,
+            "delays": "1:2;01:4",
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "status": "rejected"
+        },
+        {
+          "case": "duplicate_interpretation_member",
+          "error": "Source normalization: duplicate JSON member: overrides",
+          "request": {
+            "ab": "1. A -> B : {Nonce}KAB\n2. B -> A : {Nonce}KAB\n",
+            "bound": 4,
+            "interpretations": "{\"runs\":[{\"name\":\"honest\",\"overrides\":[{\"sid\":1,\"step\":1,\"kind\":\"intruder\"}],\"overrides\":[]}]}",
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "status": "rejected"
+        },
+        {
+          "case": "empty_internal_tuple_item",
+          "error": "Source normalization: invalid atomic name: |",
+          "request": {
+            "ab": "1. A -> B: <KAB,Nonce||A>\n2. B -> A: {Nonce}KAB",
+            "bound": 4,
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "status": "rejected"
+        }
+      ],
+      "predecessor": false,
+      "scope": "Controlled import ambiguity tests; not solver results",
+      "status": "validated"
+    },
+    "predecessor": {
+      "cases": [
+        {
+          "case": "duplicate_delay_alias",
+          "parsed": [
+            {
+              "delay": 4,
+              "session": 1,
+              "step": 1,
+              "term": "<KAB,Nonce#1>"
+            },
+            {
+              "delay": 0,
+              "session": 1,
+              "step": 2,
+              "term": "<KAB,Nonce#1>"
+            }
+          ],
+          "request": {
+            "ab": "1. A -> B : {Nonce}KAB\n2. B -> A : {Nonce}KAB\n",
+            "bound": 4,
+            "delays": "1:2;01:4",
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "source_protoc": "u=3;\np=4;\ns=5;\nn=1;\n# sessions k=1, interpretations expanded into per-sid runs\nprotocol;\nA,B;L:<KAB,Nonce>;D=4;G=-;\nB,A;L:<KAB,Nonce>;D=0;G=-;\n\nexecutions;\n// run r1  # honest [sid=1]\nsid=1;step=1;A->B;D=4;kind=honest;tc=-;G=-;L:<KAB,Nonce#1>;\nsid=1;step=2;B->A;D=0;kind=honest;tc=-;G=-;L:<KAB,Nonce#1>;\n\n",
+          "status": "accepted"
+        },
+        {
+          "case": "duplicate_interpretation_member",
+          "parsed": [
+            {
+              "delay": 0,
+              "session": 1,
+              "step": 1,
+              "term": "<KAB,Nonce#1>"
+            },
+            {
+              "delay": 0,
+              "session": 1,
+              "step": 2,
+              "term": "<KAB,Nonce#1>"
+            }
+          ],
+          "request": {
+            "ab": "1. A -> B : {Nonce}KAB\n2. B -> A : {Nonce}KAB\n",
+            "bound": 4,
+            "interpretations": "{\"runs\":[{\"name\":\"honest\",\"overrides\":[{\"sid\":1,\"step\":1,\"kind\":\"intruder\"}],\"overrides\":[]}]}",
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "source_protoc": "u=3;\np=4;\ns=5;\nn=1;\n# sessions k=1, interpretations expanded into per-sid runs\nprotocol;\nA,B;L:<KAB,Nonce>;D=0;G=-;\nB,A;L:<KAB,Nonce>;D=0;G=-;\n\nexecutions;\n// run r1  # honest [sid=1]\nsid=1;step=1;A->B;D=0;kind=honest;tc=-;G=-;L:<KAB,Nonce#1>;\nsid=1;step=2;B->A;D=0;kind=honest;tc=-;G=-;L:<KAB,Nonce#1>;\n\n",
+          "status": "accepted"
+        },
+        {
+          "case": "empty_internal_tuple_item",
+          "parsed": [
+            {
+              "delay": 0,
+              "session": 1,
+              "step": 1,
+              "term": "<KAB,Nonce#1|A>"
+            },
+            {
+              "delay": 0,
+              "session": 1,
+              "step": 2,
+              "term": "<KAB,Nonce#1>"
+            }
+          ],
+          "request": {
+            "ab": "1. A -> B: <KAB,Nonce||A>\n2. B -> A: {Nonce}KAB",
+            "bound": 4,
+            "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"]}, \"timed_generation\": {}, \"target_term\": \"Nonce#1\"}",
+            "knowledge_mode": "singleton",
+            "name": "Independent challenge example",
+            "session_vars": "Nonce"
+          },
+          "source_protoc": "u=3;\np=4;\ns=5;\nn=1;\n# sessions k=1, interpretations expanded into per-sid runs\nprotocol;\nA,B;L:<KAB,Nonce||A>;D=0;G=-;\nB,A;L:<KAB,Nonce>;D=0;G=-;\n\nexecutions;\n// run r1  # honest [sid=1]\nsid=1;step=1;A->B;D=0;kind=honest;tc=-;G=-;L:<KAB,Nonce#1||A>;\nsid=1;step=2;B->A;D=0;kind=honest;tc=-;G=-;L:<KAB,Nonce#1>;\n\n",
+          "status": "accepted"
+        }
+      ],
+      "predecessor": true,
+      "scope": "Controlled import ambiguity tests; not solver results",
+      "status": "validated"
+    }
+  },
+  "nested_timed": {
+    "age_guard_count": 4,
+    "extra_generation_count": 2,
+    "ground_steps": 6,
+    "rows": [
+      {
+        "delay": 1,
+        "extra_generation": [
+          "Nonce#1"
+        ],
+        "receiver": "B",
+        "sender": "A",
+        "session": 1,
+        "step": 1,
+        "term": "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+        "timed_generation": [
+          "Ta#1"
+        ],
+        "uses": []
+      },
+      {
+        "delay": 2,
+        "extra_generation": [],
+        "receiver": "A",
+        "sender": "B",
+        "session": 1,
+        "step": 2,
+        "term": "<KAB,Ta#1|Nonce#1>",
+        "timed_generation": [],
+        "uses": [
+          [
+            "Ta#1",
+            4
+          ]
+        ]
+      },
+      {
+        "delay": 0,
+        "extra_generation": [],
+        "receiver": "B",
+        "sender": "A",
+        "session": 1,
+        "step": 3,
+        "term": "<KAB,Nonce#1|Ta#1>",
+        "timed_generation": [],
+        "uses": [
+          [
+            "Ta#1",
+            4
+          ]
+        ]
+      },
+      {
+        "delay": 1,
+        "extra_generation": [
+          "Nonce#2"
+        ],
+        "receiver": "B",
+        "sender": "A",
+        "session": 2,
+        "step": 1,
+        "term": "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+        "timed_generation": [
+          "Ta#2"
+        ],
+        "uses": []
+      },
+      {
+        "delay": 2,
+        "extra_generation": [],
+        "receiver": "A",
+        "sender": "B",
+        "session": 2,
+        "step": 2,
+        "term": "<KAB,Ta#2|Nonce#2>",
+        "timed_generation": [],
+        "uses": [
+          [
+            "Ta#2",
+            4
+          ]
+        ]
+      },
+      {
+        "delay": 0,
+        "extra_generation": [],
+        "receiver": "B",
+        "sender": "A",
+        "session": 2,
+        "step": 3,
+        "term": "<KAB,Nonce#2|Ta#2>",
+        "timed_generation": [],
+        "uses": [
+          [
+            "Ta#2",
+            4
+          ]
+        ]
+      }
+    ],
+    "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+    "settings": {
+      "delays": {
+        "1": 1,
+        "2": 2
+      },
+      "lifetimes": {
+        "Ta": 4
+      },
+      "scenario": "honest",
+      "session_vars": "Nonce",
+      "sessions": 2
+    },
+    "skeleton_steps": 3,
+    "source_sha256": {
+      "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+      "protocol.ab": "dc132f32c75fd524f9827813b1472677e5dca62859b5305095a05d9a90ee0be4",
+      "source.protoc": "576e71da922001684a4f3a2cc4bfd726364bc0a4080e355e379bcbfa5d8bb58d"
+    },
+    "status": "validated",
+    "timed_generation_count": 2,
+    "version": "kp-reference-normalization-v1"
+  },
+  "scope": "Strict finite reference import and independent first-stage normalization certificate; tests of old ambiguity, new rejection and unchanged valid models. No new native solver or proof-assistant verification.",
+  "status": "validated",
+  "tests": {
+    "atomic_import_rejection_cases": 8,
+    "catalog_configurations": 66,
+    "catalog_kp_audits": 28,
+    "malformed_source_cases": 12,
+    "new_unit_and_http": 11,
+    "normalized_mutations_rejected": 10,
+    "random_substitutions": 1500,
+    "regression_dbm_api": 6,
+    "regression_import": 8,
+    "regression_translation": 12
+  },
+  "totals": {
+    "age_guard_count": 0,
+    "direct_import_requests": 37,
+    "extra_generation_count": 67,
+    "ground_steps": 164,
+    "timed_generation_count": 8
+  }
+}

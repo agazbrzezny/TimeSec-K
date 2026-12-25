@@ -1,0 +1,90 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "delivery_choices": {
+    "1:2": {
+      "drop": true,
+      "inject": []
+    },
+    "1:4": {
+      "drop": true,
+      "inject": []
+    },
+    "1:6": {
+      "drop": true,
+      "inject": []
+    }
+  },
+  "description": "Three sequential challenge-response pairs with explicit drop alternatives and independent receiver timing thresholds.",
+  "extra_generation": {
+    "1:1": [
+      "N1#1"
+    ],
+    "1:3": [
+      "N2#1"
+    ],
+    "1:5": [
+      "N3#1"
+    ]
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": [
+      "KI-"
+    ]
+  },
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB",
+    "KI": "KI-",
+    "KI-": "KI"
+  },
+  "observe_receiver_decisions": true,
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB",
+    "KI"
+  ],
+  "received_term_max_age": {
+    "1:2": 2,
+    "1:4": 2
+  },
+  "receiver_checks": {
+    "1:2": "session_nonce",
+    "1:4": "session_nonce",
+    "1:6": "session_nonce"
+  },
+  "receiver_deadlines": {
+    "1:2": 2,
+    "1:4": 2,
+    "1:6": 2
+  },
+  "receiver_timing_observations": {
+    "1:2": [
+      "deadline",
+      "received_age"
+    ],
+    "1:4": [
+      "deadline",
+      "received_age"
+    ],
+    "1:6": [
+      "deadline"
+    ]
+  },
+  "target_term": "N1#1",
+  "timed_generation": {}
+}

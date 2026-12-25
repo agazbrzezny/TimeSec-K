@@ -1,0 +1,131 @@
+{
+  "id": "sstis_kp_protected",
+  "source_protocol": "nspkt",
+  "label": "NSPKT \u00b7 finite knowledge \u00b7 protected keys",
+  "ab": "source_benchmarks/nspkt/nspkt.ab",
+  "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+  "source_sha256": {
+    "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+    "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+  },
+  "model_sha256": "d2abdfd4c0fa5be5fac1c371658548326ec09ca4d79e5a14702c57220732c076",
+  "sessions": 1,
+  "steps": 3,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 10,
+  "timed_lifetimes": "Ta:9;Tb:9",
+  "timed_variant": true,
+  "components": 4,
+  "clocks": 3,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 12,
+  "predicate": "p30",
+  "predicate_meaning": "Intruder can derive Ta#1. SAT is a concrete bounded disclosure witness; UNSAT only for declared schedule, initial keys, and checked cuts.",
+  "source_warning": "Finite term closure experiment; Public-key ownership explicit. Initial private-key compromise is a separate assumption, not an attack discovered by the checker.",
+  "limitations": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+  "derived_scenario": true,
+  "kp_experiment": {
+    "mode": "protected",
+    "properties": {
+      "A:<KA,Ta#1|Tb#1>": "p8",
+      "A:<KB,Ta#1|A>": "p9",
+      "A:<KB,Tb#1>": "p10",
+      "A:Ta#1": "p11",
+      "A:Tb#1": "p12",
+      "B:<KA,Ta#1|Tb#1>": "p17",
+      "B:<KB,Ta#1|A>": "p18",
+      "B:<KB,Tb#1>": "p19",
+      "B:Ta#1": "p20",
+      "B:Tb#1": "p21",
+      "I:<KA,Ta#1|Tb#1>": "p27",
+      "I:<KB,Ta#1|A>": "p28",
+      "I:<KB,Tb#1>": "p29",
+      "I:Ta#1": "p30",
+      "I:Tb#1": "p31"
+    },
+    "scope": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+    "source_correction": null,
+    "compromised_KA_private": false,
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 3,
+      "B": 4,
+      "I": 8
+    },
+    "constructor_send_atom": null,
+    "source_protoc_sha256": "1950069e1c769b20585f7eb79b5fbb2d49f29b347c4263c8e302a9b81630e422",
+    "model_protoc_sha256": "1950069e1c769b20585f7eb79b5fbb2d49f29b347c4263c8e302a9b81630e422",
+    "metadata_sha256": "7fd3f309bb7ded0624d191ba0b6f25c702c2c5e4a388a25cd34ebef1186bed81",
+    "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9"
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 3,
+    "send_labels": 3,
+    "deliver_labels": 3,
+    "participating_execution_automata": 1,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 4,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 5,
+        "deliver_label": 2
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "3",
+        "send_label": 6,
+        "deliver_label": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,785 @@
+{
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "S",
+      "owner": "S",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "A|<KAS,Ta#1|B|KAB#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "S",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<KBS,Ts#1|A|KAB#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "S",
+      "owner": "S",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 1,
+      "message": "A|<KAS,Ta#2|B|KAB#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "S",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 1,
+      "message": "<KBS,Ts#2|A|KAB#2>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "S",
+      "owner": "A",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 0,
+      "message": "A|<KAS,Ta#1|B|KAB#1>",
+      "generated": [
+        "KAB#1",
+        "Ta#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "S",
+      "receiver": "B",
+      "owner": "S",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 0,
+      "message": "<KBS,Ts#1|A|KAB#1>",
+      "generated": [
+        "Ts#1"
+      ]
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "S",
+      "owner": "A",
+      "source_label": 7,
+      "labels": [
+        7
+      ],
+      "execution_component": 1,
+      "message": "A|<KAS,Ta#2|B|KAB#2>",
+      "generated": [
+        "KAB#2",
+        "Ta#2"
+      ]
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "S",
+      "receiver": "B",
+      "owner": "S",
+      "source_label": 8,
+      "labels": [
+        8
+      ],
+      "execution_component": 1,
+      "message": "<KBS,Ts#2|A|KAB#2>",
+      "generated": [
+        "Ts#2"
+      ]
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KAS",
+        "S"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KBS",
+        "S"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "S": [
+        "A",
+        "B",
+        "I",
+        "KAS",
+        "KBS",
+        "S"
+      ]
+    },
+    "universe": [
+      "<KAS,Ta#1|B|KAB#1>",
+      "<KAS,Ta#2|B|KAB#2>",
+      "<KBS,Ts#1|A|KAB#1>",
+      "<KBS,Ts#2|A|KAB#2>",
+      "A",
+      "A|<KAS,Ta#1|B|KAB#1>",
+      "A|<KAS,Ta#2|B|KAB#2>",
+      "B",
+      "I",
+      "KAB#1",
+      "KAB#2",
+      "KAS",
+      "KBS",
+      "S",
+      "Ta#1",
+      "Ta#1|B|KAB#1",
+      "Ta#2",
+      "Ta#2|B|KAB#2",
+      "Ts#1",
+      "Ts#1|A|KAB#1",
+      "Ts#2",
+      "Ts#2|A|KAB#2"
+    ],
+    "components": {
+      "A": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#2",
+            "KAS",
+            "S",
+            "Ta#2",
+            "Ta#2|B|KAB#2"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KAS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ta#2",
+            "Ta#2|B|KAB#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 8
+      },
+      "B": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KBS",
+            "S"
+          ],
+          [
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "B",
+            "I",
+            "KAB#1",
+            "KBS",
+            "S",
+            "Ts#1",
+            "Ts#1|A|KAB#1"
+          ],
+          [
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "B",
+            "I",
+            "KAB#2",
+            "KBS",
+            "S",
+            "Ts#2",
+            "Ts#2|A|KAB#2"
+          ],
+          [
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KBS",
+            "S",
+            "Ts#1",
+            "Ts#1|A|KAB#1",
+            "Ts#2",
+            "Ts#2|A|KAB#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 8
+      },
+      "I": {
+        "component": 4,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "S"
+          ]
+        ],
+        "unreachable_reserved_location": 16,
+        "permanently_blocked_labels": [],
+        "transitions": 64
+      },
+      "S": {
+        "component": 5,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KAS",
+            "KBS",
+            "S"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#2",
+            "Ta#2|B|KAB#2"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ta#2",
+            "Ta#2|B|KAB#2"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ts#1",
+            "Ts#1|A|KAB#1"
+          ],
+          [
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#2",
+            "Ta#2|B|KAB#2",
+            "Ts#2",
+            "Ts#2|A|KAB#2"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ta#2",
+            "Ta#2|B|KAB#2",
+            "Ts#1",
+            "Ts#1|A|KAB#1"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ta#2",
+            "Ta#2|B|KAB#2",
+            "Ts#2",
+            "Ts#2|A|KAB#2"
+          ],
+          [
+            "<KAS,Ta#1|B|KAB#1>",
+            "<KAS,Ta#2|B|KAB#2>",
+            "<KBS,Ts#1|A|KAB#1>",
+            "<KBS,Ts#2|A|KAB#2>",
+            "A",
+            "A|<KAS,Ta#1|B|KAB#1>",
+            "A|<KAS,Ta#2|B|KAB#2>",
+            "B",
+            "I",
+            "KAB#1",
+            "KAB#2",
+            "KAS",
+            "KBS",
+            "S",
+            "Ta#1",
+            "Ta#1|B|KAB#1",
+            "Ta#2",
+            "Ta#2|B|KAB#2",
+            "Ts#1",
+            "Ts#1|A|KAB#1",
+            "Ts#2",
+            "Ts#2|A|KAB#2"
+          ]
+        ],
+        "unreachable_reserved_location": 9,
+        "permanently_blocked_labels": [],
+        "transitions": 30
+      }
+    },
+    "descriptions": {
+      "p10": "Agent A can derive term <KBS,Ts#1|A|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p11": "Agent A can derive term <KBS,Ts#2|A|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p12": "Agent A can derive term A|<KAS,Ta#1|B|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p13": "Agent A can derive term A|<KAS,Ta#2|B|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p14": "Agent A can derive term KAB#1 (finite symbolic term possession, not modal knowledge)",
+      "p15": "Agent A can derive term KAB#2 (finite symbolic term possession, not modal knowledge)",
+      "p16": "Agent A can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p17": "Agent A can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p18": "Agent A can derive term Ts#1 (finite symbolic term possession, not modal knowledge)",
+      "p19": "Agent A can derive term Ts#2 (finite symbolic term possession, not modal knowledge)",
+      "p20": "Agent A: finite knowledge state 0",
+      "p21": "Agent A: finite knowledge state 1",
+      "p22": "Agent A: finite knowledge state 2",
+      "p23": "Agent A: finite knowledge state 3",
+      "p24": "Agent A: finite knowledge state 4 (unreachable reserved valuation)",
+      "p25": "Agent B can derive term <KBS,Ts#1|A|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p26": "Agent B can derive term <KBS,Ts#2|A|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p27": "Agent B can derive term A|<KAS,Ta#1|B|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p28": "Agent B can derive term A|<KAS,Ta#2|B|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p29": "Agent B can derive term KAB#1 (finite symbolic term possession, not modal knowledge)",
+      "p30": "Agent B can derive term KAB#2 (finite symbolic term possession, not modal knowledge)",
+      "p31": "Agent B can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p32": "Agent B can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p33": "Agent B can derive term Ts#1 (finite symbolic term possession, not modal knowledge)",
+      "p34": "Agent B can derive term Ts#2 (finite symbolic term possession, not modal knowledge)",
+      "p35": "Agent B: finite knowledge state 0",
+      "p36": "Agent B: finite knowledge state 1",
+      "p37": "Agent B: finite knowledge state 2",
+      "p38": "Agent B: finite knowledge state 3",
+      "p39": "Agent B: finite knowledge state 4 (unreachable reserved valuation)",
+      "p40": "Agent I can derive term <KBS,Ts#1|A|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p41": "Agent I can derive term <KBS,Ts#2|A|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p42": "Agent I can derive term A|<KAS,Ta#1|B|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p43": "Agent I can derive term A|<KAS,Ta#2|B|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p44": "Agent I can derive term KAB#1 (finite symbolic term possession, not modal knowledge)",
+      "p45": "Agent I can derive term KAB#2 (finite symbolic term possession, not modal knowledge)",
+      "p46": "Agent I can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p47": "Agent I can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p48": "Agent I can derive term Ts#1 (finite symbolic term possession, not modal knowledge)",
+      "p49": "Agent I can derive term Ts#2 (finite symbolic term possession, not modal knowledge)",
+      "p50": "Agent I: finite knowledge state 0",
+      "p51": "Agent I: finite knowledge state 1",
+      "p52": "Agent I: finite knowledge state 2",
+      "p53": "Agent I: finite knowledge state 3",
+      "p54": "Agent I: finite knowledge state 4",
+      "p55": "Agent I: finite knowledge state 5",
+      "p56": "Agent I: finite knowledge state 6",
+      "p57": "Agent I: finite knowledge state 7",
+      "p58": "Agent I: finite knowledge state 8",
+      "p59": "Agent I: finite knowledge state 9",
+      "p60": "Agent I: finite knowledge state 10",
+      "p61": "Agent I: finite knowledge state 11",
+      "p62": "Agent I: finite knowledge state 12",
+      "p63": "Agent I: finite knowledge state 13",
+      "p64": "Agent I: finite knowledge state 14",
+      "p65": "Agent I: finite knowledge state 15",
+      "p66": "Agent I: finite knowledge state 16 (unreachable reserved valuation)",
+      "p67": "Agent S can derive term <KBS,Ts#1|A|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p68": "Agent S can derive term <KBS,Ts#2|A|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p69": "Agent S can derive term A|<KAS,Ta#1|B|KAB#1> (finite symbolic term possession, not modal knowledge)",
+      "p70": "Agent S can derive term A|<KAS,Ta#2|B|KAB#2> (finite symbolic term possession, not modal knowledge)",
+      "p71": "Agent S can derive term KAB#1 (finite symbolic term possession, not modal knowledge)",
+      "p72": "Agent S can derive term KAB#2 (finite symbolic term possession, not modal knowledge)",
+      "p73": "Agent S can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p74": "Agent S can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p75": "Agent S can derive term Ts#1 (finite symbolic term possession, not modal knowledge)",
+      "p76": "Agent S can derive term Ts#2 (finite symbolic term possession, not modal knowledge)",
+      "p77": "Agent S: finite knowledge state 0",
+      "p78": "Agent S: finite knowledge state 1",
+      "p79": "Agent S: finite knowledge state 2",
+      "p80": "Agent S: finite knowledge state 3",
+      "p81": "Agent S: finite knowledge state 4",
+      "p82": "Agent S: finite knowledge state 5",
+      "p83": "Agent S: finite knowledge state 6",
+      "p84": "Agent S: finite knowledge state 7",
+      "p85": "Agent S: finite knowledge state 8",
+      "p86": "Agent S: finite knowledge state 9 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<KBS,Ts#1|A|KAB#1>": "p10",
+      "A:<KBS,Ts#2|A|KAB#2>": "p11",
+      "A:A|<KAS,Ta#1|B|KAB#1>": "p12",
+      "A:A|<KAS,Ta#2|B|KAB#2>": "p13",
+      "A:KAB#1": "p14",
+      "A:KAB#2": "p15",
+      "A:Ta#1": "p16",
+      "A:Ta#2": "p17",
+      "A:Ts#1": "p18",
+      "A:Ts#2": "p19",
+      "B:<KBS,Ts#1|A|KAB#1>": "p25",
+      "B:<KBS,Ts#2|A|KAB#2>": "p26",
+      "B:A|<KAS,Ta#1|B|KAB#1>": "p27",
+      "B:A|<KAS,Ta#2|B|KAB#2>": "p28",
+      "B:KAB#1": "p29",
+      "B:KAB#2": "p30",
+      "B:Ta#1": "p31",
+      "B:Ta#2": "p32",
+      "B:Ts#1": "p33",
+      "B:Ts#2": "p34",
+      "I:<KBS,Ts#1|A|KAB#1>": "p40",
+      "I:<KBS,Ts#2|A|KAB#2>": "p41",
+      "I:A|<KAS,Ta#1|B|KAB#1>": "p42",
+      "I:A|<KAS,Ta#2|B|KAB#2>": "p43",
+      "I:KAB#1": "p44",
+      "I:KAB#2": "p45",
+      "I:Ta#1": "p46",
+      "I:Ta#2": "p47",
+      "I:Ts#1": "p48",
+      "I:Ts#2": "p49",
+      "S:<KBS,Ts#1|A|KAB#1>": "p67",
+      "S:<KBS,Ts#2|A|KAB#2>": "p68",
+      "S:A|<KAS,Ta#1|B|KAB#1>": "p69",
+      "S:A|<KAS,Ta#2|B|KAB#2>": "p70",
+      "S:KAB#1": "p71",
+      "S:KAB#2": "p72",
+      "S:Ta#1": "p73",
+      "S:Ta#2": "p74",
+      "S:Ts#1": "p75",
+      "S:Ts#2": "p76"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "S"
+      ],
+      "inverses": {
+        "KAS": "KAS",
+        "KBS": "KBS"
+      },
+      "initial": {
+        "A": [
+          "KAS"
+        ],
+        "B": [
+          "KBS"
+        ],
+        "I": [],
+        "S": [
+          "KAS",
+          "KBS"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "KAB#1"
+        ],
+        "2:1": [
+          "KAB#2"
+        ]
+      },
+      "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I/S observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

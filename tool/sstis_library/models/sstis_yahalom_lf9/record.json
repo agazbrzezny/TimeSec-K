@@ -1,0 +1,30 @@
+{
+  "id": "sstis_yahalom_lf9",
+  "source_protocol": "yahalom",
+  "label": "YAHALOM · explicit lifetime 9 (experimental)",
+  "ab": "source_benchmarks/yahalom/yahalom.ab",
+  "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+  "source_sha256": {
+    "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+    "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+  },
+  "model_sha256": "3405386fdeb3e6127c143992068c07e889e9ac70fee99c710fb58c18b81ae22f",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 11,
+  "timed_lifetimes": "Ta:9;Tb:9",
+  "timed_variant": true,
+  "components": 89,
+  "clocks": 22,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

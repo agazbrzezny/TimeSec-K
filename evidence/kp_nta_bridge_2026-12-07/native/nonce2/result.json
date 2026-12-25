@@ -1,0 +1,103 @@
+{
+  "status": "complete",
+  "source_status": "sat",
+  "native_status": "sat",
+  "agreement": true,
+  "formula": "EF(~p1)",
+  "native_formula": "EF(~(p1))",
+  "action_cut": 0,
+  "native_depth": 0,
+  "alternative_depths": "0..0",
+  "source_worlds": 1,
+  "source_roots": 1,
+  "source_zones": 23,
+  "model_sha256": "8c36f09e516ca965983dec76ad6f507cbb93e1666f4de77140bddfc4280186ca",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "ebcace4bce79cb964c17d49832b16e9ce89cbd1bd34b04f2e8133000467a1893",
+  "smt_bytes": 997,
+  "elapsed_s": 1.778,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "validated",
+  "native_witness": {
+    "trace": [
+      {
+        "depth": 0,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "0.0"
+      }
+    ],
+    "source_events": [],
+    "source_endpoint": {
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    "replay": {
+      "term_knowledge_audit": null,
+      "replay_provenance": null,
+      "status": "validated",
+      "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+      "root_atom": null,
+      "steps": 0,
+      "total_elapsed": "0",
+      "events": [],
+      "timeline": []
+    }
+  }
+}

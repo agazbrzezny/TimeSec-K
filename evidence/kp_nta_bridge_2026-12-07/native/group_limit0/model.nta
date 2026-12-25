@@ -1,0 +1,650 @@
+network
+
+clocks 4
+# c[M#1] -> x0
+# c[N#1] -> x1
+# c[X#1] -> x2
+# c[Y#1] -> x3
+
+automaton #1
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+location 10
+end
+location 11
+end
+location 12
+end
+location 13
+end
+location 14
+end
+location 15
+end
+location 16
+end
+location 17
+end
+location 18
+end
+location 19
+end
+location 20
+end
+location 21
+end
+location 22
+end
+location 23
+end
+location 24
+end
+location 25
+end
+location 26
+end
+location 27
+end
+location 28
+end
+location 29
+end
+location 30
+end
+location 31
+end
+location 32
+end
+location 33
+end
+location 34
+end
+location 35
+end
+location 36
+end
+location 37
+end
+location 38
+end
+location 39
+end
+location 40
+end
+location 41
+end
+location 42
+end
+location 43
+end
+location 44
+end
+location 45
+end
+location 46
+end
+location 47
+end
+location 48
+end
+transition 0 1 1
+reset x1 x2
+end
+transition 1 2 2
+end
+transition 2 3 3
+end
+transition 3 4 4
+end
+transition 3 5 5
+end
+transition 4 6 6
+end
+transition 5 7 7
+x1 <= 5
+x1 <= 5
+end
+transition 5 8 8
+x1 <= 5
+x1 > 5
+end
+transition 5 9 9
+x1 > 5
+end
+transition 6 10 10
+x1 <= 5
+x2 <= 5
+end
+transition 6 11 11
+x1 <= 5
+x2 > 5
+end
+transition 6 12 12
+x1 > 5
+end
+transition 7 13 13
+end
+transition 10 14 14
+end
+transition 13 15 15
+end
+transition 14 16 16
+end
+transition 15 17 17
+reset x0 x3
+end
+transition 16 18 18
+reset x0 x3
+end
+transition 17 19 19
+end
+transition 18 20 20
+end
+transition 19 21 21
+end
+transition 20 22 22
+end
+transition 21 23 23
+end
+transition 21 24 24
+end
+transition 22 25 25
+end
+transition 22 26 26
+end
+transition 23 27 27
+end
+transition 24 28 28
+x0 <= 5
+x0 <= 5
+end
+transition 24 29 29
+x0 <= 5
+x0 > 5
+end
+transition 24 30 30
+x0 > 5
+end
+transition 25 31 31
+end
+transition 26 32 32
+x0 <= 5
+x0 <= 5
+end
+transition 26 33 33
+x0 <= 5
+x0 > 5
+end
+transition 26 34 34
+x0 > 5
+end
+transition 27 35 35
+x0 <= 5
+x3 <= 5
+end
+transition 27 36 36
+x0 <= 5
+x3 > 5
+end
+transition 27 37 37
+x0 > 5
+end
+transition 28 38 38
+end
+transition 31 39 39
+x0 <= 5
+x3 <= 5
+end
+transition 31 40 40
+x0 <= 5
+x3 > 5
+end
+transition 31 41 41
+x0 > 5
+end
+transition 32 42 42
+end
+transition 35 43 43
+end
+transition 38 44 44
+end
+transition 39 45 45
+end
+transition 42 46 46
+end
+transition 43 47 47
+end
+transition 45 48 48
+end
+valuation
+7 4 13
+10 2 14
+11 3
+12 5
+13 4 13
+14 2 14
+15 4 13
+16 2 11 14
+17 4 13
+18 2 11 14
+19 4 13
+20 2 11 14
+21 4 13
+22 2 11 14
+23 4 13
+24 4 13
+25 2 11 14
+26 2 11 14
+27 4 13
+28 4 8 13 15
+29 4 13
+30 4 13
+31 2 11 14
+32 2 8 11 14 15
+33 2 11 14
+34 2 11 14
+35 4 6 13 16
+36 4 7 13
+37 4 9 13
+38 4 8 13 15
+39 2 6 11 14 16
+40 2 7 11 14
+41 2 9 11 14
+42 2 8 11 14 15
+43 4 6 13 16
+44 1 4 8 13 15
+45 2 6 11 14 16
+46 2 8 10 11 14 15
+47 4 6 10 12 13 16
+48 2 6 10 11 12 14 16
+end
+end #automaton 1
+
+automaton #2
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+transition 0 1 1
+end
+transition 1 1 2
+end
+transition 1 1 3
+end
+transition 1 1 4
+end
+transition 1 1 5
+end
+transition 1 1 6
+end
+transition 1 2 7
+end
+transition 1 3 8
+end
+transition 1 4 9
+end
+transition 1 5 10
+end
+transition 1 3 11
+end
+transition 1 4 12
+end
+transition 2 2 13
+end
+transition 5 5 14
+end
+transition 2 2 15
+end
+transition 5 5 16
+end
+transition 2 2 17
+end
+transition 5 5 18
+end
+transition 2 6 19
+end
+transition 5 7 20
+end
+transition 6 6 21
+end
+transition 7 7 22
+end
+transition 6 6 23
+end
+transition 6 6 24
+end
+transition 7 7 25
+end
+transition 7 7 26
+end
+transition 6 6 27
+end
+transition 6 6 28
+end
+transition 6 6 29
+end
+transition 6 6 30
+end
+transition 7 7 31
+end
+transition 7 7 32
+end
+transition 7 7 33
+end
+transition 7 7 34
+end
+transition 6 6 35
+end
+transition 6 6 36
+end
+transition 6 6 37
+end
+transition 6 6 38
+end
+transition 7 7 39
+end
+transition 7 7 40
+end
+transition 7 7 41
+end
+transition 7 7 42
+end
+transition 6 6 43
+end
+transition 6 6 44
+end
+transition 7 7 45
+end
+transition 7 7 46
+end
+transition 6 8 47
+end
+transition 7 9 48
+end
+valuation
+end
+end #automaton 2
+
+automaton #3
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+location 10
+end
+location 11
+end
+location 12
+end
+transition 0 0 1
+end
+transition 0 1 2
+end
+transition 1 1 3
+end
+transition 1 1 4
+end
+transition 1 1 5
+end
+transition 1 1 6
+end
+transition 1 1 7
+end
+transition 1 1 8
+end
+transition 1 1 9
+end
+transition 1 1 10
+end
+transition 1 1 11
+end
+transition 1 1 12
+end
+transition 1 1 13
+end
+transition 1 1 14
+end
+transition 1 1 15
+end
+transition 1 2 16
+end
+transition 1 3 17
+end
+transition 2 4 18
+end
+transition 3 3 19
+end
+transition 4 4 20
+end
+transition 3 3 21
+end
+transition 4 4 22
+end
+transition 3 3 23
+end
+transition 3 3 24
+end
+transition 4 4 25
+end
+transition 4 4 26
+end
+transition 3 3 27
+end
+transition 3 5 28
+end
+transition 3 6 29
+end
+transition 3 7 30
+end
+transition 4 4 31
+end
+transition 4 8 32
+end
+transition 4 9 33
+end
+transition 4 10 34
+end
+transition 3 11 35
+end
+transition 3 6 36
+end
+transition 3 7 37
+end
+transition 5 5 38
+end
+transition 4 12 39
+end
+transition 4 9 40
+end
+transition 4 10 41
+end
+transition 8 8 42
+end
+transition 11 11 43
+end
+transition 5 5 44
+end
+transition 12 12 45
+end
+transition 8 8 46
+end
+transition 11 11 47
+end
+transition 12 12 48
+end
+valuation
+end
+end #automaton 3
+
+automaton #4
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+transition 0 1 1
+end
+transition 1 1 2
+end
+transition 1 2 3
+end
+transition 2 2 4
+end
+transition 2 2 5
+end
+transition 2 2 6
+end
+transition 2 2 7
+end
+transition 2 2 8
+end
+transition 2 2 9
+end
+transition 2 2 10
+end
+transition 2 2 11
+end
+transition 2 2 12
+end
+transition 2 2 13
+end
+transition 2 3 14
+end
+transition 2 2 15
+end
+transition 3 3 16
+end
+transition 2 4 17
+end
+transition 3 5 18
+end
+transition 4 4 19
+end
+transition 5 5 20
+end
+transition 4 6 21
+end
+transition 5 7 22
+end
+transition 6 6 23
+end
+transition 6 6 24
+end
+transition 7 7 25
+end
+transition 7 7 26
+end
+transition 6 6 27
+end
+transition 6 6 28
+end
+transition 6 6 29
+end
+transition 6 6 30
+end
+transition 7 7 31
+end
+transition 7 7 32
+end
+transition 7 7 33
+end
+transition 7 7 34
+end
+transition 6 6 35
+end
+transition 6 6 36
+end
+transition 6 6 37
+end
+transition 6 6 38
+end
+transition 7 7 39
+end
+transition 7 7 40
+end
+transition 7 7 41
+end
+transition 7 7 42
+end
+transition 6 8 43
+end
+transition 6 6 44
+end
+transition 7 9 45
+end
+transition 7 7 46
+end
+transition 8 8 47
+end
+transition 9 9 48
+end
+valuation
+end
+end #automaton 4
+
+end #network

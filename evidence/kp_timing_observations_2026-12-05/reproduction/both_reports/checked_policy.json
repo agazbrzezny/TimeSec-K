@@ -1,0 +1,71 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB",
+    "KI"
+  ],
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB",
+    "KI": "KI-",
+    "KI-": "KI"
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": [
+      "KI-"
+    ]
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ],
+    "2:1": [
+      "Nonce#2"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1",
+  "delivery_choices": {
+    "2:2": {
+      "drop": true,
+      "inject": [
+        "<KA,Nonce#1>",
+        "<KA,Nonce#2>",
+        "A"
+      ]
+    }
+  },
+  "description": "Threshold reports: deadline, received_age; clocks hidden. Actual-age reports assume an idealised trusted sensor.",
+  "receiver_checks": {
+    "2:2": "ciphertext_shape"
+  },
+  "observe_receiver_decisions": true,
+  "receiver_deadlines": {
+    "2:2": 5
+  },
+  "received_term_max_age": {
+    "2:2": 5
+  },
+  "receiver_timing_observations": {
+    "2:2": [
+      "deadline",
+      "received_age"
+    ]
+  }
+}

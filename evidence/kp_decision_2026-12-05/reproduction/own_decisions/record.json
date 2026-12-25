@@ -1,0 +1,381 @@
+{
+  "id": "sstis_user_4a07f32f362149ed97b866df",
+  "label": "Knowledge: own_decisions",
+  "source_protocol": "Knowledge: own_decisions",
+  "ab": "user_projects/sstis_user_4a07f32f362149ed97b866df/protocol.ab",
+  "interpretations": "user_projects/sstis_user_4a07f32f362149ed97b866df/interpretations.json",
+  "source_sha256": {
+    "ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+    "json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d"
+  },
+  "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+  "sessions": 1,
+  "steps": 2,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 1,
+  "timed_lifetimes": "",
+  "timed_variant": false,
+  "components": 4,
+  "clocks": 1,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 10,
+  "predicate": "p36",
+  "predicate_meaning": "Intruder can derive Nonce#1 in this finite schedule.",
+  "source_warning": "Explicit receiver decision after raw receipt. Wrong-term acceptance is terminal; no subsequent substitution or full authentication verdict. Compare replay receipt, rejection, wrong acceptance and reference completion. Agents additionally observe their own recorded slot verdicts, not global correctness.",
+  "limitations": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history.",
+  "user_import": true,
+  "derived_scenario": true,
+  "import_settings": {
+    "sessions": 1,
+    "bound": 10,
+    "lifetimes": {},
+    "delays": {},
+    "session_vars": "Nonce",
+    "scenario": "honest",
+    "knowledge_mode": "active",
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "description": "One ground challenge-response session; same execution and rule, optional own-verdict observation.",
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true
+    }
+  },
+  "kp_experiment": {
+    "mode": "active",
+    "properties": {
+      "A:<KA,Nonce#1>": "p13",
+      "A:<KB,Nonce#1>": "p14",
+      "A:A": "p15",
+      "A:Nonce#1": "p16",
+      "A:decision:1:2:accept": "p17",
+      "A:decision:1:2:reject": "p18",
+      "B:<KA,Nonce#1>": "p26",
+      "B:<KB,Nonce#1>": "p27",
+      "B:A": "p28",
+      "B:Nonce#1": "p29",
+      "I:<KA,Nonce#1>": "p33",
+      "I:<KB,Nonce#1>": "p34",
+      "I:A": "p35",
+      "I:Nonce#1": "p36"
+    },
+    "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history.",
+    "source_correction": "Explicit receiver decision after raw receipt. Wrong-term acceptance is terminal; no subsequent substitution or full authentication verdict. Compare replay receipt, rejection, wrong acceptance and reference completion. Agents additionally observe their own recorded slot verdicts, not global correctness.",
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "description": "One ground challenge-response session; same execution and rule, optional own-verdict observation.",
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true
+    },
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 6,
+      "B": 2,
+      "I": 4
+    },
+    "secret": "Nonce#1",
+    "constructor_send_atom": null,
+    "completion_atoms": {
+      "1": "p4"
+    },
+    "source_protoc_sha256": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+    "model_protoc_sha256": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+    "metadata_sha256": "29f8861481045e0afdeedfbfeebd5a14b57b879e7349c63f0cc66c47858be587",
+    "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+    "active_delivery": {
+      "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Agent observations include own slot verdicts.",
+      "choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "drop",
+          "label": 5,
+          "location": 5,
+          "atom": "p5"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "<KA,Nonce#1>",
+          "match": true,
+          "send_label": 6,
+          "deliver_label": 7,
+          "transit_location": 6,
+          "transit_atom": "p6",
+          "delivery_location": 4,
+          "unmatched_atom": null
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "A",
+          "match": false,
+          "send_label": 8,
+          "deliver_label": 9,
+          "transit_location": 7,
+          "transit_atom": "p7",
+          "delivery_location": 8,
+          "unmatched_atom": "p8"
+        }
+      ],
+      "descriptions": {
+        "p5": "Session 1, step 2: original message suppressed (terminal)",
+        "p6": "Session 1, step 2: intruder injection in transit: <KA,Nonce#1>",
+        "p7": "Session 1, step 2: intruder injection in transit: A",
+        "p8": "Session 1, step 2: raw mismatching receipt, receiver check pending: A",
+        "p9": "Session 1, step 2: raw receipt, receiver check pending: <KA,Nonce#1>",
+        "p10": "Session 1, step 2: raw receipt, receiver check pending: <KA,Nonce#1>",
+        "p11": "Session 1, step 2: receiver accepted wrong ground term (terminal): A",
+        "p12": "Session 1, step 2: receiver rejected wrong ground term (terminal): A"
+      },
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "decisions": [
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 2,
+          "decision_label": 10,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#1>",
+          "match": true,
+          "receipt_location": 9,
+          "receipt_atom": "p9",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 7,
+          "decision_label": 11,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#1>",
+          "match": true,
+          "receipt_location": 10,
+          "receipt_atom": "p10",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 9,
+          "decision_label": 12,
+          "message": "A",
+          "expected": "<KA,Nonce#1>",
+          "match": false,
+          "receipt_location": 8,
+          "receipt_atom": "p8",
+          "accepted_location": 11,
+          "accepted_atom": "p11",
+          "rejected_location": 12,
+          "rejected_atom": "p12",
+          "outcome": "reject"
+        }
+      ]
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge and own-decision products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 2,
+    "send_labels": 2,
+    "deliver_labels": 2,
+    "participating_execution_automata": 1,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 3,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 4,
+        "deliver_label": 2
+      }
+    ]
+  },
+  "policy_artifact_sha256": {
+    "key_policy.json": "50080e298c6e4952e94246149e821302481818b32a09be9838dedbe7cb55df63",
+    "checked_policy.json": "4ba4f4fed1c0e9bb28ba0ff0198d4934f59779140199a56a458529ab59dc9946",
+    "local_audit.json": "95326b8b052b47701655cd5efc4eadb2d89295516d34e5cc961b7aed5dc9a5b0"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "id": "sstis_user_53c437c5fbb04d1ebe8a10ac",
+  "label": "Active nonce experiment",
+  "source_protocol": "Active nonce experiment",
+  "ab": "user_projects/sstis_user_53c437c5fbb04d1ebe8a10ac/protocol.ab",
+  "interpretations": "user_projects/sstis_user_53c437c5fbb04d1ebe8a10ac/interpretations.json",
+  "source_sha256": {
+    "ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+    "json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d"
+  },
+  "model_sha256": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+  "sessions": 2,
+  "steps": 2,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 1,
+  "timed_lifetimes": "",
+  "timed_variant": false,
+  "components": 5,
+  "clocks": 2,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 10,
+  "predicate": "p52",
+  "predicate_meaning": "Intruder can derive Nonce#1 in this finite schedule.",
+  "source_warning": "Explicit finite delivery alternatives; a matching ground term resumes the reference schedule. Suppression and unmatched raw receipt are not authentication violations. Check normal completion and the derivability gate. No unbounded security verdict.",
+  "limitations": "Explicit finite delivery alternatives on untimed ground reference runs: direct delivery, intruder suppression and derivability-gated injection. Exact ground-term equality resumes the reference schedule; unmatched raw receipt terminates the modeled session without asserting a real receiver decision. No arbitrary message generation, timing or authentication verdict. Agents observe finite closed term sets.",
+  "user_import": true,
+  "derived_scenario": true,
+  "import_settings": {
+    "sessions": 2,
+    "bound": 10,
+    "lifetimes": {},
+    "delays": {},
+    "session_vars": "Nonce",
+    "scenario": "honest",
+    "knowledge_mode": "active",
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:1": {
+          "drop": true,
+          "inject": [
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A"
+          ]
+        },
+        "2:1": {
+          "drop": false,
+          "inject": [
+            "<KB,Nonce#1>"
+          ]
+        }
+      },
+      "description": "Ground nonce example; private KB inverse protected."
+    }
+  },
+  "kp_experiment": {
+    "mode": "active",
+    "properties": {
+      "A:<KA,Nonce#1>": "p18",
+      "A:<KA,Nonce#2>": "p19",
+      "A:<KB,Nonce#1>": "p20",
+      "A:<KB,Nonce#2>": "p21",
+      "A:<KI,Nonce#1>": "p22",
+      "A:A": "p23",
+      "A:Nonce#1": "p24",
+      "A:Nonce#2": "p25",
+      "B:<KA,Nonce#1>": "p31",
+      "B:<KA,Nonce#2>": "p32",
+      "B:<KB,Nonce#1>": "p33",
+      "B:<KB,Nonce#2>": "p34",
+      "B:<KI,Nonce#1>": "p35",
+      "B:A": "p36",
+      "B:Nonce#1": "p37",
+      "B:Nonce#2": "p38",
+      "I:<KA,Nonce#1>": "p46",
+      "I:<KA,Nonce#2>": "p47",
+      "I:<KB,Nonce#1>": "p48",
+      "I:<KB,Nonce#2>": "p49",
+      "I:<KI,Nonce#1>": "p50",
+      "I:A": "p51",
+      "I:Nonce#1": "p52",
+      "I:Nonce#2": "p53"
+    },
+    "scope": "Explicit finite delivery alternatives on untimed ground reference runs: direct delivery, intruder suppression and derivability-gated injection. Exact ground-term equality resumes the reference schedule; unmatched raw receipt terminates the modeled session without asserting a real receiver decision. No arbitrary message generation, timing or authentication verdict. Agents observe finite closed term sets.",
+    "source_correction": "Explicit finite delivery alternatives; a matching ground term resumes the reference schedule. Suppression and unmatched raw receipt are not authentication violations. Check normal completion and the derivability gate. No unbounded security verdict.",
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:1": {
+          "drop": true,
+          "inject": [
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A"
+          ]
+        },
+        "2:1": {
+          "drop": false,
+          "inject": [
+            "<KB,Nonce#1>"
+          ]
+        }
+      },
+      "description": "Ground nonce example; private KB inverse protected."
+    },
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 4,
+      "B": 6,
+      "I": 16
+    },
+    "secret": "Nonce#1",
+    "constructor_send_atom": null,
+    "completion_atoms": {
+      "1": "p4",
+      "2": "p9"
+    },
+    "source_protoc_sha256": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+    "model_protoc_sha256": "44de94e312d852d767e44696f27817da9cb598067c6b16115e82da8b10969e9e",
+    "metadata_sha256": "af5a221f381389f2c92dc3dddb94405246910a9ea7a5e295631c8088a80952ab",
+    "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1",
+    "active_delivery": {
+      "scope": "Explicit finite delivery alternatives on untimed ground reference runs: direct delivery, intruder suppression and derivability-gated injection. Exact ground-term equality resumes the reference schedule; unmatched raw receipt terminates the modeled session without asserting a real receiver decision. No arbitrary message generation, timing or authentication verdict.",
+      "choices": {
+        "1:1": {
+          "drop": true,
+          "inject": [
+            "<KB,Nonce#1>",
+            "<KI,Nonce#1>",
+            "A"
+          ]
+        },
+        "2:1": {
+          "drop": false,
+          "inject": [
+            "<KB,Nonce#1>"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "session": 1,
+          "step": 1,
+          "component": 0,
+          "expected": "<KB,Nonce#1>",
+          "receiver": "B",
+          "kind": "drop",
+          "label": 9,
+          "location": 5,
+          "atom": "p10"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "component": 0,
+          "expected": "<KB,Nonce#1>",
+          "receiver": "B",
+          "kind": "inject",
+          "message": "<KB,Nonce#1>",
+          "match": true,
+          "send_label": 10,
+          "deliver_label": 11,
+          "transit_location": 6,
+          "transit_atom": "p11",
+          "delivery_location": 2,
+          "unmatched_atom": null
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "component": 0,
+          "expected": "<KB,Nonce#1>",
+          "receiver": "B",
+          "kind": "inject",
+          "message": "<KI,Nonce#1>",
+          "match": false,
+          "send_label": 12,
+          "deliver_label": 13,
+          "transit_location": 7,
+          "transit_atom": "p12",
+          "delivery_location": 8,
+          "unmatched_atom": "p13"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "component": 0,
+          "expected": "<KB,Nonce#1>",
+          "receiver": "B",
+          "kind": "inject",
+          "message": "A",
+          "match": false,
+          "send_label": 14,
+          "deliver_label": 15,
+          "transit_location": 9,
+          "transit_atom": "p14",
+          "delivery_location": 10,
+          "unmatched_atom": "p15"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "component": 1,
+          "expected": "<KB,Nonce#2>",
+          "receiver": "B",
+          "kind": "inject",
+          "message": "<KB,Nonce#1>",
+          "match": false,
+          "send_label": 16,
+          "deliver_label": 17,
+          "transit_location": 5,
+          "transit_atom": "p16",
+          "delivery_location": 6,
+          "unmatched_atom": "p17"
+        }
+      ],
+      "descriptions": {
+        "p10": "Session 1, step 1: original message suppressed (terminal)",
+        "p11": "Session 1, step 1: intruder injection in transit: <KB,Nonce#1>",
+        "p12": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>",
+        "p13": "Session 1, step 1: unmatched raw receipt (terminal): <KI,Nonce#1>",
+        "p14": "Session 1, step 1: intruder injection in transit: A",
+        "p15": "Session 1, step 1: unmatched raw receipt (terminal): A",
+        "p16": "Session 2, step 1: intruder injection in transit: <KB,Nonce#1>",
+        "p17": "Session 2, step 1: unmatched raw receipt (terminal): <KB,Nonce#1>"
+      }
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 4,
+    "send_labels": 4,
+    "deliver_labels": 4,
+    "participating_execution_automata": 2,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 5,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 6,
+        "deliver_label": 2
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "1",
+        "send_label": 7,
+        "deliver_label": 3
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "2",
+        "send_label": 8,
+        "deliver_label": 4
+      }
+    ]
+  },
+  "policy_artifact_sha256": {
+    "key_policy.json": "a97a0098652c3ac55b276e05c9bed418ec3ba336d64841af649a48d112556aa8",
+    "checked_policy.json": "6c16c94d0326e5823c03ebd4ec56fe66ceb48752a6dec3d0e8e3e96749e7cbd0",
+    "local_audit.json": "06b83f3e27e3507e713d48c81ecdab21a53b31d96cfe95101ec2c9113119dc3c"
+  }
+}

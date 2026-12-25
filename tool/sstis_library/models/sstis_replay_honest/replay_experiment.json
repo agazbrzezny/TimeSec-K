@@ -1,0 +1,47 @@
+{
+  "mode": "honest",
+  "scope": "Controlled two-step SP2SP response-prefix, not full authentication or original attack reproduction.",
+  "receiver": "A",
+  "capture_session": 1,
+  "target_session": 2,
+  "step": 2,
+  "source_message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+  "actual_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+  "expected_message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+  "actual_challenge": "RND_A#2",
+  "expected_challenge": "RND_A#2",
+  "challenge_matches": true,
+  "lifetime": 9,
+  "gate": null,
+  "decision_component": 32,
+  "good_label": 11,
+  "fail_label": 12,
+  "policy": "freshness_only",
+  "properties": {
+    "pending_atom": "p74",
+    "matched_accept_atom": "p75",
+    "mismatched_accept_atom": "p76",
+    "stale_reject_atom": "p77",
+    "binding_reject_atom": "p78",
+    "freshness_pass_atom": "p56",
+    "freshness_reject_atom": "p57"
+  },
+  "local_decision_component": 33,
+  "local_decision_properties": {
+    "pending_atom": "p79",
+    "accept_atom": "p80",
+    "stale_reject_atom": "p81",
+    "binding_reject_atom": "p82"
+  },
+  "observation_scope": "Global response-policy and replay-store monitors are excluded from A/B observation maps. A role_status observes only its local decision, not an oracle of the objectively matching session.",
+  "unreachable_decision_locations": [
+    2,
+    4
+  ],
+  "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+  "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+  "source_scenarios_not_compiled": [
+    "replay_step2_sid1_to_sid2_prompt",
+    "replay_step2_sid1_to_sid2_stale"
+  ]
+}

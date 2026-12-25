@@ -1,0 +1,1166 @@
+{
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<KAB,Ta#1|Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 0,
+      "message": "<KAB,Nonce#1|Ta#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 1,
+      "message": "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 1,
+      "message": "<KAB,Ta#2|Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 1,
+      "message": "<KAB,Nonce#2|Ta#2>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 7,
+      "labels": [
+        7
+      ],
+      "execution_component": 0,
+      "message": "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+      "generated": [
+        "Nonce#1",
+        "Ta#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 8,
+      "labels": [
+        8
+      ],
+      "execution_component": 0,
+      "message": "<KAB,Ta#1|Nonce#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 9,
+      "labels": [
+        9
+      ],
+      "execution_component": 0,
+      "message": "<KAB,Nonce#1|Ta#1>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 10,
+      "labels": [
+        10
+      ],
+      "execution_component": 1,
+      "message": "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+      "generated": [
+        "Nonce#2",
+        "Ta#2"
+      ]
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 11,
+      "labels": [
+        11
+      ],
+      "execution_component": 1,
+      "message": "<KAB,Ta#2|Nonce#2>",
+      "generated": []
+    },
+    {
+      "run": "r2",
+      "sid": 2,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 12,
+      "labels": [
+        12
+      ],
+      "execution_component": 1,
+      "message": "<KAB,Nonce#2|Ta#2>",
+      "generated": []
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KAB"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KAB"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I"
+      ]
+    },
+    "universe": [
+      "<KAB,Nonce#1>",
+      "<KAB,Nonce#1|Ta#1>",
+      "<KAB,Nonce#2>",
+      "<KAB,Nonce#2|Ta#2>",
+      "<KAB,Ta#1|<KAB,Nonce#1>>",
+      "<KAB,Ta#1|Nonce#1>",
+      "<KAB,Ta#2|<KAB,Nonce#2>>",
+      "<KAB,Ta#2|Nonce#2>",
+      "A",
+      "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+      "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+      "B",
+      "I",
+      "KAB",
+      "Nonce#1",
+      "Nonce#1|Ta#1",
+      "Nonce#2",
+      "Nonce#2|Ta#2",
+      "Ta#1",
+      "Ta#1|<KAB,Nonce#1>",
+      "Ta#1|Nonce#1",
+      "Ta#2",
+      "Ta#2|<KAB,Nonce#2>",
+      "Ta#2|Nonce#2"
+    ],
+    "components": {
+      "A": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KAB"
+          ],
+          [
+            "<KAB,Nonce#1>",
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#1",
+            "Nonce#1|Ta#1",
+            "Ta#1",
+            "Ta#1|<KAB,Nonce#1>",
+            "Ta#1|Nonce#1"
+          ],
+          [
+            "<KAB,Nonce#2>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#2",
+            "Nonce#2|Ta#2",
+            "Ta#2",
+            "Ta#2|<KAB,Nonce#2>",
+            "Ta#2|Nonce#2"
+          ],
+          [
+            "<KAB,Nonce#1>",
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#1",
+            "Nonce#1|Ta#1",
+            "Nonce#2",
+            "Nonce#2|Ta#2",
+            "Ta#1",
+            "Ta#1|<KAB,Nonce#1>",
+            "Ta#1|Nonce#1",
+            "Ta#2",
+            "Ta#2|<KAB,Nonce#2>",
+            "Ta#2|Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 20
+      },
+      "B": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "KAB"
+          ],
+          [
+            "<KAB,Nonce#1>",
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#1",
+            "Nonce#1|Ta#1",
+            "Ta#1",
+            "Ta#1|<KAB,Nonce#1>",
+            "Ta#1|Nonce#1"
+          ],
+          [
+            "<KAB,Nonce#2>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#2",
+            "Nonce#2|Ta#2",
+            "Ta#2",
+            "Ta#2|<KAB,Nonce#2>",
+            "Ta#2|Nonce#2"
+          ],
+          [
+            "<KAB,Nonce#1>",
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I",
+            "KAB",
+            "Nonce#1",
+            "Nonce#1|Ta#1",
+            "Nonce#2",
+            "Nonce#2|Ta#2",
+            "Ta#1",
+            "Ta#1|<KAB,Nonce#1>",
+            "Ta#1|Nonce#1",
+            "Ta#2",
+            "Ta#2|<KAB,Nonce#2>",
+            "Ta#2|Nonce#2"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 20
+      },
+      "I": {
+        "component": 4,
+        "states": [
+          [
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ],
+          [
+            "<KAB,Nonce#1|Ta#1>",
+            "<KAB,Nonce#2|Ta#2>",
+            "<KAB,Ta#1|<KAB,Nonce#1>>",
+            "<KAB,Ta#1|Nonce#1>",
+            "<KAB,Ta#2|<KAB,Nonce#2>>",
+            "<KAB,Ta#2|Nonce#2>",
+            "A",
+            "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+            "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+            "B",
+            "I"
+          ]
+        ],
+        "unreachable_reserved_location": 64,
+        "permanently_blocked_labels": [],
+        "transitions": 384
+      }
+    },
+    "descriptions": {
+      "p16": "Agent A can derive term <KAB,Nonce#1|Ta#1> (finite symbolic term possession, not modal knowledge)",
+      "p17": "Agent A can derive term <KAB,Nonce#2|Ta#2> (finite symbolic term possession, not modal knowledge)",
+      "p18": "Agent A can derive term <KAB,Ta#1|Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p19": "Agent A can derive term <KAB,Ta#2|Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p20": "Agent A can derive term A|<KAB,Ta#1|<KAB,Nonce#1>> (finite symbolic term possession, not modal knowledge)",
+      "p21": "Agent A can derive term A|<KAB,Ta#2|<KAB,Nonce#2>> (finite symbolic term possession, not modal knowledge)",
+      "p22": "Agent A can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p23": "Agent A can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p24": "Agent A can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p25": "Agent A can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p26": "Agent A: finite knowledge state 0",
+      "p27": "Agent A: finite knowledge state 1",
+      "p28": "Agent A: finite knowledge state 2",
+      "p29": "Agent A: finite knowledge state 3",
+      "p30": "Agent A: finite knowledge state 4 (unreachable reserved valuation)",
+      "p31": "Agent B can derive term <KAB,Nonce#1|Ta#1> (finite symbolic term possession, not modal knowledge)",
+      "p32": "Agent B can derive term <KAB,Nonce#2|Ta#2> (finite symbolic term possession, not modal knowledge)",
+      "p33": "Agent B can derive term <KAB,Ta#1|Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p34": "Agent B can derive term <KAB,Ta#2|Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p35": "Agent B can derive term A|<KAB,Ta#1|<KAB,Nonce#1>> (finite symbolic term possession, not modal knowledge)",
+      "p36": "Agent B can derive term A|<KAB,Ta#2|<KAB,Nonce#2>> (finite symbolic term possession, not modal knowledge)",
+      "p37": "Agent B can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p38": "Agent B can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p39": "Agent B can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p40": "Agent B can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p41": "Agent B: finite knowledge state 0",
+      "p42": "Agent B: finite knowledge state 1",
+      "p43": "Agent B: finite knowledge state 2",
+      "p44": "Agent B: finite knowledge state 3",
+      "p45": "Agent B: finite knowledge state 4 (unreachable reserved valuation)",
+      "p46": "Agent I can derive term <KAB,Nonce#1|Ta#1> (finite symbolic term possession, not modal knowledge)",
+      "p47": "Agent I can derive term <KAB,Nonce#2|Ta#2> (finite symbolic term possession, not modal knowledge)",
+      "p48": "Agent I can derive term <KAB,Ta#1|Nonce#1> (finite symbolic term possession, not modal knowledge)",
+      "p49": "Agent I can derive term <KAB,Ta#2|Nonce#2> (finite symbolic term possession, not modal knowledge)",
+      "p50": "Agent I can derive term A|<KAB,Ta#1|<KAB,Nonce#1>> (finite symbolic term possession, not modal knowledge)",
+      "p51": "Agent I can derive term A|<KAB,Ta#2|<KAB,Nonce#2>> (finite symbolic term possession, not modal knowledge)",
+      "p52": "Agent I can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+      "p53": "Agent I can derive term Nonce#2 (finite symbolic term possession, not modal knowledge)",
+      "p54": "Agent I can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p55": "Agent I can derive term Ta#2 (finite symbolic term possession, not modal knowledge)",
+      "p56": "Agent I: finite knowledge state 0",
+      "p57": "Agent I: finite knowledge state 1",
+      "p58": "Agent I: finite knowledge state 2",
+      "p59": "Agent I: finite knowledge state 3",
+      "p60": "Agent I: finite knowledge state 4",
+      "p61": "Agent I: finite knowledge state 5",
+      "p62": "Agent I: finite knowledge state 6",
+      "p63": "Agent I: finite knowledge state 7",
+      "p64": "Agent I: finite knowledge state 8",
+      "p65": "Agent I: finite knowledge state 9",
+      "p66": "Agent I: finite knowledge state 10",
+      "p67": "Agent I: finite knowledge state 11",
+      "p68": "Agent I: finite knowledge state 12",
+      "p69": "Agent I: finite knowledge state 13",
+      "p70": "Agent I: finite knowledge state 14",
+      "p71": "Agent I: finite knowledge state 15",
+      "p72": "Agent I: finite knowledge state 16",
+      "p73": "Agent I: finite knowledge state 17",
+      "p74": "Agent I: finite knowledge state 18",
+      "p75": "Agent I: finite knowledge state 19",
+      "p76": "Agent I: finite knowledge state 20",
+      "p77": "Agent I: finite knowledge state 21",
+      "p78": "Agent I: finite knowledge state 22",
+      "p79": "Agent I: finite knowledge state 23",
+      "p80": "Agent I: finite knowledge state 24",
+      "p81": "Agent I: finite knowledge state 25",
+      "p82": "Agent I: finite knowledge state 26",
+      "p83": "Agent I: finite knowledge state 27",
+      "p84": "Agent I: finite knowledge state 28",
+      "p85": "Agent I: finite knowledge state 29",
+      "p86": "Agent I: finite knowledge state 30",
+      "p87": "Agent I: finite knowledge state 31",
+      "p88": "Agent I: finite knowledge state 32",
+      "p89": "Agent I: finite knowledge state 33",
+      "p90": "Agent I: finite knowledge state 34",
+      "p91": "Agent I: finite knowledge state 35",
+      "p92": "Agent I: finite knowledge state 36",
+      "p93": "Agent I: finite knowledge state 37",
+      "p94": "Agent I: finite knowledge state 38",
+      "p95": "Agent I: finite knowledge state 39",
+      "p96": "Agent I: finite knowledge state 40",
+      "p97": "Agent I: finite knowledge state 41",
+      "p98": "Agent I: finite knowledge state 42",
+      "p99": "Agent I: finite knowledge state 43",
+      "p100": "Agent I: finite knowledge state 44",
+      "p101": "Agent I: finite knowledge state 45",
+      "p102": "Agent I: finite knowledge state 46",
+      "p103": "Agent I: finite knowledge state 47",
+      "p104": "Agent I: finite knowledge state 48",
+      "p105": "Agent I: finite knowledge state 49",
+      "p106": "Agent I: finite knowledge state 50",
+      "p107": "Agent I: finite knowledge state 51",
+      "p108": "Agent I: finite knowledge state 52",
+      "p109": "Agent I: finite knowledge state 53",
+      "p110": "Agent I: finite knowledge state 54",
+      "p111": "Agent I: finite knowledge state 55",
+      "p112": "Agent I: finite knowledge state 56",
+      "p113": "Agent I: finite knowledge state 57",
+      "p114": "Agent I: finite knowledge state 58",
+      "p115": "Agent I: finite knowledge state 59",
+      "p116": "Agent I: finite knowledge state 60",
+      "p117": "Agent I: finite knowledge state 61",
+      "p118": "Agent I: finite knowledge state 62",
+      "p119": "Agent I: finite knowledge state 63",
+      "p120": "Agent I: finite knowledge state 64 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<KAB,Nonce#1|Ta#1>": "p16",
+      "A:<KAB,Nonce#2|Ta#2>": "p17",
+      "A:<KAB,Ta#1|Nonce#1>": "p18",
+      "A:<KAB,Ta#2|Nonce#2>": "p19",
+      "A:A|<KAB,Ta#1|<KAB,Nonce#1>>": "p20",
+      "A:A|<KAB,Ta#2|<KAB,Nonce#2>>": "p21",
+      "A:Nonce#1": "p22",
+      "A:Nonce#2": "p23",
+      "A:Ta#1": "p24",
+      "A:Ta#2": "p25",
+      "B:<KAB,Nonce#1|Ta#1>": "p31",
+      "B:<KAB,Nonce#2|Ta#2>": "p32",
+      "B:<KAB,Ta#1|Nonce#1>": "p33",
+      "B:<KAB,Ta#2|Nonce#2>": "p34",
+      "B:A|<KAB,Ta#1|<KAB,Nonce#1>>": "p35",
+      "B:A|<KAB,Ta#2|<KAB,Nonce#2>>": "p36",
+      "B:Nonce#1": "p37",
+      "B:Nonce#2": "p38",
+      "B:Ta#1": "p39",
+      "B:Ta#2": "p40",
+      "I:<KAB,Nonce#1|Ta#1>": "p46",
+      "I:<KAB,Nonce#2|Ta#2>": "p47",
+      "I:<KAB,Ta#1|Nonce#1>": "p48",
+      "I:<KAB,Ta#2|Nonce#2>": "p49",
+      "I:A|<KAB,Ta#1|<KAB,Nonce#1>>": "p50",
+      "I:A|<KAB,Ta#2|<KAB,Nonce#2>>": "p51",
+      "I:Nonce#1": "p52",
+      "I:Nonce#2": "p53",
+      "I:Ta#1": "p54",
+      "I:Ta#2": "p55"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I"
+      ],
+      "inverses": {
+        "KAB": "KAB"
+      },
+      "initial": {
+        "A": [
+          "KAB"
+        ],
+        "B": [
+          "KAB"
+        ],
+        "I": []
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ],
+        "2:1": [
+          "Nonce#2"
+        ]
+      },
+      "timed_generation": {
+        "1:1": [
+          "Ta#1"
+        ],
+        "2:1": [
+          "Ta#2"
+        ]
+      },
+      "target_term": "Nonce#1",
+      "description": "User-declared initial key ownership and term generation."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

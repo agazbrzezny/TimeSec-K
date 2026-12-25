@@ -1,0 +1,228 @@
+{
+  "timestamp_utc": "2026-12-01T23:07:44.594307+00:00",
+  "status": "PASS",
+  "model": "SP2SP LF9 controlled export",
+  "bound": 8,
+  "backend": "native TIS C++ -> SMT-LIB -> Z3",
+  "observer_policy": "minimal_send_age",
+  "observations": "declared endpoint monitor and event-age map",
+  "records": [
+    {
+      "name": "K_A",
+      "native_formula": "EF(p62 & K[A](p61))",
+      "status": "unsat",
+      "expected_status": "unsat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 4.498,
+      "smt_sha256": "7fdfb2fd96ed03960c5371e4a926e87012848989956bd02c85e8c874d9dc1289",
+      "smt_bytes": 671523,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "Individual-agent K or possibility (native C++/SMT)"
+    },
+    {
+      "name": "not_K_A",
+      "native_formula": "EF(p62 & ~K[A](p61))",
+      "status": "sat",
+      "expected_status": "sat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 1.965,
+      "smt_sha256": "70c005939a1f9d5b8dc7558a859668ad5792fc663652f736246b202742c34515",
+      "smt_bytes": 671529,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "Individual-agent K or possibility (native C++/SMT)"
+    },
+    {
+      "name": "E_AB",
+      "native_formula": "EF(p62 & (K[A](p61) & K[B](p61)))",
+      "status": "unsat",
+      "expected_status": "unsat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 10.925,
+      "smt_sha256": "c6b51aa8848d67c715f84684a0b7c22ab779a856b408f40bce1eeefd7db1b662",
+      "smt_bytes": 1209461,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "E_G as conjunction of K_a over the same bounded protocol model"
+    },
+    {
+      "name": "not_E_AB",
+      "native_formula": "EF(p62 & (~K[A](p61) + ~K[B](p61)))",
+      "status": "sat",
+      "expected_status": "sat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 5.243,
+      "smt_sha256": "b86e5ac14f748643360282b42ecb29918683999f4bb712e9f1cf9b097d6bc550",
+      "smt_bytes": 1209478,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "E_G as disjunction of negated K_a over the same bounded protocol model"
+    },
+    {
+      "name": "D_AB",
+      "native_formula": "EF(p62 & K[G](p61))",
+      "status": "unsat",
+      "expected_status": "unsat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 2.577,
+      "smt_sha256": "a368766eae1f6680a1b85e70c458c2722f84a8f89a319e2c1b65d4e11f92ef89",
+      "smt_bytes": 672468,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "D_G as knowledge under pooled A/B protocol observations"
+    },
+    {
+      "name": "not_D_AB",
+      "native_formula": "EF(p62 & ~K[G](p61))",
+      "status": "sat",
+      "expected_status": "sat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 1.966,
+      "smt_sha256": "a0dbbcf8728643ac2184c3ffe87632506e423408ea65fcfb3d0bf9f040b14769",
+      "smt_bytes": 672474,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "D_G as knowledge under pooled A/B protocol observations"
+    },
+    {
+      "name": "C_A",
+      "native_formula": "EF(p62 & K[A](p61))",
+      "status": "unsat",
+      "expected_status": "unsat",
+      "matches": true,
+      "group": "A",
+      "clock_quantum": "exact",
+      "elapsed_s": 3.434,
+      "smt_sha256": "7fdfb2fd96ed03960c5371e4a926e87012848989956bd02c85e8c874d9dc1289",
+      "smt_bytes": 671523,
+      "observer_map_sha256": "3a51a15f7b97ef2b587c96f0524b562f9119bd30dbdda095d8590b6587377258",
+      "scope": "Exact singleton C_{a}=K_a under the declared equivalence relation"
+    },
+    {
+      "name": "not_C_A",
+      "native_formula": "EF(p62 & ~K[A](p61))",
+      "status": "sat",
+      "expected_status": "sat",
+      "matches": true,
+      "group": "A",
+      "clock_quantum": "exact",
+      "elapsed_s": 1.76,
+      "smt_sha256": "70c005939a1f9d5b8dc7558a859668ad5792fc663652f736246b202742c34515",
+      "smt_bytes": 671529,
+      "observer_map_sha256": "3a51a15f7b97ef2b587c96f0524b562f9119bd30dbdda095d8590b6587377258",
+      "scope": "Exact singleton C_{a}=K_a under the declared equivalence relation"
+    },
+    {
+      "name": "Kbar_A_exact",
+      "native_formula": "EF(p62 & Kbar[A](p61))",
+      "status": "unsat",
+      "expected_status": "unsat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "exact",
+      "elapsed_s": 1.099,
+      "smt_sha256": "f3d9c286251514843ef87e8692b4288071d547551b34b500fd8d279019f4a3ba",
+      "smt_bytes": 671477,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "Individual-agent K or possibility (native C++/SMT)"
+    },
+    {
+      "name": "Kbar_A_quantum_1e-6",
+      "native_formula": "EF(p62 & Kbar[A](p61))",
+      "status": "sat",
+      "expected_status": "sat",
+      "matches": true,
+      "group": "AB",
+      "clock_quantum": "1/1000000",
+      "elapsed_s": 1.358,
+      "smt_sha256": "d7266ec68e75334cd96668af00b1205299b106a7d58cbf6c264b8c276f6bc164",
+      "smt_bytes": 672035,
+      "observer_map_sha256": "dd8611e2ac345eabf6a975f9b5f6e07a04aa4370791a53718fd4bcf91af83ba0",
+      "scope": "Individual-agent K or possibility (native C++/SMT)"
+    },
+    {
+      "name": "C_AB",
+      "status": "UNSUPPORTED",
+      "native_formula": null,
+      "reason": "Exact C_{A,B} is not implemented for protocol traces. The separate finite-model laboratory supports it; native TIS currently supports only K, E and D for the two-agent group.",
+      "matches": true
+    },
+    {
+      "name": "not_C_AB",
+      "status": "UNSUPPORTED",
+      "native_formula": null,
+      "reason": "Exact C_{A,B} is not implemented for protocol traces. The separate finite-model laboratory supports it; native TIS currently supports only K, E and D for the two-agent group.",
+      "matches": true
+    }
+  ],
+  "finite_S5_checks": [
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "E(accepted)",
+      "holds": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "D(accepted)",
+      "holds": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "C(accepted)",
+      "holds": false,
+      "expected": false,
+      "matches": true
+    },
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "!C(accepted)",
+      "holds": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "!C(accepted) & E(accepted)",
+      "holds": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "model": "pooled",
+      "world": "w0",
+      "expression": "!K_A(accepted) & !K_B(accepted) & D(accepted)",
+      "holds": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "model": "relay",
+      "world": "w0",
+      "expression": "C(E(accepted))",
+      "holds": false,
+      "expected": false,
+      "matches": true
+    }
+  ],
+  "limitations": [
+    "Results apply to the stated fixed bound/profile and not every SP2SP model.",
+    "C_{A,B} and its negation are NOT encoded in native timed-protocol SMT.",
+    "Finite S5 examples are not reconstructed SP2SP protocol executions."
+  ]
+}

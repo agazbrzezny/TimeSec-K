@@ -1,0 +1,2 @@
+# No third-party Python packages required. The core C++ code needs Boost.Filesystem;
+# SMT solving needs either a `z3` executable or a system `libz3` shared library.

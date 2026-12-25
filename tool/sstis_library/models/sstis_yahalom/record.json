@@ -1,0 +1,30 @@
+{
+  "id": "sstis_yahalom",
+  "source_protocol": "yahalom",
+  "label": "YAHALOM · reference execution",
+  "ab": "source_benchmarks/yahalom/yahalom.ab",
+  "interpretations": "source_benchmarks/yahalom/yahalom_attacks.json",
+  "source_sha256": {
+    "ab": "d590a8d4ff95bb3b550a916932f57cb2efff092211fe4c2d80271faac2654995",
+    "json": "df175c58c4ce244b8927e046c01f83bab519cb199f8e64bf12f2379db1e36f88"
+  },
+  "model_sha256": "25b58c038258a268380d09be72184127cf6314a13688984295d5b5cb1d73c9c9",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 11,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 57,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

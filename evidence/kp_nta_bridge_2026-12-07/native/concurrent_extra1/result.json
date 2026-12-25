@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "source_status": "unsat",
+  "native_status": "unsat",
+  "agreement": true,
+  "formula": "EF(p10)",
+  "native_formula": "EF(p10)",
+  "action_cut": 9,
+  "native_depth": 18,
+  "alternative_depths": "0..18",
+  "source_worlds": 80,
+  "source_roots": 22,
+  "source_zones": 417,
+  "model_sha256": "1b7e22720ffc944a2652e20c02460553e71ce76f460aaa2bafd2e4554a6f86aa",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "0e77fe997aaa1b2bf9a5b41661c45b138e078da92489d63ba7bb55e2a45b44b8",
+  "smt_bytes": 1285677,
+  "elapsed_s": 2.786,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "not_applicable"
+}

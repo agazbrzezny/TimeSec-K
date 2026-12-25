@@ -1,0 +1,53 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB",
+    "KI"
+  ],
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB",
+    "KI": "KI-",
+    "KI-": "KI"
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": [
+      "KI-",
+      "KB-"
+    ]
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1",
+  "delivery_choices": {
+    "1:1": {
+      "drop": true,
+      "inject": [
+        "<KB,Nonce#1>",
+        "<KI,Nonce#1>",
+        "A"
+      ]
+    }
+  },
+  "description": "Ground nonce example; private KB inverse disclosed."
+}

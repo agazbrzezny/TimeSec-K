@@ -1,0 +1,30 @@
+{
+  "id": "sstis_denning_sacco",
+  "source_protocol": "denning_sacco",
+  "label": "DENNING SACCO · reference execution",
+  "ab": "source_benchmarks/denning_sacco/ds.ab",
+  "interpretations": "source_benchmarks/denning_sacco/denning_sacco_timed_attacks.json",
+  "source_sha256": {
+    "ab": "97a6b5477c2ef0e932299888c001d2c561fdd3f887d8e350cc856bf6916792d2",
+    "json": "09a23cd8e6ab2e9e8601fed2b26d04266a4e3cc3cb8b8d63231363e176735e85"
+  },
+  "model_sha256": "28df628dbbeea53c234dfd8d1c6e4340bcf5e99f5bf3dbc779baeb7a7714b149",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 3,
+  "scenario_count": 11,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 32,
+  "clocks": 14,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

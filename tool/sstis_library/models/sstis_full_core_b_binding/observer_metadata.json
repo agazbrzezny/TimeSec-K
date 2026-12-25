@@ -1,0 +1,508 @@
+{
+  "events": [
+    {
+      "labels": [
+        1
+      ],
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "RND_A#1|ID_A"
+    },
+    {
+      "labels": [
+        2
+      ],
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "RND_A#1|ID_A"
+    },
+    {
+      "labels": [
+        3
+      ],
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        4
+      ],
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        5
+      ],
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        6
+      ],
+      "sid": 1,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_B,K_A#1|RND_B#1>"
+    },
+    {
+      "labels": [
+        7
+      ],
+      "sid": 1,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_B,K_A#1|RND_B#1>"
+    },
+    {
+      "labels": [
+        8
+      ],
+      "sid": 1,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 0,
+      "variant": "reference",
+      "message": "<_PuK_B,K_A#1|RND_B#1>"
+    },
+    {
+      "labels": [
+        9
+      ],
+      "sid": 2,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "reference",
+      "message": "RND_A#2|ID_A"
+    },
+    {
+      "labels": [
+        10
+      ],
+      "sid": 2,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "reference",
+      "message": "RND_A#2|ID_A"
+    },
+    {
+      "labels": [
+        11
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>"
+    },
+    {
+      "labels": [
+        12
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>"
+    },
+    {
+      "labels": [
+        13
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_A,RND_B#2|K_B#2|RND_A#2>"
+    },
+    {
+      "labels": [
+        14
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "send",
+      "sender": "I",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "replay",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        15
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "replay",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        16
+      ],
+      "sid": 2,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "I",
+      "receiver": "A",
+      "execution_component": 1,
+      "variant": "replay",
+      "message": "<_PuK_A,RND_B#1|K_B#1|RND_A#1>"
+    },
+    {
+      "labels": [
+        17
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_B,K_A#2|RND_B#2>"
+    },
+    {
+      "labels": [
+        18
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_B,K_A#2|RND_B#2>"
+    },
+    {
+      "labels": [
+        19
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "honest",
+      "message": "<_PuK_B,K_A#2|RND_B#2>"
+    },
+    {
+      "labels": [
+        20
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "replay_continuation",
+      "message": "<_PuK_B,K_A#2|RND_B#1>"
+    },
+    {
+      "labels": [
+        21
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "replay_continuation",
+      "message": "<_PuK_B,K_A#2|RND_B#1>"
+    },
+    {
+      "labels": [
+        22
+      ],
+      "sid": 2,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "execution_component": 1,
+      "variant": "replay_continuation",
+      "message": "<_PuK_B,K_A#2|RND_B#1>"
+    }
+  ],
+  "delivery_outcomes": [
+    {
+      "good_label": 4,
+      "fail_label": 5,
+      "guard": {
+        "clock": "x2",
+        "threshold": 9
+      },
+      "session": 1,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A"
+    },
+    {
+      "good_label": 7,
+      "fail_label": 8,
+      "guard": {
+        "clock": "x4",
+        "threshold": 9
+      },
+      "session": 1,
+      "step": 3,
+      "sender": "A",
+      "receiver": "B"
+    },
+    {
+      "good_label": 12,
+      "fail_label": 13,
+      "guard": {
+        "clock": "x3",
+        "threshold": 9
+      },
+      "session": 2,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A"
+    },
+    {
+      "good_label": 15,
+      "fail_label": 16,
+      "guard": {
+        "clock": "x2",
+        "threshold": 9
+      },
+      "session": 2,
+      "step": 2,
+      "sender": "I",
+      "receiver": "A"
+    },
+    {
+      "good_label": 18,
+      "fail_label": 19,
+      "guard": {
+        "clock": "x5",
+        "threshold": 9
+      },
+      "session": 2,
+      "step": 3,
+      "sender": "A",
+      "receiver": "B"
+    },
+    {
+      "good_label": 21,
+      "fail_label": 22,
+      "guard": {
+        "clock": "x4",
+        "threshold": 9
+      },
+      "session": 2,
+      "step": 3,
+      "sender": "A",
+      "receiver": "B"
+    }
+  ],
+  "full_core_experiment": {
+    "policy": "b_binding",
+    "scope": "Three-message SP2SP timing-sensitive core in two sessions; controlled response substitution; no general Dolev-Yao intruder, MAC formalization, key secrecy or full six-state protocol.",
+    "lifetime": 9,
+    "source_ab_sha256": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+    "source_json_sha256": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520",
+    "reference_protoc_sha256": "68b043914a6c6387698af831a02f5e672efec66856b4fa31a8c17ba60d9a3bf6",
+    "source_terms": [
+      "RND_A#1|ID_A",
+      "<_PuK_A,RND_B#1|K_B#1|RND_A#1>",
+      "<_PuK_B,K_A#1|RND_B#1>"
+    ],
+    "current_terms": [
+      "RND_A#2|ID_A",
+      "<_PuK_A,RND_B#2|K_B#2|RND_A#2>",
+      "<_PuK_B,K_A#2|RND_B#2>"
+    ],
+    "third_replay_term": "<_PuK_B,K_A#2|RND_B#1>",
+    "capture_label": 3,
+    "injection_label": 14,
+    "profiles": {
+      "core_decision": {
+        "A": [
+          5,
+          7
+        ],
+        "B": [
+          6,
+          8
+        ]
+      },
+      "core_decoded": {
+        "A": [
+          5,
+          7,
+          9
+        ],
+        "B": [
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    "owner_map": {
+      "0": "global",
+      "1": "global",
+      "2": "I",
+      "3": "global",
+      "4": "global",
+      "5": "A",
+      "6": "B",
+      "7": "A",
+      "8": "B",
+      "9": "A",
+      "10": "B"
+    },
+    "properties": {
+      "a_matching": "p27",
+      "a_wrong": "p28",
+      "a_stale": "p29",
+      "a_binding_reject": "p30",
+      "both_matching": "p32",
+      "both_wrong": "p33",
+      "b_stale": "p34",
+      "b_binding_reject": "p35",
+      "a_final_sent": "p49",
+      "b_local_accept": "p55"
+    },
+    "descriptions": {
+      "p0": "Session 1: initial",
+      "p1": "Session 1: challenge in transit",
+      "p2": "Session 1: challenge delivered",
+      "p3": "Session 1: response in transit",
+      "p4": "Session 1: response accepted",
+      "p5": "Session 1: final response in transit",
+      "p6": "Session 1: completed",
+      "p7": "Session 1: A rejected stale response",
+      "p8": "Session 1: B rejected stale final response",
+      "p9": "Session 2: initial",
+      "p10": "Session 2: challenge in transit",
+      "p11": "Session 2: challenge delivered",
+      "p12": "Session 2: current B response in transit",
+      "p13": "Session 2: current response accepted by A",
+      "p14": "Session 2: matching final response in transit",
+      "p15": "Session 2: old response substituted, in transit",
+      "p16": "Session 2: replay accepted by A",
+      "p17": "Session 2: final response carries old B challenge",
+      "p18": "Session 2: both accepted, challenges mismatched",
+      "p19": "Session 2: A rejected stale response",
+      "p20": "Session 2: A rejected mismatching challenge",
+      "p21": "Session 2: both accepted, matching challenges",
+      "p22": "Session 2: B rejected stale final response",
+      "p23": "Session 2: B rejected mismatching challenge",
+      "p24": "Opaque response store (global hidden intruder): location 0",
+      "p25": "Opaque response store (global hidden intruder): location 1",
+      "p26": "A decision pending",
+      "p27": "A accepted matching challenge",
+      "p28": "A accepted wrong-session challenge",
+      "p29": "A rejected stale challenge",
+      "p30": "A rejected mismatching challenge",
+      "p31": "B final decision pending",
+      "p32": "Both accepted with matching session challenges",
+      "p33": "Both accepted despite wrong-session challenges",
+      "p34": "B rejected stale challenge",
+      "p35": "B rejected mismatching challenge",
+      "p36": "A, session 1: initial",
+      "p37": "A, session 1: challenge sent",
+      "p38": "A, session 1: response accepted",
+      "p39": "A, session 1: final response sent",
+      "p40": "A, session 1: response rejected",
+      "p41": "B, session 1: initial",
+      "p42": "B, session 1: challenge received",
+      "p43": "B, session 1: response sent",
+      "p44": "B, session 1: final response accepted",
+      "p45": "B, session 1: final response rejected",
+      "p46": "A, session 2: initial",
+      "p47": "A, session 2: challenge sent",
+      "p48": "A, session 2: response accepted",
+      "p49": "A, session 2: final response sent",
+      "p50": "A, session 2: stale response rejected",
+      "p51": "A, session 2: binding rejection",
+      "p52": "B, session 2: initial",
+      "p53": "B, session 2: challenge received",
+      "p54": "B, session 2: current response sent",
+      "p55": "B, session 2: final response accepted",
+      "p56": "B, session 2: stale final response rejected",
+      "p57": "B, session 2: binding rejection",
+      "p58": "A has not compared response",
+      "p59": "A decoded its own challenge",
+      "p60": "A decoded a different challenge",
+      "p61": "B has not compared final response",
+      "p62": "B decoded its own challenge",
+      "p63": "B decoded a different challenge"
+    },
+    "assumptions": [
+      "Fixed distinct symbolic nonce identities and session-indexed key material.",
+      "B sends its current response before network substitution. Only the exact old response can be replayed.",
+      "A responds to the actually decoded RND_B; age-only checks use the received nonce age, not expected identity.",
+      "A/B control and decision projections include own events in both sessions; decoded profile adds local equality result. No full local message algebra or perfect recall."
+    ]
+  },
+  "output_components": 11,
+  "output_clocks": 6
+}

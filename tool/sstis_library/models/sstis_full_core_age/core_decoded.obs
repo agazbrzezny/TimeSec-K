@@ -1,0 +1,4 @@
+# Declared local control and decision components; no global oracle.
+A: 5 7 9
+B: 6 8 10
+G: 5 6 7 8 9 10

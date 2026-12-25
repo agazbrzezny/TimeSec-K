@@ -1,0 +1,232 @@
+{
+  "status": "complete",
+  "source_status": "sat",
+  "native_status": "sat",
+  "agreement": true,
+  "formula": "EF(~E[A,B](p1))",
+  "native_formula": "EF(~(E[A,B](p1)))",
+  "action_cut": 2,
+  "native_depth": 4,
+  "alternative_depths": "0..4",
+  "source_worlds": 3,
+  "source_roots": 1,
+  "source_zones": 43,
+  "model_sha256": "0555f15dac474a71a128e6c330af955d57998f27ac78655de1e7e0be8b22722c",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "443bcd76b58f96c52676f4b3d3af9e18be6728cff6e825d515d3a3a1e5ea08b9",
+  "smt_bytes": 183597,
+  "elapsed_s": 2.611,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "validated",
+  "native_witness": {
+    "trace": [
+      {
+        "depth": 0,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 1,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 4.0)"
+      },
+      {
+        "depth": 2,
+        "locations": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "actions": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 3,
+        "locations": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 21.0 4.0)"
+      },
+      {
+        "depth": 4,
+        "locations": {
+          "1": 2,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "actions": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "time_value": "0.0"
+      }
+    ],
+    "source_events": [
+      {
+        "event": [
+          1,
+          1,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "1/4"
+      },
+      {
+        "event": [
+          1,
+          1,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "11/2"
+      }
+    ],
+    "source_endpoint": {
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    "replay": {
+      "term_knowledge_audit": null,
+      "replay_provenance": null,
+      "status": "validated",
+      "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+      "root_atom": null,
+      "steps": 4,
+      "total_elapsed": "11/2",
+      "events": [],
+      "timeline": [
+        {
+          "depth": 1,
+          "kind": "time",
+          "delta": "1/4",
+          "elapsed": "1/4"
+        },
+        {
+          "depth": 2,
+          "kind": "action",
+          "labels": [
+            1
+          ],
+          "elapsed": "1/4"
+        },
+        {
+          "depth": 3,
+          "kind": "time",
+          "delta": "21/4",
+          "elapsed": "11/2"
+        },
+        {
+          "depth": 4,
+          "kind": "action",
+          "labels": [
+            2
+          ],
+          "elapsed": "11/2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "age_guard_count": 4,
+  "extra_generation_count": 2,
+  "ground_steps": 6,
+  "rows": [
+    {
+      "delay": 1,
+      "extra_generation": [
+        "Nonce#1"
+      ],
+      "receiver": "B",
+      "sender": "A",
+      "session": 1,
+      "step": 1,
+      "term": "A|<KAB,Ta#1|<KAB,Nonce#1>>",
+      "timed_generation": [
+        "Ta#1"
+      ],
+      "uses": []
+    },
+    {
+      "delay": 2,
+      "extra_generation": [],
+      "receiver": "A",
+      "sender": "B",
+      "session": 1,
+      "step": 2,
+      "term": "<KAB,Ta#1|Nonce#1>",
+      "timed_generation": [],
+      "uses": [
+        [
+          "Ta#1",
+          4
+        ]
+      ]
+    },
+    {
+      "delay": 0,
+      "extra_generation": [],
+      "receiver": "B",
+      "sender": "A",
+      "session": 1,
+      "step": 3,
+      "term": "<KAB,Nonce#1|Ta#1>",
+      "timed_generation": [],
+      "uses": [
+        [
+          "Ta#1",
+          4
+        ]
+      ]
+    },
+    {
+      "delay": 1,
+      "extra_generation": [
+        "Nonce#2"
+      ],
+      "receiver": "B",
+      "sender": "A",
+      "session": 2,
+      "step": 1,
+      "term": "A|<KAB,Ta#2|<KAB,Nonce#2>>",
+      "timed_generation": [
+        "Ta#2"
+      ],
+      "uses": []
+    },
+    {
+      "delay": 2,
+      "extra_generation": [],
+      "receiver": "A",
+      "sender": "B",
+      "session": 2,
+      "step": 2,
+      "term": "<KAB,Ta#2|Nonce#2>",
+      "timed_generation": [],
+      "uses": [
+        [
+          "Ta#2",
+          4
+        ]
+      ]
+    },
+    {
+      "delay": 0,
+      "extra_generation": [],
+      "receiver": "B",
+      "sender": "A",
+      "session": 2,
+      "step": 3,
+      "term": "<KAB,Nonce#2|Ta#2>",
+      "timed_generation": [],
+      "uses": [
+        [
+          "Ta#2",
+          4
+        ]
+      ]
+    }
+  ],
+  "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+  "settings": {
+    "delays": {
+      "1": 1,
+      "2": 2
+    },
+    "lifetimes": {
+      "Ta": 4
+    },
+    "scenario": "honest",
+    "session_vars": "Nonce",
+    "sessions": 2
+  },
+  "skeleton_steps": 3,
+  "source_sha256": {
+    "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+    "protocol.ab": "dc132f32c75fd524f9827813b1472677e5dca62859b5305095a05d9a90ee0be4",
+    "source.protoc": "576e71da922001684a4f3a2cc4bfd726364bc0a4080e355e379bcbfa5d8bb58d"
+  },
+  "status": "validated",
+  "timed_generation_count": 2,
+  "version": "kp-reference-normalization-v1"
+}

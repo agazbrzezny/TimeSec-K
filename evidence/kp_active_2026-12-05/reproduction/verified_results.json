@@ -1,0 +1,2417 @@
+{
+  "status": "validated",
+  "scope": "Native exact-depth EF plus bounded complete finite modal and separate complete discrete interleaved quotient, all for explicitly declared active untimed ground alternatives. No general active-attacker or protocol proof.",
+  "summaries": {
+    "protected": {
+      "states": 9,
+      "edges": 9,
+      "unreachable_labels": [
+        8,
+        9
+      ],
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "local_gate_updates_checked": 43,
+        "disabled_prestate_cases": 8,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      }
+    },
+    "disclosed": {
+      "states": 11,
+      "edges": 11,
+      "unreachable_labels": [],
+      "model_sha256": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "local_gate_updates_checked": 37,
+        "disabled_prestate_cases": 6,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      }
+    },
+    "two_sessions": {
+      "states": 61,
+      "edges": 113,
+      "unreachable_labels": [
+        12,
+        13
+      ],
+      "model_sha256": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 5,
+        "active_environment_edges_checked": 9,
+        "local_gate_updates_checked": 208,
+        "disabled_prestate_cases": 39,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      }
+    }
+  },
+  "queries": [
+    {
+      "case": "protected",
+      "test": "suppression",
+      "formula": "EF(p5)",
+      "engine": "SSTIIS",
+      "bound": 4,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "smt_sha256": "292a41f13e221d3399365d7df85edc2e4f4910f086615ee6fbc9d17ed711dc39",
+      "property": {
+        "atom": "p5",
+        "locations": [
+          {
+            "component": 1,
+            "location": 5,
+            "description": "Session 1, step 1: original message suppressed (terminal)"
+          }
+        ],
+        "description": "Session 1, step 1: original message suppressed (terminal)",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p5",
+        "steps": 4,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "drop",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 5,
+            "message": "<KB,Nonce#1>",
+            "outcome": "Original message suppressed; no receiver acquisition"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 5,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 0,
+            "4": 5
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "protected",
+      "test": "opaque_relay",
+      "formula": "EF(p6)",
+      "engine": "SSTIIS",
+      "bound": 4,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "smt_sha256": "659888b04907e6378af75017b2f65221a8ab0fcb3b95db19151d4eaa7f0c912e",
+      "property": {
+        "atom": "p6",
+        "locations": [
+          {
+            "component": 1,
+            "location": 6,
+            "description": "Session 1, step 1: intruder injection in transit: <KB,Nonce#1>"
+          }
+        ],
+        "description": "Session 1, step 1: intruder injection in transit: <KB,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p6",
+        "steps": 4,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1",
+            "label": 6,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 6,
+            "message": "<KB,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 6,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "protected",
+      "test": "new_ciphertext",
+      "formula": "EF(p7)",
+      "engine": "SSTIIS",
+      "bound": 4,
+      "depth_mode": "exact",
+      "expected": "unsat",
+      "status": "unsat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "smt_sha256": "2c3d0660889d823198b2f1cfce2f9ddb49a0c6888202338c8f80f44a5580bebb",
+      "property": {
+        "atom": "p7",
+        "locations": [
+          {
+            "component": 1,
+            "location": 7,
+            "description": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>"
+          }
+        ],
+        "description": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": null,
+      "root_witness": null
+    },
+    {
+      "case": "protected",
+      "test": "public_raw_mismatch",
+      "formula": "EF(p10)",
+      "engine": "SSTIIS",
+      "bound": 6,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "smt_sha256": "cd251b83ce1d2ed3900d529af30031aaab29d5713ad07740610c395eff9a7d3a",
+      "property": {
+        "atom": "p10",
+        "locations": [
+          {
+            "component": 1,
+            "location": 10,
+            "description": "Session 1, step 1: unmatched raw receipt (terminal): A"
+          }
+        ],
+        "description": "Session 1, step 1: unmatched raw receipt (terminal): A",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p10",
+        "steps": 6,
+        "total_elapsed": "3/2",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1",
+            "label": 10,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 9,
+            "message": "A",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/2",
+            "label": 11,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "B",
+            "source": 9,
+            "target": 10,
+            "message": "A",
+            "outcome": "Unmatched raw receipt; reference session ends (not a receiver-decision claim)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "3/2"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "3/2"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 10,
+            "2": 0,
+            "3": 0,
+            "4": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 10,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 11,
+            "2": 0,
+            "3": 11,
+            "4": 0
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "protected",
+      "test": "normal_completion",
+      "formula": "EF(p4)",
+      "engine": "SSTIIS",
+      "bound": 8,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "smt_sha256": "a1362603d4836f8c4b955f7245158217f2707b6a3a470d441f3b90c8c68abfa6",
+      "property": {
+        "atom": "p4",
+        "locations": [
+          {
+            "component": 1,
+            "location": 4,
+            "description": "Session 1: normal completion (ground reference schedule)"
+          }
+        ],
+        "description": "Session 1: normal completion (ground reference schedule)",
+        "kind": "execution"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 4,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p4",
+        "steps": 8,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/4",
+            "label": 4,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1",
+            "label": 2,
+            "session": 1,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 4,
+            "message": "<KA,Nonce#1>"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              2
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 4,
+            "2": 0,
+            "3": 4,
+            "4": 4
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 4,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 2,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "protected",
+      "test": "suppression_not_observed_K[I]",
+      "formula": "EF(p5 & ~K[I](p5))",
+      "engine": "SSTIIS finite",
+      "bound": 4,
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "world_count": 3,
+      "independent_relation_check": null
+    },
+    {
+      "case": "protected",
+      "test": "suppression_not_observed_E[A,B,I]",
+      "formula": "EF(p5 & ~E[A,B,I](p5))",
+      "engine": "SSTIIS finite",
+      "bound": 4,
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "world_count": 4,
+      "independent_relation_check": null
+    },
+    {
+      "case": "protected",
+      "test": "suppression_not_observed_D[A,B,I]",
+      "formula": "EF(p5 & ~D[A,B,I](p5))",
+      "engine": "SSTIIS finite",
+      "bound": 4,
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "world_count": 4,
+      "independent_relation_check": null
+    },
+    {
+      "case": "protected",
+      "test": "suppression_not_observed_C[A,B,I]",
+      "formula": "EF(p5 & ~C[A,B,I](p5))",
+      "engine": "SSTIIS finite",
+      "bound": 4,
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "5fedbc45183073262063ac755bfe10b64175e79c3550ba15ca07a1867101a463",
+      "world_count": 4,
+      "independent_relation_check": null
+    },
+    {
+      "case": "disclosed",
+      "test": "new_ciphertext",
+      "formula": "EF(p7)",
+      "engine": "SSTIIS",
+      "bound": 4,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+      "smt_sha256": "98af37349531c59e6af2e62b19745e033084d7624d882f0e1d7b34b3005d4386",
+      "property": {
+        "atom": "p7",
+        "locations": [
+          {
+            "component": 1,
+            "location": 7,
+            "description": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>"
+          }
+        ],
+        "description": "Session 1, step 1: intruder injection in transit: <KI,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "KI-",
+              "Nonce#1"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p7",
+        "steps": 4,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1",
+            "label": 8,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 7,
+            "message": "<KI,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 7,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 8,
+            "2": 0,
+            "3": 0,
+            "4": 8
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "disclosed",
+      "test": "unmatched_ciphertext_received",
+      "formula": "EF(p8)",
+      "engine": "SSTIIS",
+      "bound": 6,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+      "smt_sha256": "e439cc6ce88714a843e526934d01b0188a4ff556363a49f8c00e197ffc6cdfdc",
+      "property": {
+        "atom": "p8",
+        "locations": [
+          {
+            "component": 1,
+            "location": 8,
+            "description": "Session 1, step 1: unmatched raw receipt (terminal): <KI,Nonce#1>"
+          }
+        ],
+        "description": "Session 1, step 1: unmatched raw receipt (terminal): <KI,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 9,
+              "agent": "B",
+              "new_terms": [
+                "<KI,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "KI-",
+              "Nonce#1"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p8",
+        "steps": 6,
+        "total_elapsed": "3/2",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1",
+            "label": 8,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 7,
+            "message": "<KI,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/2",
+            "label": 9,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "B",
+            "source": 7,
+            "target": 8,
+            "message": "<KI,Nonce#1>",
+            "outcome": "Unmatched raw receipt; reference session ends (not a receiver-decision claim)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "3/2"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              9
+            ],
+            "elapsed": "3/2"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 7,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 8,
+            "2": 0,
+            "3": 0,
+            "4": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 7,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 8,
+            "2": 1,
+            "3": 2,
+            "4": 1
+          },
+          "actions": {
+            "1": 9,
+            "2": 0,
+            "3": 9,
+            "4": 0
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "disclosed",
+      "test": "intruder_derives_nonce",
+      "formula": "EF(p32)",
+      "engine": "SSTIIS",
+      "bound": 2,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "361af793fb744bd31f290b8db3e84db67584b7ea7678e0a13aa6d5d8e78aac48",
+      "smt_sha256": "346ee302f75e691852c022955141774f62f026bf6542ca8dc3d607d1868020a1",
+      "property": {
+        "atom": "p32",
+        "locations": [
+          {
+            "component": 4,
+            "location": 1,
+            "description": "Agent I can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)"
+          }
+        ],
+        "description": "Agent I can derive term Nonce#1 (finite symbolic term possession, not modal knowledge)",
+        "kind": "term_knowledge"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "KI-",
+              "Nonce#1"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p32",
+        "steps": 2,
+        "total_elapsed": "1/2",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/2",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 2.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        }
+      ]
+    },
+    {
+      "case": "two_sessions",
+      "test": "cross_session_replay_too_early",
+      "formula": "EF(p16)",
+      "engine": "SSTIIS",
+      "bound": 4,
+      "depth_mode": "exact",
+      "expected": "unsat",
+      "status": "unsat",
+      "model_sha256": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+      "smt_sha256": "21f632827bde5ce152bc436becf85ba10f3b32512f977ce38c4976f9b125c4e4",
+      "property": {
+        "atom": "p16",
+        "locations": [
+          {
+            "component": 2,
+            "location": 5,
+            "description": "Session 2, step 1: intruder injection in transit: <KB,Nonce#1>"
+          }
+        ],
+        "description": "Session 2, step 1: intruder injection in transit: <KB,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": null,
+      "root_witness": null
+    },
+    {
+      "case": "two_sessions",
+      "test": "cross_session_raw_mismatch",
+      "formula": "EF(p17)",
+      "engine": "SSTIIS",
+      "bound": 8,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "a6ba6bd098aa069338a9723a2eea37a553f0bfcacd1fcf6abef4f83245ad3eac",
+      "smt_sha256": "612755c1d969312a95fdab6c3e15b70d2b73e77dfc8eb444e8840a73af59cb84",
+      "property": {
+        "atom": "p17",
+        "locations": [
+          {
+            "component": 2,
+            "location": 6,
+            "description": "Session 2, step 1: unmatched raw receipt (terminal): <KB,Nonce#1>"
+          }
+        ],
+        "description": "Session 2, step 1: unmatched raw receipt (terminal): <KB,Nonce#1>",
+        "kind": "active_delivery"
+      },
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 17,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KI,Nonce#1>",
+                "Nonce#1"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "<KI,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1"
+            ],
+            "I": [
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          }
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p17",
+        "steps": 8,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/4",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/2",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/4",
+            "label": 16,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "B",
+            "source": 1,
+            "target": 5,
+            "message": "<KB,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1",
+            "label": 17,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "B",
+            "source": 5,
+            "target": 6,
+            "message": "<KB,Nonce#1>",
+            "outcome": "Unmatched raw receipt; reference session ends (not a receiver-decision claim)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              16
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              17
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 5,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 16,
+            "3": 0,
+            "4": 0,
+            "5": 16
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 5,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 1,
+            "2": 6,
+            "3": 3,
+            "4": 1,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 17,
+            "3": 0,
+            "4": 17,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ]
+    }
+  ]
+}

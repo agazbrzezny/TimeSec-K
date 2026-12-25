@@ -1,0 +1,30 @@
+{
+  "id": "sstis_wmf",
+  "source_protocol": "wmf",
+  "label": "WMF · reference execution",
+  "ab": "source_benchmarks/wmf/wmf.ab",
+  "interpretations": "source_benchmarks/wmf/wmf_attacks.json",
+  "source_sha256": {
+    "ab": "107ce7d41a138439ef4465080d51c5783da2ccf4e35e825f5d7a32a1314a546c",
+    "json": "3e1cddf4696c1b071287c3a681f8f17ef726719b5b4d21ae1d49c1d099bcdd30"
+  },
+  "model_sha256": "51594094ad713d6a45a32dc251acae3af029bd767c17473d17030499fcfc946f",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 2,
+  "scenario_count": 13,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 28,
+  "clocks": 10,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

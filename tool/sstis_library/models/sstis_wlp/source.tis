@@ -1,0 +1,798 @@
+network
+
+#environment
+
+automaton 
+#0
+
+clocks x0 x1 
+
+location 0
+end
+
+transition 0 0 11
+reset x0
+end
+
+transition 0 0 12
+reset x0
+end
+
+transition 0 0 13
+reset x0
+end
+
+transition 0 0 14
+reset x0
+end
+
+transition 0 0 15
+reset x0
+end
+
+transition 0 0 16
+reset x1
+end
+
+transition 0 0 17
+reset x1
+end
+
+transition 0 0 18
+reset x1
+end
+
+transition 0 0 19
+reset x1
+end
+
+transition 0 0 20
+reset x1
+end
+
+valuation
+end
+
+end
+#---------------------------------
+
+# Clock convention:
+#   x0..x1 : per-run delay clocks
+#       intransit: reset at SEND; guarded by D at DELIVER (minimum physical delay)
+#     delay(run#1:r1) -> x0
+#     delay(run#2:r2) -> x1
+
+# Automaton #1 — automat wykonaniowy dla r1
+#   Model opóźnień: intransit
+#   Struktura dla kroku i: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (nowy label, unikalny)
+#     - deliver label = L      (oryginalny label z .protoc)
+#     - reset: x0 + zegary G (timestamp/nonces) na SEND
+#     - guard: x0 >= D(L) na DELIVER
+#     - FAIL: jeśli na DELIVER naruszone jest tc (np. x_t > bound), przejście do FAIL
+#   Kroki (label -> opis):
+#     11 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=A, PHASE=send
+#     1 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=A, PHASE=deliver
+#     12 -> r1:sid=1,step=2,B->A,kind=honest,D=0,L=Tb, PHASE=send
+#     2 -> r1:sid=1,step=2,B->A,kind=honest,D=0,L=Tb, PHASE=deliver
+#     13 -> r1:sid=1,step=3,A->B,kind=honest,D=0,L=<KAS,Tb>, PHASE=send
+#     3 -> r1:sid=1,step=3,A->B,kind=honest,D=0,L=<KAS,Tb>, PHASE=deliver
+#     14 -> r1:sid=1,step=4,B->S,kind=honest,D=0,L=<KBS,A|<KAS,Tb>>, PHASE=send
+#     4 -> r1:sid=1,step=4,B->S,kind=honest,D=0,L=<KBS,A|<KAS,Tb>>, PHASE=deliver
+#     15 -> r1:sid=1,step=5,S->B,kind=honest,D=0,L=<KBS,Tb>, PHASE=send
+#     5 -> r1:sid=1,step=5,S->B,kind=honest,D=0,L=<KBS,Tb>, PHASE=deliver
+
+automaton 
+#1
+
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+location 8
+end
+
+location 9
+end
+
+location 10
+end
+
+location 11
+end
+
+transition 0 1 11
+end
+
+transition 1 2 1
+x0 >= 0
+end
+
+transition 2 3 12
+end
+
+transition 3 4 2
+x0 >= 0
+end
+
+transition 4 5 13
+end
+
+transition 5 6 3
+x0 >= 0
+end
+
+transition 6 7 14
+end
+
+transition 7 8 4
+x0 >= 0
+end
+
+transition 8 9 15
+end
+
+transition 9 10 5
+x0 >= 0
+end
+
+valuation
+0 0
+1 1
+2 2
+3 3
+4 4
+5 5
+6 6
+7 7
+8 8
+9 9
+10 10
+11 11
+end
+end
+#---------------------------------
+
+# Automaton #2 — automat wykonaniowy dla r2
+#   Model opóźnień: intransit
+#   Struktura dla kroku i: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (nowy label, unikalny)
+#     - deliver label = L      (oryginalny label z .protoc)
+#     - reset: x1 + zegary G (timestamp/nonces) na SEND
+#     - guard: x1 >= D(L) na DELIVER
+#     - FAIL: jeśli na DELIVER naruszone jest tc (np. x_t > bound), przejście do FAIL
+#   Kroki (label -> opis):
+#     16 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=A, PHASE=send
+#     6 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=A, PHASE=deliver
+#     17 -> r2:sid=2,step=2,B->A,kind=honest,D=0,L=Tb, PHASE=send
+#     7 -> r2:sid=2,step=2,B->A,kind=honest,D=0,L=Tb, PHASE=deliver
+#     18 -> r2:sid=2,step=3,A->B,kind=honest,D=0,L=<KAS,Tb>, PHASE=send
+#     8 -> r2:sid=2,step=3,A->B,kind=honest,D=0,L=<KAS,Tb>, PHASE=deliver
+#     19 -> r2:sid=2,step=4,B->S,kind=honest,D=0,L=<KBS,A|<KAS,Tb>>, PHASE=send
+#     9 -> r2:sid=2,step=4,B->S,kind=honest,D=0,L=<KBS,A|<KAS,Tb>>, PHASE=deliver
+#     20 -> r2:sid=2,step=5,S->B,kind=honest,D=0,L=<KBS,Tb>, PHASE=send
+#     10 -> r2:sid=2,step=5,S->B,kind=honest,D=0,L=<KBS,Tb>, PHASE=deliver
+
+automaton 
+#2
+
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+location 8
+end
+
+location 9
+end
+
+location 10
+end
+
+location 11
+end
+
+transition 0 1 16
+end
+
+transition 1 2 6
+x1 >= 0
+end
+
+transition 2 3 17
+end
+
+transition 3 4 7
+x1 >= 0
+end
+
+transition 4 5 18
+end
+
+transition 5 6 8
+x1 >= 0
+end
+
+transition 6 7 19
+end
+
+transition 7 8 9
+x1 >= 0
+end
+
+transition 8 9 20
+end
+
+transition 9 10 10
+x1 >= 0
+end
+
+valuation
+0 12
+1 13
+2 14
+3 15
+4 16
+5 17
+6 18
+7 19
+8 20
+9 21
+10 22
+11 23
+end
+end
+#---------------------------------
+
+# Automaton #3 — automat wiedzowy K(A,<KAS,Tb>)
+#   Stan 0: A nie zna <KAS,Tb>.  Stan 1: A zna <KAS,Tb>.
+#   0->1 na labelach: 13, 18
+
+automaton 
+#3
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+transition 0 1 18
+end
+
+transition 1 1 18
+end
+
+valuation
+0 24
+1 25
+end
+end
+#---------------------------------
+
+# Automaton #4 — automat wiedzowy K(A,Tb)
+#   Stan 0: A nie zna Tb.  Stan 1: A zna Tb.
+#   0->1 na labelach: 2, 7
+
+automaton 
+#4
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 26
+1 27
+end
+end
+#---------------------------------
+
+# Automaton #5 — automat wiedzowy K(B,<KAS,Tb>)
+#   Stan 0: B nie zna <KAS,Tb>.  Stan 1: B zna <KAS,Tb>.
+#   0->1 na labelach: 3, 8
+
+automaton 
+#5
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 28
+1 29
+end
+end
+#---------------------------------
+
+# Automaton #6 — automat wiedzowy K(B,<KBS,A|<KAS,Tb>>)
+#   Stan 0: B nie zna <KBS,A|<KAS,Tb>>.  Stan 1: B zna <KBS,A|<KAS,Tb>>.
+#   0->1 na labelach: 14, 19
+
+automaton 
+#6
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+transition 0 1 19
+end
+
+transition 1 1 19
+end
+
+valuation
+0 30
+1 31
+end
+end
+#---------------------------------
+
+# Automaton #7 — automat wiedzowy K(B,<KBS,Tb>)
+#   Stan 0: B nie zna <KBS,Tb>.  Stan 1: B zna <KBS,Tb>.
+#   0->1 na labelach: 5, 10
+
+automaton 
+#7
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 5
+end
+
+transition 1 1 5
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 32
+1 33
+end
+end
+#---------------------------------
+
+# Automaton #8 — automat wiedzowy K(B,A|<KAS,Tb>)
+#   Stan 0: B nie zna A|<KAS,Tb>.  Stan 1: B zna A|<KAS,Tb>.
+#   0->1 na labelach: 14, 19
+
+automaton 
+#8
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+transition 0 1 19
+end
+
+transition 1 1 19
+end
+
+valuation
+0 34
+1 35
+end
+end
+#---------------------------------
+
+# Automaton #9 — automat wiedzowy K(B,Tb)
+#   Stan 0: B nie zna Tb.  Stan 1: B zna Tb.
+#   0->1 na labelach: 12, 17
+
+automaton 
+#9
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+transition 0 1 17
+end
+
+transition 1 1 17
+end
+
+valuation
+0 36
+1 37
+end
+end
+#---------------------------------
+
+# Automaton #10 — automat wiedzowy K(I,<KAS,Tb>)
+#   Stan 0: I nie zna <KAS,Tb>.  Stan 1: I zna <KAS,Tb>.
+#   0->1 na labelach: 13, 18
+
+automaton 
+#10
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+transition 0 1 18
+end
+
+transition 1 1 18
+end
+
+valuation
+0 38
+1 39
+end
+end
+#---------------------------------
+
+# Automaton #11 — automat wiedzowy K(I,<KBS,A|<KAS,Tb>>)
+#   Stan 0: I nie zna <KBS,A|<KAS,Tb>>.  Stan 1: I zna <KBS,A|<KAS,Tb>>.
+#   0->1 na labelach: 14, 19
+
+automaton 
+#11
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+transition 0 1 19
+end
+
+transition 1 1 19
+end
+
+valuation
+0 40
+1 41
+end
+end
+#---------------------------------
+
+# Automaton #12 — automat wiedzowy K(I,<KBS,Tb>)
+#   Stan 0: I nie zna <KBS,Tb>.  Stan 1: I zna <KBS,Tb>.
+#   0->1 na labelach: 15, 20
+
+automaton 
+#12
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+transition 0 1 20
+end
+
+transition 1 1 20
+end
+
+valuation
+0 42
+1 43
+end
+end
+#---------------------------------
+
+# Automaton #13 — automat wiedzowy K(I,Tb)
+#   Stan 0: I nie zna Tb.  Stan 1: I zna Tb.
+#   0->1 na labelach: 12, 17
+
+automaton 
+#13
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+transition 0 1 17
+end
+
+transition 1 1 17
+end
+
+valuation
+0 44
+1 45
+end
+end
+#---------------------------------
+
+# Automaton #14 — automat wiedzowy K(S,<KAS,Tb>)
+#   Stan 0: S nie zna <KAS,Tb>.  Stan 1: S zna <KAS,Tb>.
+#   0->1 na labelach: 4, 9
+
+automaton 
+#14
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 46
+1 47
+end
+end
+#---------------------------------
+
+# Automaton #15 — automat wiedzowy K(S,<KBS,A|<KAS,Tb>>)
+#   Stan 0: S nie zna <KBS,A|<KAS,Tb>>.  Stan 1: S zna <KBS,A|<KAS,Tb>>.
+#   0->1 na labelach: 4, 9
+
+automaton 
+#15
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 48
+1 49
+end
+end
+#---------------------------------
+
+# Automaton #16 — automat wiedzowy K(S,<KBS,Tb>)
+#   Stan 0: S nie zna <KBS,Tb>.  Stan 1: S zna <KBS,Tb>.
+#   0->1 na labelach: 15, 20
+
+automaton 
+#16
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+transition 0 1 20
+end
+
+transition 1 1 20
+end
+
+valuation
+0 50
+1 51
+end
+end
+#---------------------------------
+
+# Automaton #17 — automat wiedzowy K(S,A|<KAS,Tb>)
+#   Stan 0: S nie zna A|<KAS,Tb>.  Stan 1: S zna A|<KAS,Tb>.
+#   0->1 na labelach: 4, 9
+
+automaton 
+#17
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 52
+1 53
+end
+end
+#---------------------------------
+
+# Automaton #18 — automat wiedzowy K(S,Tb)
+#   Stan 0: S nie zna Tb.  Stan 1: S zna Tb.
+#   0->1 na labelach: 4, 9
+
+automaton 
+#18
+
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 54
+1 55
+end
+end
+#---------------------------------
+end

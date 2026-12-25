@@ -1,0 +1,30 @@
+{
+  "id": "sstis_wlp_2",
+  "source_protocol": "wlp_2",
+  "label": "WLP 2 · reference execution",
+  "ab": "source_benchmarks/wlp_2/wlp_pi2_timed.ab",
+  "interpretations": "source_benchmarks/wlp_2/wlp_pi2_timed_attacks.json",
+  "source_sha256": {
+    "ab": "f51abbfa28d536fca9dd24817009d870ef671c15f2d9d2449b7b45b7ad0bad03",
+    "json": "b093a51b55afbfa1ea1a5947c494e169e5ca3a9dded1f44573a303e03080e3d5"
+  },
+  "model_sha256": "4a3216589ad5ffce4f24bae390b70abebcc7b836ae5217dc157cbe5d0e485e93",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 5,
+  "scenario_count": 14,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 41,
+  "clocks": 22,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

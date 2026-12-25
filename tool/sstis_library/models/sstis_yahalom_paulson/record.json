@@ -1,0 +1,30 @@
+{
+  "id": "sstis_yahalom_paulson",
+  "source_protocol": "yahalom_paulson",
+  "label": "YAHALOM PAULSON · reference execution",
+  "ab": "source_benchmarks/yahalom_paulson/yahalom_paulson_timed.ab",
+  "interpretations": "source_benchmarks/yahalom_paulson/yahalom_paulson_timed_attacks.json",
+  "source_sha256": {
+    "ab": "e861a419251715617f5c730d763d70e36f3fa4a59c4565a121a273bd20131154",
+    "json": "4b850fe9c4cc533416c75389b4c1e1cf9a4714240bb0bdb15b1fd69986e73840"
+  },
+  "model_sha256": "20650d02b50af21bb65d3306876a109bcba558ddf535fc959aad867e84a3ff48",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 14,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 57,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

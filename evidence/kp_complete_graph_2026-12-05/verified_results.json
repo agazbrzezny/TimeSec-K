@@ -1,0 +1,1544 @@
+{
+  "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+  "models": {
+    "shape": {
+      "states": 186,
+      "edges": 349,
+      "model_sha256": "bf3dadc8f4e0c4796ed7327cee2911d3c033e7aab843567b6b7aa43eb1312352",
+      "audits": {
+        "local": {
+          "status": "validated",
+          "binding_paths_checked": 5,
+          "binding_continuation_edges_checked": 4,
+          "binding_relays_checked": 1,
+          "active_branches_checked": 4,
+          "active_environment_edges_checked": 7,
+          "receiver_decisions_checked": 4,
+          "local_gate_updates_checked": 576,
+          "disabled_prestate_cases": 129,
+          "local_decision_valuations_checked": 32,
+          "local_binding_valuations_checked": 48,
+          "scope": "Exhaustive local singleton table check using independent Horn saturation."
+        },
+        "global": {
+          "status": "validated",
+          "scope": "Complete discrete interleaved location/term quotient for the declared untimed model; clock steps projected out. Not a proof for arbitrary TIS joint actions or general attacker.",
+          "states": 186,
+          "edges": 349,
+          "execution_term_projection": {
+            "states": 186,
+            "edges": 349,
+            "sha256": "4939fde39fee3c6579e9d712531c5ee0debba8199d5f7e6a62c1e019c2fc9e25"
+          },
+          "reachable_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "unreachable_labels": [],
+          "first_label_paths": {
+            "1": [
+              9,
+              1
+            ],
+            "2": [
+              9,
+              1,
+              10,
+              2
+            ],
+            "3": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3
+            ],
+            "4": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3,
+              12,
+              4
+            ],
+            "5": [
+              13,
+              5
+            ],
+            "6": [
+              13,
+              5,
+              14,
+              6
+            ],
+            "7": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7
+            ],
+            "8": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7,
+              16,
+              8
+            ],
+            "9": [
+              9
+            ],
+            "10": [
+              9,
+              1,
+              10
+            ],
+            "11": [
+              9,
+              1,
+              10,
+              2,
+              11
+            ],
+            "12": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3,
+              12
+            ],
+            "13": [
+              13
+            ],
+            "14": [
+              13,
+              5,
+              14
+            ],
+            "15": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15
+            ],
+            "16": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7,
+              16
+            ],
+            "17": [
+              13,
+              5,
+              14,
+              17
+            ],
+            "18": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18
+            ],
+            "19": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19
+            ],
+            "20": [
+              13,
+              5,
+              14,
+              20
+            ],
+            "21": [
+              13,
+              5,
+              14,
+              20,
+              21
+            ],
+            "22": [
+              13,
+              5,
+              14,
+              22
+            ],
+            "23": [
+              13,
+              5,
+              14,
+              22,
+              23
+            ],
+            "24": [
+              13,
+              5,
+              14,
+              6,
+              24
+            ],
+            "25": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25
+            ],
+            "26": [
+              13,
+              5,
+              14,
+              20,
+              21,
+              26
+            ],
+            "27": [
+              13,
+              5,
+              14,
+              22,
+              23,
+              27
+            ],
+            "28": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25,
+              28
+            ],
+            "29": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25,
+              28,
+              29
+            ],
+            "30": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25,
+              28,
+              29,
+              30
+            ],
+            "31": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "binding_paths_reachable": [
+            {
+              "decision_label": 24,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 7,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 25,
+              "bound_value": "Nonce#1",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 29,
+              "bound_value": "Nonce#1",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 26,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            }
+          ],
+          "matching_relay_completion_paths": {
+            "21": [
+              13,
+              5,
+              14,
+              20,
+              21,
+              26,
+              15,
+              7,
+              16,
+              8
+            ]
+          },
+          "receiver_outcomes": [
+            {
+              "delivery_label": 6,
+              "decision_label": 24,
+              "message": "<KA,Nonce#2>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": null,
+              "wrong_rejection_reachable": null,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": false
+            },
+            {
+              "delivery_label": 19,
+              "decision_label": 25,
+              "message": "<KA,Nonce#1>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": true,
+              "wrong_rejection_reachable": false,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": false
+            },
+            {
+              "delivery_label": 21,
+              "decision_label": 26,
+              "message": "<KA,Nonce#2>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": null,
+              "wrong_rejection_reachable": null,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": false
+            },
+            {
+              "delivery_label": 23,
+              "decision_label": 27,
+              "message": "A",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": false,
+              "wrong_rejection_reachable": true,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": true
+            }
+          ]
+        }
+      }
+    },
+    "nonce": {
+      "states": 162,
+      "edges": 305,
+      "model_sha256": "4370170ea506b31639eb588c993ee58409e50db2fc3535bbbdaad9d64f2b5a20",
+      "audits": {
+        "local": {
+          "status": "validated",
+          "binding_paths_checked": 3,
+          "binding_continuation_edges_checked": 0,
+          "binding_relays_checked": 1,
+          "active_branches_checked": 4,
+          "active_environment_edges_checked": 7,
+          "receiver_decisions_checked": 4,
+          "local_gate_updates_checked": 420,
+          "disabled_prestate_cases": 78,
+          "local_decision_valuations_checked": 24,
+          "local_binding_valuations_checked": 18,
+          "scope": "Exhaustive local singleton table check using independent Horn saturation."
+        },
+        "global": {
+          "status": "validated",
+          "scope": "Complete discrete interleaved location/term quotient for the declared untimed model; clock steps projected out. Not a proof for arbitrary TIS joint actions or general attacker.",
+          "states": 162,
+          "edges": 305,
+          "execution_term_projection": {
+            "states": 162,
+            "edges": 305,
+            "sha256": "1790ead86ff76c34e9c10ccdade44e749e32d2eee03ee79ac4660f643792c597"
+          },
+          "reachable_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "unreachable_labels": [],
+          "first_label_paths": {
+            "1": [
+              9,
+              1
+            ],
+            "2": [
+              9,
+              1,
+              10,
+              2
+            ],
+            "3": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3
+            ],
+            "4": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3,
+              12,
+              4
+            ],
+            "5": [
+              13,
+              5
+            ],
+            "6": [
+              13,
+              5,
+              14,
+              6
+            ],
+            "7": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7
+            ],
+            "8": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7,
+              16,
+              8
+            ],
+            "9": [
+              9
+            ],
+            "10": [
+              9,
+              1,
+              10
+            ],
+            "11": [
+              9,
+              1,
+              10,
+              2,
+              11
+            ],
+            "12": [
+              9,
+              1,
+              10,
+              2,
+              11,
+              3,
+              12
+            ],
+            "13": [
+              13
+            ],
+            "14": [
+              13,
+              5,
+              14
+            ],
+            "15": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15
+            ],
+            "16": [
+              13,
+              5,
+              14,
+              6,
+              24,
+              15,
+              7,
+              16
+            ],
+            "17": [
+              13,
+              5,
+              14,
+              17
+            ],
+            "18": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18
+            ],
+            "19": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19
+            ],
+            "20": [
+              13,
+              5,
+              14,
+              20
+            ],
+            "21": [
+              13,
+              5,
+              14,
+              20,
+              21
+            ],
+            "22": [
+              13,
+              5,
+              14,
+              22
+            ],
+            "23": [
+              13,
+              5,
+              14,
+              22,
+              23
+            ],
+            "24": [
+              13,
+              5,
+              14,
+              6,
+              24
+            ],
+            "25": [
+              9,
+              1,
+              10,
+              13,
+              5,
+              14,
+              18,
+              19,
+              25
+            ],
+            "26": [
+              13,
+              5,
+              14,
+              20,
+              21,
+              26
+            ],
+            "27": [
+              13,
+              5,
+              14,
+              22,
+              23,
+              27
+            ]
+          },
+          "binding_paths_reachable": [
+            {
+              "decision_label": 24,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 7,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            },
+            {
+              "decision_label": 26,
+              "bound_value": "Nonce#2",
+              "successor_send_reachable": true,
+              "successor_delivery_reachable": true,
+              "completion_reachable": true
+            }
+          ],
+          "matching_relay_completion_paths": {
+            "21": [
+              13,
+              5,
+              14,
+              20,
+              21,
+              26,
+              15,
+              7,
+              16,
+              8
+            ]
+          },
+          "receiver_outcomes": [
+            {
+              "delivery_label": 6,
+              "decision_label": 24,
+              "message": "<KA,Nonce#2>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": null,
+              "wrong_rejection_reachable": null,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": false
+            },
+            {
+              "delivery_label": 19,
+              "decision_label": 25,
+              "message": "<KA,Nonce#1>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": false,
+              "wrong_rejection_reachable": true,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": true
+            },
+            {
+              "delivery_label": 21,
+              "decision_label": 26,
+              "message": "<KA,Nonce#2>",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": null,
+              "wrong_rejection_reachable": null,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": false
+            },
+            {
+              "delivery_label": 23,
+              "decision_label": 27,
+              "message": "A",
+              "receipt_reachable": true,
+              "wrong_acceptance_reachable": false,
+              "wrong_rejection_reachable": true,
+              "decision_label_reachable": true,
+              "term_observations_unchanged": true,
+              "own_verdict_recorded_only": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "queries": [
+    {
+      "case": "shape",
+      "test": "normal_completion",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p17",
+      "world_count": 186,
+      "status": "reachable",
+      "eligible_root_count": 9,
+      "satisfying_root_count": 9,
+      "root_world": 91,
+      "root_actions": [
+        13,
+        5,
+        14,
+        6,
+        24,
+        15,
+        7,
+        16,
+        8
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "old_receipt",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p20",
+      "world_count": 186,
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 67,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "wrong_acceptance",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p25",
+      "world_count": 186,
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 87,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "wrong_chain_completion",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_K_A",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "A"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 126,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29
+      ],
+      "epistemic_world_path": [
+        126,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_K_B",
+      "expected": "unreachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "unreachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 0
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_K_I",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "I"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 126,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29
+      ],
+      "epistemic_world_path": [
+        126,
+        32
+      ],
+      "epistemic_equal_observers": [
+        [
+          "I"
+        ]
+      ],
+      "falsifying_world": 32,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_E_AB",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "E",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 126,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29
+      ],
+      "epistemic_world_path": [
+        126,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_D_AB",
+      "expected": "unreachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "D",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "unreachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 0
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_C_AB",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "C",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 126,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29
+      ],
+      "epistemic_world_path": [
+        126,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "intermediate_not_C_ABI",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p31",
+      "world_count": 186,
+      "operator": "C",
+      "group": [
+        "A",
+        "B",
+        "I"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 126,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29
+      ],
+      "epistemic_world_path": [
+        126,
+        32
+      ],
+      "epistemic_equal_observers": [
+        [
+          "I"
+        ]
+      ],
+      "falsifying_world": 32,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "final_not_K_A",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "A"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ],
+      "epistemic_world_path": [
+        159,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "final_not_K_B",
+      "expected": "unreachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "unreachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 0
+    },
+    {
+      "case": "shape",
+      "test": "final_not_K_I",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "K",
+      "group": [
+        "I"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ],
+      "epistemic_world_path": [
+        159,
+        32
+      ],
+      "epistemic_equal_observers": [
+        [
+          "I"
+        ]
+      ],
+      "falsifying_world": 32,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "final_not_E_AB",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "E",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ],
+      "epistemic_world_path": [
+        159,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "final_not_D_AB",
+      "expected": "unreachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "D",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "unreachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 0
+    },
+    {
+      "case": "shape",
+      "test": "final_not_C_AB",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "C",
+      "group": [
+        "A",
+        "B"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ],
+      "epistemic_world_path": [
+        159,
+        87
+      ],
+      "epistemic_equal_observers": [
+        [
+          "A"
+        ]
+      ],
+      "falsifying_world": 87,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    },
+    {
+      "case": "shape",
+      "test": "final_not_C_ABI",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p33",
+      "world_count": 186,
+      "operator": "C",
+      "group": [
+        "A",
+        "B",
+        "I"
+      ],
+      "target": "p70",
+      "negated": true,
+      "relation_check": "validated",
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 159,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25,
+        28,
+        29,
+        30,
+        31
+      ],
+      "epistemic_world_path": [
+        159,
+        32
+      ],
+      "epistemic_equal_observers": [
+        [
+          "I"
+        ]
+      ],
+      "falsifying_world": 32,
+      "falsifying_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14
+      ]
+    },
+    {
+      "case": "nonce",
+      "test": "normal_completion",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p17",
+      "world_count": 162,
+      "status": "reachable",
+      "eligible_root_count": 9,
+      "satisfying_root_count": 9,
+      "root_world": 91,
+      "root_actions": [
+        13,
+        5,
+        14,
+        6,
+        24,
+        15,
+        7,
+        16,
+        8
+      ]
+    },
+    {
+      "case": "nonce",
+      "test": "old_receipt",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p20",
+      "world_count": 162,
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 67,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19
+      ]
+    },
+    {
+      "case": "nonce",
+      "test": "wrong_acceptance",
+      "expected": "unreachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p25",
+      "world_count": 162,
+      "status": "unreachable",
+      "eligible_root_count": 0,
+      "satisfying_root_count": 0
+    },
+    {
+      "case": "nonce",
+      "test": "wrong_rejection",
+      "expected": "reachable",
+      "scope": "Complete reachable discrete graph of one declared finite, untimed, interleaved KP active-delivery model. Action paths omit time steps. Epistemic alternatives range over the whole reachable graph, not exact or bounded native SMT endpoints. No general protocol security claim.",
+      "root": "p26",
+      "world_count": 162,
+      "status": "reachable",
+      "eligible_root_count": 6,
+      "satisfying_root_count": 6,
+      "root_world": 87,
+      "root_actions": [
+        9,
+        1,
+        10,
+        13,
+        5,
+        14,
+        18,
+        19,
+        25
+      ]
+    }
+  ],
+  "timed_model_refusal": "Untimed discrete oracle cannot audit deadline models; use the timed structural and exact-rational witness audit"
+}

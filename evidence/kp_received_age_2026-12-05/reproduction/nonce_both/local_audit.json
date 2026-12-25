@@ -1,0 +1,18 @@
+{
+  "status": "validated",
+  "receiver_deadline_clocks_checked": 1,
+  "deadline_accept_edges_checked": 2,
+  "deadline_timeout_edges_checked": 2,
+  "deadline_reset_edges_checked": 1,
+  "received_term_clocks_checked": 1,
+  "received_age_accept_edges_checked": 2,
+  "received_age_reject_edges_checked": 2,
+  "received_age_generation_resets_checked": 1,
+  "active_branches_checked": 4,
+  "active_environment_edges_checked": 7,
+  "receiver_decisions_checked": 4,
+  "local_gate_updates_checked": 324,
+  "disabled_prestate_cases": 84,
+  "local_decision_valuations_checked": 24,
+  "scope": "Exhaustive local singleton table check using independent Horn saturation."
+}

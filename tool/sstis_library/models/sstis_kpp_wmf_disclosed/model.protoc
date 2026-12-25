@@ -1,0 +1,14 @@
+u=3;
+p=4;
+s=5;
+n=1;
+# sessions k=1, interpretations expanded into per-sid runs
+protocol;
+A,S;L:A|<KAS,Ta|B|KAB>;D=0;G=-;
+S,B;L:<KBS,Ts|A|KAB>;D=0;G=-;
+
+executions;
+// run r1  # honest [sid=1]
+sid=1;step=1;A->S;D=0;kind=honest;tc=-;G=Ta#1;L:A|<KAS,Ta#1|B|KAB#1>;
+sid=1;step=2;S->B;D=0;kind=honest;tc=-;G=Ts#1;L:<KBS,Ts#1|A|KAB#1>;
+

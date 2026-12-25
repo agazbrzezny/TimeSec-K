@@ -1,0 +1,639 @@
+{
+  "status": "complete",
+  "source_status": "sat",
+  "native_status": "sat",
+  "agreement": true,
+  "formula": "EF(p2)",
+  "native_formula": "EF(p2)",
+  "action_cut": 9,
+  "native_depth": 18,
+  "alternative_depths": "0..18",
+  "source_worlds": 80,
+  "source_roots": 22,
+  "source_zones": 417,
+  "model_sha256": "1b7e22720ffc944a2652e20c02460553e71ce76f460aaa2bafd2e4554a6f86aa",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "be16898cac1cdcdd7438246ae696f3f5440f9195a1d45b4a25f46d78265f90cd",
+  "smt_bytes": 1286152,
+  "elapsed_s": 4.599,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "validated",
+  "native_witness": {
+    "trace": [
+      {
+        "depth": 0,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 1,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 2,
+        "locations": {
+          "1": 2,
+          "2": 2,
+          "3": 0,
+          "4": 2
+        },
+        "actions": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 3,
+        "locations": {
+          "1": 2,
+          "2": 2,
+          "3": 0,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 4,
+        "locations": {
+          "1": 4,
+          "2": 3,
+          "3": 0,
+          "4": 3
+        },
+        "actions": {
+          "1": 5,
+          "2": 5,
+          "3": 5,
+          "4": 5
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 5,
+        "locations": {
+          "1": 4,
+          "2": 3,
+          "3": 0,
+          "4": 3
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 6,
+        "locations": {
+          "1": 8,
+          "2": 3,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 10,
+          "2": 10,
+          "3": 10,
+          "4": 10
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 7,
+        "locations": {
+          "1": 8,
+          "2": 3,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 45.0 16.0)"
+      },
+      {
+        "depth": 8,
+        "locations": {
+          "1": 12,
+          "2": 3,
+          "3": 3,
+          "4": 3
+        },
+        "actions": {
+          "1": 17,
+          "2": 17,
+          "3": 17,
+          "4": 17
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 9,
+        "locations": {
+          "1": 12,
+          "2": 3,
+          "3": 3,
+          "4": 3
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 10,
+        "locations": {
+          "1": 19,
+          "2": 3,
+          "3": 3,
+          "4": 6
+        },
+        "actions": {
+          "1": 27,
+          "2": 27,
+          "3": 27,
+          "4": 27
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 11,
+        "locations": {
+          "1": 19,
+          "2": 3,
+          "3": 3,
+          "4": 6
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 12,
+        "locations": {
+          "1": 30,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 44,
+          "2": 44,
+          "3": 44,
+          "4": 44
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 13,
+        "locations": {
+          "1": 30,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 14,
+        "locations": {
+          "1": 42,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 65,
+          "2": 65,
+          "3": 65,
+          "4": 65
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 15,
+        "locations": {
+          "1": 42,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 16,
+        "locations": {
+          "1": 57,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 91,
+          "2": 91,
+          "3": 91,
+          "4": 91
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 17,
+        "locations": {
+          "1": 57,
+          "2": 3,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 5.0 16.0)"
+      },
+      {
+        "depth": 18,
+        "locations": {
+          "1": 78,
+          "2": 16,
+          "3": 3,
+          "4": 8
+        },
+        "actions": {
+          "1": 129,
+          "2": 129,
+          "3": 129,
+          "4": 129
+        },
+        "time_value": "0.0"
+      }
+    ],
+    "source_events": [
+      {
+        "event": [
+          2,
+          1,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "5/16"
+      },
+      {
+        "event": [
+          1,
+          1,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "5/8"
+      },
+      {
+        "event": [
+          2,
+          1,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "15/16"
+      },
+      {
+        "event": [
+          1,
+          1,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "15/4"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "65/16"
+      },
+      {
+        "event": [
+          2,
+          2,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "35/8"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "inject",
+          0,
+          ""
+        ],
+        "time": "75/16"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "receive",
+          0,
+          ""
+        ],
+        "time": "5"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "decision",
+          0,
+          "accept"
+        ],
+        "time": "85/16"
+      }
+    ],
+    "source_endpoint": {
+      "phases": [
+        [
+          "ready",
+          3,
+          0,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "Nonce#2",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    "replay": {
+      "term_knowledge_audit": null,
+      "replay_provenance": null,
+      "status": "validated",
+      "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+      "root_atom": null,
+      "steps": 18,
+      "total_elapsed": "85/16",
+      "events": [],
+      "timeline": [
+        {
+          "depth": 1,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "5/16"
+        },
+        {
+          "depth": 2,
+          "kind": "action",
+          "labels": [
+            2
+          ],
+          "elapsed": "5/16"
+        },
+        {
+          "depth": 3,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "5/8"
+        },
+        {
+          "depth": 4,
+          "kind": "action",
+          "labels": [
+            5
+          ],
+          "elapsed": "5/8"
+        },
+        {
+          "depth": 5,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "15/16"
+        },
+        {
+          "depth": 6,
+          "kind": "action",
+          "labels": [
+            10
+          ],
+          "elapsed": "15/16"
+        },
+        {
+          "depth": 7,
+          "kind": "time",
+          "delta": "45/16",
+          "elapsed": "15/4"
+        },
+        {
+          "depth": 8,
+          "kind": "action",
+          "labels": [
+            17
+          ],
+          "elapsed": "15/4"
+        },
+        {
+          "depth": 9,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "65/16"
+        },
+        {
+          "depth": 10,
+          "kind": "action",
+          "labels": [
+            27
+          ],
+          "elapsed": "65/16"
+        },
+        {
+          "depth": 11,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "35/8"
+        },
+        {
+          "depth": 12,
+          "kind": "action",
+          "labels": [
+            44
+          ],
+          "elapsed": "35/8"
+        },
+        {
+          "depth": 13,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "75/16"
+        },
+        {
+          "depth": 14,
+          "kind": "action",
+          "labels": [
+            65
+          ],
+          "elapsed": "75/16"
+        },
+        {
+          "depth": 15,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "5"
+        },
+        {
+          "depth": 16,
+          "kind": "action",
+          "labels": [
+            91
+          ],
+          "elapsed": "5"
+        },
+        {
+          "depth": 17,
+          "kind": "time",
+          "delta": "5/16",
+          "elapsed": "85/16"
+        },
+        {
+          "depth": 18,
+          "kind": "action",
+          "labels": [
+            129
+          ],
+          "elapsed": "85/16"
+        }
+      ]
+    }
+  }
+}

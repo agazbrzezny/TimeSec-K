@@ -1,0 +1,131 @@
+{
+  "outcomes": [
+    {
+      "run": "r1",
+      "session": 1,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A",
+      "source_component": 0,
+      "source_location": 3,
+      "good_label": 13,
+      "fail_label": 14,
+      "monitor_component": 28,
+      "guard": {
+        "clock": "x2",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 2,
+      "pending_atom": "p68",
+      "accepted_atom": "p69",
+      "rejected_atom": "p70"
+    },
+    {
+      "run": "r1",
+      "session": 1,
+      "step": 3,
+      "sender": "A",
+      "receiver": "B",
+      "source_component": 0,
+      "source_location": 5,
+      "good_label": 15,
+      "fail_label": 16,
+      "monitor_component": 29,
+      "guard": {
+        "clock": "x4",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 3,
+      "pending_atom": "p71",
+      "accepted_atom": "p72",
+      "rejected_atom": "p73"
+    },
+    {
+      "run": "r2",
+      "session": 2,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A",
+      "source_component": 1,
+      "source_location": 3,
+      "good_label": 17,
+      "fail_label": 18,
+      "monitor_component": 30,
+      "guard": {
+        "clock": "x3",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 5,
+      "pending_atom": "p74",
+      "accepted_atom": "p75",
+      "rejected_atom": "p76"
+    },
+    {
+      "run": "r2",
+      "session": 2,
+      "step": 3,
+      "sender": "A",
+      "receiver": "B",
+      "source_component": 1,
+      "source_location": 5,
+      "good_label": 19,
+      "fail_label": 20,
+      "monitor_component": 31,
+      "guard": {
+        "clock": "x5",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 6,
+      "pending_atom": "p77",
+      "accepted_atom": "p78",
+      "rejected_atom": "p79"
+    }
+  ],
+  "scenario_target": {
+    "session": 1,
+    "step": 2,
+    "term": "RND_A#1",
+    "lifetime": 9,
+    "source_constraint": "stale(RND_A)",
+    "restriction": "age >= lifetime + 1 (integer threshold from original JSON converter; not all dense-time expiry values)",
+    "run": "r1",
+    "clock": "x2",
+    "original_label": 2,
+    "execution_component": 0,
+    "receiver": "A",
+    "sender": "B",
+    "constraint": "x2 >= 10",
+    "generation_label": 7,
+    "normal_location": 4,
+    "fail_location": 7,
+    "source_component": 0,
+    "source_location": 3,
+    "good_label": 13,
+    "fail_label": 14,
+    "monitor_component": 28,
+    "guard": {
+      "clock": "x2",
+      "good_operator": "<=",
+      "threshold": 9,
+      "bad_operator": ">"
+    },
+    "pending_atom": "p68",
+    "accepted_atom": "p69",
+    "rejected_atom": "p70"
+  },
+  "observation_audit": {
+    "checked": true,
+    "owned_components": 42,
+    "event_monitors": 12,
+    "outcome_monitors": 4,
+    "scope": "Ownership and passive-monitor structure verified; not full protocol local-state or perfect-recall adequacy."
+  }
+}

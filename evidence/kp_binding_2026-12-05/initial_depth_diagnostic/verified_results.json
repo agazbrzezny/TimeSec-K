@@ -1,0 +1,2538 @@
+{
+  "status": "running",
+  "scope": "Finite one-slot binding, one final successor message. Native SSTIIS exact depths; modal alternatives all cuts 0..k. No unbounded security claim.",
+  "models": {
+    "shape": {
+      "policy": {
+        "agents": [
+          "A",
+          "B",
+          "I"
+        ],
+        "public": [
+          "A",
+          "B",
+          "I",
+          "KA",
+          "KB",
+          "KI"
+        ],
+        "inverses": {
+          "KA": "KA-",
+          "KA-": "KA",
+          "KB": "KB-",
+          "KB-": "KB",
+          "KI": "KI-",
+          "KI-": "KI"
+        },
+        "initial": {
+          "A": [
+            "KA-"
+          ],
+          "B": [
+            "KB-"
+          ],
+          "I": [
+            "KI-"
+          ]
+        },
+        "extra_generation": {
+          "1:1": [
+            "Nonce#1"
+          ],
+          "2:1": [
+            "Nonce#2"
+          ]
+        },
+        "timed_generation": {},
+        "target_term": "Nonce#1",
+        "delivery_choices": {
+          "2:2": {
+            "drop": true,
+            "inject": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "A"
+            ]
+          }
+        },
+        "description": "Bind received atomic nonce on acceptance, then substitute in final SEND. shape",
+        "receiver_checks": {
+          "2:2": "ciphertext_shape"
+        },
+        "observe_receiver_decisions": true,
+        "receiver_bindings": {
+          "2:2": "Nonce#2"
+        }
+      },
+      "component_counts": {
+        "A": 16,
+        "B": 4,
+        "I": 64
+      },
+      "model_sha256": "3626ae7f82a50857a440de41756037bce2934785ad4584257b0dfc93ea805795",
+      "local_audit": {
+        "status": "validated",
+        "binding_paths_checked": 3,
+        "binding_continuation_edges_checked": 2,
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "receiver_decisions_checked": 4,
+        "local_gate_updates_checked": 956,
+        "disabled_prestate_cases": 152,
+        "local_decision_valuations_checked": 32,
+        "local_binding_valuations_checked": 32,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "properties": {
+        "A:<KA,Nonce#1>": "p28",
+        "A:<KA,Nonce#2>": "p29",
+        "A:<KB,Nonce#1>": "p30",
+        "A:<KB,Nonce#1|A>": "p31",
+        "A:<KB,Nonce#2>": "p32",
+        "A:<KB,Nonce#2|A>": "p33",
+        "A:A": "p34",
+        "A:Nonce#1": "p35",
+        "A:Nonce#2": "p36",
+        "A:decision:2:2:accept": "p37",
+        "A:decision:2:2:reject": "p38",
+        "A:binding:2:2:Nonce#2": "p39",
+        "A:binding:2:2:Nonce#1": "p40",
+        "B:<KA,Nonce#1>": "p58",
+        "B:<KA,Nonce#2>": "p59",
+        "B:<KB,Nonce#1>": "p60",
+        "B:<KB,Nonce#1|A>": "p61",
+        "B:<KB,Nonce#2>": "p62",
+        "B:<KB,Nonce#2|A>": "p63",
+        "B:A": "p64",
+        "B:Nonce#1": "p65",
+        "B:Nonce#2": "p66",
+        "I:<KA,Nonce#1>": "p72",
+        "I:<KA,Nonce#2>": "p73",
+        "I:<KB,Nonce#1>": "p74",
+        "I:<KB,Nonce#1|A>": "p75",
+        "I:<KB,Nonce#2>": "p76",
+        "I:<KB,Nonce#2|A>": "p77",
+        "I:A": "p78",
+        "I:Nonce#1": "p79",
+        "I:Nonce#2": "p80"
+      },
+      "paths": [
+        {
+          "slot": "2:2",
+          "component": 1,
+          "receiver": "A",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#2",
+          "decision_label": 20,
+          "accepted_location": 4,
+          "message": "<KB,Nonce#2|A>",
+          "match": true,
+          "next_step": 3,
+          "send_label": 12,
+          "deliver_label": 6,
+          "transit_location": 5,
+          "completion_location": 6,
+          "transit_atom": "p12",
+          "completion_atom": "p13"
+        },
+        {
+          "slot": "2:2",
+          "component": 1,
+          "receiver": "A",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#1",
+          "decision_label": 21,
+          "accepted_location": 14,
+          "message": "<KB,Nonce#1|A>",
+          "match": false,
+          "next_step": 3,
+          "send_label": 24,
+          "deliver_label": 25,
+          "transit_location": 19,
+          "completion_location": 20,
+          "transit_atom": "p26",
+          "completion_atom": "p27"
+        },
+        {
+          "slot": "2:2",
+          "component": 1,
+          "receiver": "A",
+          "placeholder": "Nonce#2",
+          "bound_value": "Nonce#2",
+          "decision_label": 22,
+          "accepted_location": 4,
+          "message": "<KB,Nonce#2|A>",
+          "match": true,
+          "next_step": 3,
+          "send_label": 12,
+          "deliver_label": 6,
+          "transit_location": 5,
+          "completion_location": 6,
+          "transit_atom": "p12",
+          "completion_atom": "p13"
+        }
+      ],
+      "decisions": [
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "ciphertext_shape",
+          "delivery_label": 5,
+          "decision_label": 20,
+          "message": "<KA,Nonce#2>",
+          "expected": "<KA,Nonce#2>",
+          "match": true,
+          "receipt_location": 13,
+          "receipt_atom": "p20",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "ciphertext_shape",
+          "delivery_label": 15,
+          "decision_label": 21,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#2>",
+          "match": false,
+          "receipt_location": 9,
+          "receipt_atom": "p16",
+          "accepted_location": 14,
+          "accepted_atom": "p21",
+          "rejected_location": 15,
+          "rejected_atom": "p22",
+          "outcome": "accept"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "ciphertext_shape",
+          "delivery_label": 17,
+          "decision_label": 22,
+          "message": "<KA,Nonce#2>",
+          "expected": "<KA,Nonce#2>",
+          "match": true,
+          "receipt_location": 16,
+          "receipt_atom": "p23",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept"
+        },
+        {
+          "session": 2,
+          "step": 2,
+          "component": 1,
+          "receiver": "A",
+          "rule": "ciphertext_shape",
+          "delivery_label": 19,
+          "decision_label": 23,
+          "message": "A",
+          "expected": "<KA,Nonce#2>",
+          "match": false,
+          "receipt_location": 12,
+          "receipt_atom": "p19",
+          "accepted_location": 17,
+          "accepted_atom": "p24",
+          "rejected_location": 18,
+          "rejected_atom": "p25",
+          "outcome": "reject"
+        }
+      ],
+      "discrete_audit": {
+        "status": "validated",
+        "scope": "Complete discrete interleaved location/term quotient for the declared untimed model; clock steps projected out. Not a proof for arbitrary TIS joint actions or general attacker.",
+        "states": 118,
+        "edges": 217,
+        "execution_term_projection": {
+          "states": 118,
+          "edges": 217,
+          "sha256": "bd6bf2655faf10450a17001059dfe504e4b5b2c4404fc2b6c381908d7697f144"
+        },
+        "reachable_labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "unreachable_labels": [],
+        "first_label_paths": {
+          "1": [
+            7,
+            1
+          ],
+          "2": [
+            7,
+            1,
+            8,
+            2
+          ],
+          "3": [
+            7,
+            1,
+            8,
+            2,
+            9,
+            3
+          ],
+          "4": [
+            10,
+            4
+          ],
+          "5": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "6": [
+            10,
+            4,
+            11,
+            5,
+            20,
+            12,
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            7,
+            1,
+            8
+          ],
+          "9": [
+            7,
+            1,
+            8,
+            2,
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            10,
+            4,
+            11
+          ],
+          "12": [
+            10,
+            4,
+            11,
+            5,
+            20,
+            12
+          ],
+          "13": [
+            10,
+            4,
+            11,
+            13
+          ],
+          "14": [
+            7,
+            1,
+            8,
+            10,
+            4,
+            11,
+            14
+          ],
+          "15": [
+            7,
+            1,
+            8,
+            10,
+            4,
+            11,
+            14,
+            15
+          ],
+          "16": [
+            10,
+            4,
+            11,
+            16
+          ],
+          "17": [
+            10,
+            4,
+            11,
+            16,
+            17
+          ],
+          "18": [
+            10,
+            4,
+            11,
+            18
+          ],
+          "19": [
+            10,
+            4,
+            11,
+            18,
+            19
+          ],
+          "20": [
+            10,
+            4,
+            11,
+            5,
+            20
+          ],
+          "21": [
+            7,
+            1,
+            8,
+            10,
+            4,
+            11,
+            14,
+            15,
+            21
+          ],
+          "22": [
+            10,
+            4,
+            11,
+            16,
+            17,
+            22
+          ],
+          "23": [
+            10,
+            4,
+            11,
+            18,
+            19,
+            23
+          ],
+          "24": [
+            7,
+            1,
+            8,
+            10,
+            4,
+            11,
+            14,
+            15,
+            21,
+            24
+          ],
+          "25": [
+            7,
+            1,
+            8,
+            10,
+            4,
+            11,
+            14,
+            15,
+            21,
+            24,
+            25
+          ]
+        },
+        "binding_paths_reachable": [
+          {
+            "decision_label": 20,
+            "bound_value": "Nonce#2",
+            "successor_send_reachable": true,
+            "successor_delivery_reachable": true,
+            "completion_reachable": true
+          },
+          {
+            "decision_label": 21,
+            "bound_value": "Nonce#1",
+            "successor_send_reachable": true,
+            "successor_delivery_reachable": true,
+            "completion_reachable": true
+          },
+          {
+            "decision_label": 22,
+            "bound_value": "Nonce#2",
+            "successor_send_reachable": true,
+            "successor_delivery_reachable": true,
+            "completion_reachable": true
+          }
+        ],
+        "matching_relay_completion_paths": {
+          "17": [
+            10,
+            4,
+            11,
+            16,
+            17,
+            22,
+            12,
+            6
+          ]
+        },
+        "receiver_outcomes": [
+          {
+            "delivery_label": 5,
+            "decision_label": 20,
+            "message": "<KA,Nonce#2>",
+            "receipt_reachable": true,
+            "wrong_acceptance_reachable": null,
+            "wrong_rejection_reachable": null,
+            "decision_label_reachable": true,
+            "term_observations_unchanged": true,
+            "own_verdict_recorded_only": false
+          },
+          {
+            "delivery_label": 15,
+            "decision_label": 21,
+            "message": "<KA,Nonce#1>",
+            "receipt_reachable": true,
+            "wrong_acceptance_reachable": true,
+            "wrong_rejection_reachable": false,
+            "decision_label_reachable": true,
+            "term_observations_unchanged": true,
+            "own_verdict_recorded_only": false
+          },
+          {
+            "delivery_label": 17,
+            "decision_label": 22,
+            "message": "<KA,Nonce#2>",
+            "receipt_reachable": true,
+            "wrong_acceptance_reachable": null,
+            "wrong_rejection_reachable": null,
+            "decision_label_reachable": true,
+            "term_observations_unchanged": true,
+            "own_verdict_recorded_only": false
+          },
+          {
+            "delivery_label": 19,
+            "decision_label": 23,
+            "message": "A",
+            "receipt_reachable": true,
+            "wrong_acceptance_reachable": false,
+            "wrong_rejection_reachable": true,
+            "decision_label_reachable": true,
+            "term_observations_unchanged": true,
+            "own_verdict_recorded_only": true
+          }
+        ]
+      }
+    }
+  },
+  "queries": [
+    {
+      "case": "shape",
+      "test": "normal_completion",
+      "formula": "EF(p13)",
+      "bound": 24,
+      "expected": "sat",
+      "status": "sat",
+      "method": "auto",
+      "finite_relation": null,
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 10,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "<KB,Nonce#2|A>",
+                "Nonce#2",
+                "Nonce#2|A"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 10,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 4,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "<KB,Nonce#2|A>",
+                "Nonce#2",
+                "Nonce#2|A"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KB,Nonce#1|A>",
+                "Nonce#1",
+                "Nonce#1|A"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 11,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KB,Nonce#1|A>",
+                "Nonce#1",
+                "Nonce#1|A"
+              ]
+            },
+            {
+              "depth": 14,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 18,
+              "label": 12,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2|A>"
+              ]
+            },
+            {
+              "depth": 24,
+              "label": 9,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1|A>"
+              ]
+            }
+          ],
+          "binding_sends": [
+            {
+              "depth": 18,
+              "label": 12,
+              "owner": "A",
+              "binding": "2:2:binding",
+              "value": "Nonce#2",
+              "message": "<KB,Nonce#2|A>"
+            }
+          ],
+          "final_decision_memory": {
+            "A": {
+              "2:2": "accept",
+              "2:2:binding": "Nonce#2"
+            },
+            "B": {},
+            "I": {}
+          },
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "<KB,Nonce#2|A>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#1|A",
+              "Nonce#2",
+              "Nonce#2|A"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "<KB,Nonce#2|A>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#1|A",
+              "Nonce#2",
+              "Nonce#2|A"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "<KB,Nonce#2|A>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#2>",
+              "receipt_depth": 12,
+              "decision_depth": 16,
+              "decision": "accept",
+              "matches_expected": true,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p13",
+        "steps": 24,
+        "total_elapsed": "3/2",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 10,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 4,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 7,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 5,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 13,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 8,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 20,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 13,
+            "target": 4,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Receiver accepted matching nonce"
+          },
+          {
+            "depth": 18,
+            "elapsed": "9/8",
+            "label": 12,
+            "session": 2,
+            "step": 3,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 4,
+            "target": 5,
+            "message": "<KB,Nonce#2|A>"
+          },
+          {
+            "depth": 20,
+            "elapsed": "5/4",
+            "label": 6,
+            "session": 2,
+            "step": 3,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 5,
+            "target": 6,
+            "message": "<KB,Nonce#2|A>"
+          },
+          {
+            "depth": 22,
+            "elapsed": "11/8",
+            "label": 2,
+            "session": 1,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 4,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 24,
+            "elapsed": "3/2",
+            "label": 9,
+            "session": 1,
+            "step": 3,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 4,
+            "target": 5,
+            "message": "<KB,Nonce#1|A>"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              20
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 17,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 18,
+            "kind": "action",
+            "labels": [
+              12
+            ],
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 19,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 20,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 21,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "11/8"
+          },
+          {
+            "depth": 22,
+            "kind": "action",
+            "labels": [
+              2
+            ],
+            "elapsed": "11/8"
+          },
+          {
+            "depth": 23,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/2"
+          },
+          {
+            "depth": 24,
+            "kind": "action",
+            "labels": [
+              9
+            ],
+            "elapsed": "3/2"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 10,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 4,
+            "3": 0,
+            "4": 4,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 6,
+            "4": 2,
+            "5": 9
+          },
+          "actions": {
+            "1": 7,
+            "2": 0,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 6,
+            "4": 2,
+            "5": 9
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 1,
+            "2": 3,
+            "3": 6,
+            "4": 2,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 0,
+            "4": 11,
+            "5": 11
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 1,
+            "2": 3,
+            "3": 6,
+            "4": 2,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 2,
+            "2": 13,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 5,
+            "3": 5,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 2,
+            "2": 13,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 13,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 8,
+            "2": 0,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 13,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 4,
+            "3": 13,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 20,
+            "3": 20,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 17,
+          "locations": {
+            "1": 3,
+            "2": 4,
+            "3": 13,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 18,
+          "locations": {
+            "1": 3,
+            "2": 5,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 0,
+            "2": 12,
+            "3": 12,
+            "4": 0,
+            "5": 12
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 19,
+          "locations": {
+            "1": 3,
+            "2": 5,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 20,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 0,
+            "2": 6,
+            "3": 0,
+            "4": 6,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 21,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 22,
+          "locations": {
+            "1": 4,
+            "2": 6,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 2,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 23,
+          "locations": {
+            "1": 4,
+            "2": 6,
+            "3": 13,
+            "4": 3,
+            "5": 60
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 24,
+          "locations": {
+            "1": 5,
+            "2": 6,
+            "3": 13,
+            "4": 3,
+            "5": 63
+          },
+          "actions": {
+            "1": 9,
+            "2": 0,
+            "3": 9,
+            "4": 0,
+            "5": 9
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "smt_sha256": "4e676ee574edfc89aa3cf85fc33cf2791663ab9d45368ef5e9af7181c80799bc"
+    },
+    {
+      "case": "shape",
+      "test": "wrong_acceptance",
+      "formula": "EF(p21)",
+      "bound": 24,
+      "expected": "sat",
+      "status": "sat",
+      "method": "auto",
+      "finite_relation": null,
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 10,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "<KB,Nonce#2|A>",
+                "Nonce#2",
+                "Nonce#2|A"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 10,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 4,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "<KB,Nonce#2|A>",
+                "Nonce#2",
+                "Nonce#2|A"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KB,Nonce#1|A>",
+                "Nonce#1",
+                "Nonce#1|A"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 11,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "<KB,Nonce#1|A>",
+                "Nonce#1",
+                "Nonce#1|A"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 22,
+              "label": 9,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1|A>"
+              ]
+            }
+          ],
+          "binding_sends": [],
+          "final_decision_memory": {
+            "A": {
+              "2:2": "accept",
+              "2:2:binding": "Nonce#1"
+            },
+            "B": {},
+            "I": {}
+          },
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "<KB,Nonce#2|A>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#1|A",
+              "Nonce#2",
+              "Nonce#2|A"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "<KB,Nonce#2|A>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#1|A",
+              "Nonce#2",
+              "Nonce#2|A"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#1|A>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 16,
+              "decision_depth": 18,
+              "decision": "accept",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p21",
+        "steps": 24,
+        "total_elapsed": "3/2",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 10,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 4,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 7,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 8,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 14,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 8,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 15,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 8,
+            "target": 9,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 18,
+            "elapsed": "9/8",
+            "label": 21,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 9,
+            "target": 14,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver accepted wrong ground term (terminal)"
+          },
+          {
+            "depth": 20,
+            "elapsed": "5/4",
+            "label": 2,
+            "session": 1,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 4,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 22,
+            "elapsed": "11/8",
+            "label": 9,
+            "session": 1,
+            "step": 3,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 4,
+            "target": 5,
+            "message": "<KB,Nonce#1|A>"
+          },
+          {
+            "depth": 24,
+            "elapsed": "3/2",
+            "label": 3,
+            "session": 1,
+            "step": 3,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 5,
+            "target": 6,
+            "message": "<KB,Nonce#1|A>"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              14
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              15
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 17,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 18,
+            "kind": "action",
+            "labels": [
+              21
+            ],
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 19,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 20,
+            "kind": "action",
+            "labels": [
+              2
+            ],
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 21,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "11/8"
+          },
+          {
+            "depth": 22,
+            "kind": "action",
+            "labels": [
+              9
+            ],
+            "elapsed": "11/8"
+          },
+          {
+            "depth": 23,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/2"
+          },
+          {
+            "depth": 24,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "3/2"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 10,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 4,
+            "3": 0,
+            "4": 4,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 4
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 6,
+            "4": 2,
+            "5": 9
+          },
+          "actions": {
+            "1": 7,
+            "2": 0,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 6,
+            "4": 2,
+            "5": 9
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 1,
+            "2": 3,
+            "3": 6,
+            "4": 2,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 0,
+            "4": 11,
+            "5": 11
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 1,
+            "2": 3,
+            "3": 6,
+            "4": 2,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 29
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 8,
+            "2": 0,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 8,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 14,
+            "3": 0,
+            "4": 0,
+            "5": 14
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 8,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 9,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 15,
+            "3": 15,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 17,
+          "locations": {
+            "1": 3,
+            "2": 9,
+            "3": 6,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 18,
+          "locations": {
+            "1": 3,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 21,
+            "3": 21,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 19,
+          "locations": {
+            "1": 3,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 20,
+          "locations": {
+            "1": 4,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 2,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 21,
+          "locations": {
+            "1": 4,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 45
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 22,
+          "locations": {
+            "1": 5,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 57
+          },
+          "actions": {
+            "1": 9,
+            "2": 0,
+            "3": 9,
+            "4": 0,
+            "5": 9
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 23,
+          "locations": {
+            "1": 5,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 57
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 24,
+          "locations": {
+            "1": 6,
+            "2": 14,
+            "3": 14,
+            "4": 3,
+            "5": 57
+          },
+          "actions": {
+            "1": 3,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "smt_sha256": "d0c39a7ce3d984f0f87dbee66542e55d7aa2eda1fc27c1efa8aed592d5d91420"
+    },
+    {
+      "case": "shape",
+      "test": "old_response_raw_receipt",
+      "formula": "EF(p16)",
+      "bound": 24,
+      "expected": "sat",
+      "status": "unsat",
+      "method": "auto",
+      "finite_relation": null,
+      "witness_audit": null,
+      "root_witness": null,
+      "smt_sha256": "c9c9df38e99d30067051602071b6cab85498ed8164859c9099e924139d535e84"
+    }
+  ]
+}

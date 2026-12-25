@@ -1,0 +1,46 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  # Standard library only: the oldest and the newest supported Python.
+  smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: make test
+      - name: Numbers quoted in the paper (without the slow re-evaluation)
+        run: make paper-numbers ARGS=--quick
+
+  # Builds the C++ engines from source and runs the complete suite against them.
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # tests/test_formula_builder_parser.py runs the browser formula parser under Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install native dependencies
+        run: bash scripts/install-deps.sh
+      - name: Build native engines
+        run: make native
+      - name: Complete suite
+        run: make test-all
+      - name: Opt-in comparisons with the C++ engines
+        working-directory: tool
+        env:
+          TIMESEC_NATIVE_TESTS: '1'
+        run: |
+          for suite in test_kp_compositional_nta.py test_kp_factored_observers.py test_kp_native_point.py test_kp_nested_native.py test_kp_nta_bridge.py test_kp_release_audit.py; do
+            python3 -m unittest discover -s tests -p "$suite"
+          done

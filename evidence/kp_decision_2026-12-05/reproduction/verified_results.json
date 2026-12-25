@@ -1,0 +1,4084 @@
+{
+  "status": "validated",
+  "scope": "SSTIIS, roots at exact k, modal alternatives at depths 0..k; finite enumerated quotient plus independent relation check. Discrete execution projection check ignores only trivial nonnegative clock constraints. No unbounded authentication claim.",
+  "models": {
+    "terms_only": {
+      "projection": {
+        "states": 12,
+        "edges": 12,
+        "sha256": "bdaf43ed794a3b5c6564377569d4317d9697684b2fefe8866c75c2763bcaaab6"
+      },
+      "global_states": 12,
+      "global_edges": 12,
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 3,
+        "active_environment_edges_checked": 5,
+        "receiver_decisions_checked": 3,
+        "local_gate_updates_checked": 38,
+        "disabled_prestate_cases": 3,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "component_counts": {
+        "A": 2,
+        "B": 2,
+        "I": 4
+      },
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "observation": null,
+      "completion": {
+        "1": "p4"
+      }
+    },
+    "own_decisions": {
+      "projection": {
+        "states": 12,
+        "edges": 12,
+        "sha256": "bdaf43ed794a3b5c6564377569d4317d9697684b2fefe8866c75c2763bcaaab6"
+      },
+      "global_states": 12,
+      "global_edges": 12,
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 3,
+        "active_environment_edges_checked": 5,
+        "receiver_decisions_checked": 3,
+        "local_gate_updates_checked": 66,
+        "disabled_prestate_cases": 15,
+        "local_decision_valuations_checked": 12,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "component_counts": {
+        "A": 6,
+        "B": 2,
+        "I": 4
+      },
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "observation": {
+        "enabled": true,
+        "scope": "Per receiver and checked local session:step, initially none, then accept or reject. No candidate identity or global match flag is added by the verdict."
+      },
+      "completion": {
+        "1": "p4"
+      }
+    },
+    "replay_ambiguity": {
+      "projection": {
+        "states": 66,
+        "edges": 117,
+        "sha256": "71892c3df31f8ab837659d5a9452c86abd0262a9d32cdaae3efc0e74f728649d"
+      },
+      "global_states": 66,
+      "global_edges": 117,
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "receiver_decisions_checked": 4,
+        "local_gate_updates_checked": 276,
+        "disabled_prestate_cases": 52,
+        "local_decision_valuations_checked": 24,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "component_counts": {
+        "A": 12,
+        "B": 4,
+        "I": 16
+      },
+      "model_sha256": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+      "observation": {
+        "enabled": true,
+        "scope": "Per receiver and checked local session:step, initially none, then accept or reject. No candidate identity or global match flag is added by the verdict."
+      },
+      "completion": {
+        "1": "p4",
+        "2": "p9"
+      }
+    }
+  },
+  "queries": [
+    {
+      "case": "terms_only",
+      "test": "completion",
+      "formula": "EF(p4)",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "auto",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "a65e5cf20334d95ece0bb254f375d205f87ecc0bfc744983f620de11af415c4f",
+      "finite_relation": null,
+      "per_depth": null,
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 4,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 1,
+              "step": 2,
+              "receiver": "A",
+              "rule": "session_nonce",
+              "expected": "<KA,Nonce#1>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 8,
+              "decision_depth": 10,
+              "decision": "accept",
+              "matches_expected": true,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p4",
+        "steps": 10,
+        "total_elapsed": "5/4",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/4",
+            "label": 4,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1",
+            "label": 2,
+            "session": 1,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 9,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/4",
+            "label": 10,
+            "session": 1,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 9,
+            "target": 4,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver accepted matching nonce"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              2
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "5/4"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 4,
+            "2": 0,
+            "3": 4,
+            "4": 4
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 2,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 4,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 10,
+            "2": 10,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "terms_only",
+      "test": "A_unknown",
+      "formula": "EF(p4 & ~K[A](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "ba8a7208859335c3a5f4232508809c043c2d1c2a1a818b64c9223efb78c1e8a2",
+          "1": "2f7e66f965ce4036c746d5730f2a02533104cd131ab217c43aa1edae9ec1dc94",
+          "2": "3306876e81294ad7d0ee25a8502e816a4876f9e6955173174b980f04053cc12e",
+          "3": "ac9d994094feedc7f4a2a1332123eb1871f1693578f6af9a42afb1ca51a90ab6",
+          "4": "cef178950b7fc206433238107824ce0004091c7ff7fd1470b676b2e3b5c36618",
+          "5": "d6ae77d45e697ceec4730db27b6114752e8a1af700dc2723a03e4e632148a491",
+          "6": "d5f3cd12ed147c3bbbe798d704e064db3cb858765b5778338d06d74d78802885",
+          "7": "45e863caaf03a82697ac9440dafe571ec56cfb5ae56d1dee1a8214cfb8a7e72a",
+          "8": "3a5dcd8dbe6bd30d01d47fa72c34e225e0ee8d8692ef2c4b8d6956fb5b31df83",
+          "9": "02b345f8724c3e85430346852a17a4d74b30a649cf7e2c45758ecd448c0db1c9",
+          "10": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": 2,
+        "falsifying_world_index": 1,
+        "witness_path": [
+          2,
+          1
+        ],
+        "witness_agent_links": [
+          "A"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A"
+        ],
+        "operator": "KA",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "terms_only",
+      "test": "B_unknown",
+      "formula": "EF(p4 & ~K[B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": 1,
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 2,
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "ba8a7208859335c3a5f4232508809c043c2d1c2a1a818b64c9223efb78c1e8a2",
+          "1": "2f7e66f965ce4036c746d5730f2a02533104cd131ab217c43aa1edae9ec1dc94",
+          "2": "3306876e81294ad7d0ee25a8502e816a4876f9e6955173174b980f04053cc12e",
+          "3": "ac9d994094feedc7f4a2a1332123eb1871f1693578f6af9a42afb1ca51a90ab6",
+          "4": "cef178950b7fc206433238107824ce0004091c7ff7fd1470b676b2e3b5c36618",
+          "5": "d6ae77d45e697ceec4730db27b6114752e8a1af700dc2723a03e4e632148a491",
+          "6": "d5f3cd12ed147c3bbbe798d704e064db3cb858765b5778338d06d74d78802885",
+          "7": "45e863caaf03a82697ac9440dafe571ec56cfb5ae56d1dee1a8214cfb8a7e72a",
+          "8": "3a5dcd8dbe6bd30d01d47fa72c34e225e0ee8d8692ef2c4b8d6956fb5b31df83",
+          "9": "02b345f8724c3e85430346852a17a4d74b30a649cf7e2c45758ecd448c0db1c9",
+          "10": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": 2,
+        "falsifying_world_index": 1,
+        "witness_path": [
+          2,
+          1
+        ],
+        "witness_agent_links": [
+          "B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "B"
+        ],
+        "operator": "KB",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "terms_only",
+      "test": "distributed_unknown",
+      "formula": "EF(p4 & ~D[A,B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "1",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "ba8a7208859335c3a5f4232508809c043c2d1c2a1a818b64c9223efb78c1e8a2",
+          "1": "2f7e66f965ce4036c746d5730f2a02533104cd131ab217c43aa1edae9ec1dc94",
+          "2": "3306876e81294ad7d0ee25a8502e816a4876f9e6955173174b980f04053cc12e",
+          "3": "ac9d994094feedc7f4a2a1332123eb1871f1693578f6af9a42afb1ca51a90ab6",
+          "4": "cef178950b7fc206433238107824ce0004091c7ff7fd1470b676b2e3b5c36618",
+          "5": "d6ae77d45e697ceec4730db27b6114752e8a1af700dc2723a03e4e632148a491",
+          "6": "d5f3cd12ed147c3bbbe798d704e064db3cb858765b5778338d06d74d78802885",
+          "7": "45e863caaf03a82697ac9440dafe571ec56cfb5ae56d1dee1a8214cfb8a7e72a",
+          "8": "3a5dcd8dbe6bd30d01d47fa72c34e225e0ee8d8692ef2c4b8d6956fb5b31df83",
+          "9": "02b345f8724c3e85430346852a17a4d74b30a649cf7e2c45758ecd448c0db1c9",
+          "10": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367"
+        },
+        "closure_result": "intersection",
+        "root_index": 3,
+        "falsifying_world_index": 2,
+        "witness_path": [
+          3,
+          2
+        ],
+        "witness_agent_links": [
+          "A&B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "D",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "terms_only",
+      "test": "everyone_unknown",
+      "formula": "EF(p4 & ~E[A,B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "1",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "ba8a7208859335c3a5f4232508809c043c2d1c2a1a818b64c9223efb78c1e8a2",
+          "1": "2f7e66f965ce4036c746d5730f2a02533104cd131ab217c43aa1edae9ec1dc94",
+          "2": "3306876e81294ad7d0ee25a8502e816a4876f9e6955173174b980f04053cc12e",
+          "3": "ac9d994094feedc7f4a2a1332123eb1871f1693578f6af9a42afb1ca51a90ab6",
+          "4": "cef178950b7fc206433238107824ce0004091c7ff7fd1470b676b2e3b5c36618",
+          "5": "d6ae77d45e697ceec4730db27b6114752e8a1af700dc2723a03e4e632148a491",
+          "6": "d5f3cd12ed147c3bbbe798d704e064db3cb858765b5778338d06d74d78802885",
+          "7": "45e863caaf03a82697ac9440dafe571ec56cfb5ae56d1dee1a8214cfb8a7e72a",
+          "8": "3a5dcd8dbe6bd30d01d47fa72c34e225e0ee8d8692ef2c4b8d6956fb5b31df83",
+          "9": "02b345f8724c3e85430346852a17a4d74b30a649cf7e2c45758ecd448c0db1c9",
+          "10": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367"
+        },
+        "closure_result": "union",
+        "root_index": 3,
+        "falsifying_world_index": 1,
+        "witness_path": [
+          3,
+          1
+        ],
+        "witness_agent_links": [
+          "A"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "E",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "terms_only",
+      "test": "common_unknown",
+      "formula": "EF(p4 & ~C[A,B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "bbb9a4ba2128441ee47204654bb3320c2c284bb564c399253e23d455835b49b0",
+      "smt_sha256": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "1",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "ba8a7208859335c3a5f4232508809c043c2d1c2a1a818b64c9223efb78c1e8a2",
+          "1": "2f7e66f965ce4036c746d5730f2a02533104cd131ab217c43aa1edae9ec1dc94",
+          "2": "3306876e81294ad7d0ee25a8502e816a4876f9e6955173174b980f04053cc12e",
+          "3": "ac9d994094feedc7f4a2a1332123eb1871f1693578f6af9a42afb1ca51a90ab6",
+          "4": "cef178950b7fc206433238107824ce0004091c7ff7fd1470b676b2e3b5c36618",
+          "5": "d6ae77d45e697ceec4730db27b6114752e8a1af700dc2723a03e4e632148a491",
+          "6": "d5f3cd12ed147c3bbbe798d704e064db3cb858765b5778338d06d74d78802885",
+          "7": "45e863caaf03a82697ac9440dafe571ec56cfb5ae56d1dee1a8214cfb8a7e72a",
+          "8": "3a5dcd8dbe6bd30d01d47fa72c34e225e0ee8d8692ef2c4b8d6956fb5b31df83",
+          "9": "02b345f8724c3e85430346852a17a4d74b30a649cf7e2c45758ecd448c0db1c9",
+          "10": "9b037f1144f04efe69110b45ff9a0b2f8fd88f9392c8cf2a4a8a5cfe8aa72367"
+        },
+        "closure_result": "reflexive-transitive-union",
+        "root_index": 3,
+        "falsifying_world_index": 0,
+        "witness_path": [
+          3,
+          1,
+          0
+        ],
+        "witness_agent_links": [
+          "A",
+          "B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "C",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "own_decisions",
+      "test": "completion",
+      "formula": "EF(p4)",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "auto",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "7f27449d28809679ed307b58d2907383148021a7e2fb90d8740bc11a979b1cdc",
+      "finite_relation": null,
+      "per_depth": null,
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 3,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 4,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_decision_memory": {
+            "A": {
+              "1:2": "accept"
+            },
+            "B": {},
+            "I": {}
+          },
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KB,Nonce#1>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 1,
+              "step": 2,
+              "receiver": "A",
+              "rule": "session_nonce",
+              "expected": "<KA,Nonce#1>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 8,
+              "decision_depth": 10,
+              "decision": "accept",
+              "matches_expected": true,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p4",
+        "steps": 10,
+        "total_elapsed": "5/4",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/4",
+            "label": 4,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1",
+            "label": 2,
+            "session": 1,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 9,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/4",
+            "label": 10,
+            "session": 1,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 9,
+            "target": 4,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver accepted matching nonce"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "1"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              2
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/4",
+            "elapsed": "5/4"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "5/4"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 3,
+            "2": 3,
+            "3": 0,
+            "4": 3
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 4,
+            "2": 0,
+            "3": 4,
+            "4": 4
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 3,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 2,
+            "2": 2,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 9,
+            "2": 1,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "(/ 1.0 4.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 4,
+            "2": 4,
+            "3": 1,
+            "4": 3
+          },
+          "actions": {
+            "1": 10,
+            "2": 10,
+            "3": 0,
+            "4": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "own_decisions",
+      "test": "A_unknown",
+      "formula": "EF(p4 & ~K[A](p4))",
+      "bound": 10,
+      "expected": "unsat",
+      "status": "unsat",
+      "method": "finite",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 2,
+            "A": "4",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "6ddc01df821fb9b6a12d87115bcee0fae2a627f5e9a156a0d860b28ba14a529f",
+          "1": "36221518abba89275ab3be6665a38f3390bf4ee1ef1752a6b9c190555387e3c6",
+          "2": "409ebbffb44e8bd0cccdda05c3342189213b1034bf19c3e83a74ca49ef209b87",
+          "3": "790162f82884f5e30733e9d6237c4ac55d2abe060b81c8e1687c5bf0b733c0bc",
+          "4": "fbab220ea153ebdc6cd7866658f9de7c27c7c7b9b0536c24a3f9123ba5ec6903",
+          "5": "a77890be2ae6267f5e642cda80aa1b6c2792dc20a830fccececc3fcad45ac23e",
+          "6": "c34831fdb429888538386237a6c554c9b4c767984ce4b79c7ceb1ce94a802dad",
+          "7": "f0f03f2391392cff3b27dce2c7d4b1a2955842e197c1a151719e220f6f645c18",
+          "8": "669b09666601682262a1458d9d70b6c0d3c55010e25fe1d8469ccf56be3ffc3c",
+          "9": "42bc8ea9b9667fc1cf359f87522a36fa682edf315cf2b12233670b8a2301f448",
+          "10": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": -1,
+        "falsifying_world_index": -1,
+        "witness_path": [],
+        "witness_agent_links": [],
+        "truth_values": [
+          false,
+          false,
+          true
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A"
+        ],
+        "operator": "KA",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "own_decisions",
+      "test": "B_unknown",
+      "formula": "EF(p4 & ~K[B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "id": 1,
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 2,
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "6ddc01df821fb9b6a12d87115bcee0fae2a627f5e9a156a0d860b28ba14a529f",
+          "1": "36221518abba89275ab3be6665a38f3390bf4ee1ef1752a6b9c190555387e3c6",
+          "2": "409ebbffb44e8bd0cccdda05c3342189213b1034bf19c3e83a74ca49ef209b87",
+          "3": "790162f82884f5e30733e9d6237c4ac55d2abe060b81c8e1687c5bf0b733c0bc",
+          "4": "fbab220ea153ebdc6cd7866658f9de7c27c7c7b9b0536c24a3f9123ba5ec6903",
+          "5": "a77890be2ae6267f5e642cda80aa1b6c2792dc20a830fccececc3fcad45ac23e",
+          "6": "c34831fdb429888538386237a6c554c9b4c767984ce4b79c7ceb1ce94a802dad",
+          "7": "f0f03f2391392cff3b27dce2c7d4b1a2955842e197c1a151719e220f6f645c18",
+          "8": "669b09666601682262a1458d9d70b6c0d3c55010e25fe1d8469ccf56be3ffc3c",
+          "9": "42bc8ea9b9667fc1cf359f87522a36fa682edf315cf2b12233670b8a2301f448",
+          "10": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": 2,
+        "falsifying_world_index": 1,
+        "witness_path": [
+          2,
+          1
+        ],
+        "witness_agent_links": [
+          "B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "B"
+        ],
+        "operator": "KB",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "own_decisions",
+      "test": "distributed_unknown",
+      "formula": "EF(p4 & ~D[A,B](p4))",
+      "bound": 10,
+      "expected": "unsat",
+      "status": "unsat",
+      "method": "finite",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "4",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "6ddc01df821fb9b6a12d87115bcee0fae2a627f5e9a156a0d860b28ba14a529f",
+          "1": "36221518abba89275ab3be6665a38f3390bf4ee1ef1752a6b9c190555387e3c6",
+          "2": "409ebbffb44e8bd0cccdda05c3342189213b1034bf19c3e83a74ca49ef209b87",
+          "3": "790162f82884f5e30733e9d6237c4ac55d2abe060b81c8e1687c5bf0b733c0bc",
+          "4": "fbab220ea153ebdc6cd7866658f9de7c27c7c7b9b0536c24a3f9123ba5ec6903",
+          "5": "a77890be2ae6267f5e642cda80aa1b6c2792dc20a830fccececc3fcad45ac23e",
+          "6": "c34831fdb429888538386237a6c554c9b4c767984ce4b79c7ceb1ce94a802dad",
+          "7": "f0f03f2391392cff3b27dce2c7d4b1a2955842e197c1a151719e220f6f645c18",
+          "8": "669b09666601682262a1458d9d70b6c0d3c55010e25fe1d8469ccf56be3ffc3c",
+          "9": "42bc8ea9b9667fc1cf359f87522a36fa682edf315cf2b12233670b8a2301f448",
+          "10": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3"
+        },
+        "closure_result": "intersection",
+        "root_index": -1,
+        "falsifying_world_index": -1,
+        "witness_path": [],
+        "witness_agent_links": [],
+        "truth_values": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "D",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "own_decisions",
+      "test": "everyone_unknown",
+      "formula": "EF(p4 & ~E[A,B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "4",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "6ddc01df821fb9b6a12d87115bcee0fae2a627f5e9a156a0d860b28ba14a529f",
+          "1": "36221518abba89275ab3be6665a38f3390bf4ee1ef1752a6b9c190555387e3c6",
+          "2": "409ebbffb44e8bd0cccdda05c3342189213b1034bf19c3e83a74ca49ef209b87",
+          "3": "790162f82884f5e30733e9d6237c4ac55d2abe060b81c8e1687c5bf0b733c0bc",
+          "4": "fbab220ea153ebdc6cd7866658f9de7c27c7c7b9b0536c24a3f9123ba5ec6903",
+          "5": "a77890be2ae6267f5e642cda80aa1b6c2792dc20a830fccececc3fcad45ac23e",
+          "6": "c34831fdb429888538386237a6c554c9b4c767984ce4b79c7ceb1ce94a802dad",
+          "7": "f0f03f2391392cff3b27dce2c7d4b1a2955842e197c1a151719e220f6f645c18",
+          "8": "669b09666601682262a1458d9d70b6c0d3c55010e25fe1d8469ccf56be3ffc3c",
+          "9": "42bc8ea9b9667fc1cf359f87522a36fa682edf315cf2b12233670b8a2301f448",
+          "10": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3"
+        },
+        "closure_result": "union",
+        "root_index": 3,
+        "falsifying_world_index": 2,
+        "witness_path": [
+          3,
+          2
+        ],
+        "witness_agent_links": [
+          "B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "E",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "own_decisions",
+      "test": "common_unknown",
+      "formula": "EF(p4 & ~C[A,B](p4))",
+      "bound": 10,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "f3421db07d195f1bf6acd2e38571c154ab3d846ce441ba40a79d23902501f70b",
+      "smt_sha256": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "1",
+            "B": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "B": "1",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "id": 3,
+            "A": "4",
+            "B": "1",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              10
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 2
+        },
+        "all_smt_sha256": {
+          "0": "6ddc01df821fb9b6a12d87115bcee0fae2a627f5e9a156a0d860b28ba14a529f",
+          "1": "36221518abba89275ab3be6665a38f3390bf4ee1ef1752a6b9c190555387e3c6",
+          "2": "409ebbffb44e8bd0cccdda05c3342189213b1034bf19c3e83a74ca49ef209b87",
+          "3": "790162f82884f5e30733e9d6237c4ac55d2abe060b81c8e1687c5bf0b733c0bc",
+          "4": "fbab220ea153ebdc6cd7866658f9de7c27c7c7b9b0536c24a3f9123ba5ec6903",
+          "5": "a77890be2ae6267f5e642cda80aa1b6c2792dc20a830fccececc3fcad45ac23e",
+          "6": "c34831fdb429888538386237a6c554c9b4c767984ce4b79c7ceb1ce94a802dad",
+          "7": "f0f03f2391392cff3b27dce2c7d4b1a2955842e197c1a151719e220f6f645c18",
+          "8": "669b09666601682262a1458d9d70b6c0d3c55010e25fe1d8469ccf56be3ffc3c",
+          "9": "42bc8ea9b9667fc1cf359f87522a36fa682edf315cf2b12233670b8a2301f448",
+          "10": "963d191a01c55a656c2debb4a82ce0f1c1448e332f04fb4504270df476f8f6a3"
+        },
+        "closure_result": "reflexive-transitive-union",
+        "root_index": 3,
+        "falsifying_world_index": 0,
+        "witness_path": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "witness_agent_links": [
+          "B",
+          "A",
+          "B"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p4",
+        "proposition": "p4",
+        "group": [
+          "A",
+          "B"
+        ],
+        "operator": "C",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 2,
+          "send_labels": 2,
+          "deliver_labels": 2,
+          "participating_execution_automata": 1,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 3,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 4,
+              "deliver_label": 2
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 2
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "replay_ambiguity",
+      "test": "replay_acceptance",
+      "formula": "EF(p17)",
+      "bound": 18,
+      "expected": "sat",
+      "status": "sat",
+      "method": "auto",
+      "model_sha256": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+      "smt_sha256": "5345242dceb4f112bbbd1b6e84c3b37cd4514e5233a05374a184e64eff6ab80f",
+      "finite_relation": null,
+      "per_depth": null,
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 6,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_decision_memory": {
+            "A": {
+              "2:2": "accept"
+            },
+            "B": {},
+            "I": {}
+          },
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 16,
+              "decision_depth": 18,
+              "decision": "accept",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p17",
+        "steps": 18,
+        "total_elapsed": "9/8",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 6,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 10,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 6,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 6,
+            "target": 7,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 18,
+            "elapsed": "9/8",
+            "label": 17,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 7,
+            "target": 12,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver accepted wrong ground term (terminal)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 17,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 18,
+            "kind": "action",
+            "labels": [
+              17
+            ],
+            "elapsed": "9/8"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 5,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 5,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 5,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 5,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 5,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 5,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 5,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 5,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 6
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 11,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 17,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 5,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 18,
+          "locations": {
+            "1": 3,
+            "2": 12,
+            "3": 10,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 17,
+            "3": 17,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "replay_ambiguity",
+      "test": "knows_own_acceptance",
+      "formula": "EF(p17 & K[A](p29))",
+      "bound": 18,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+      "smt_sha256": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "2",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "id": 3,
+            "A": "5",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 4,
+            "A": "8",
+            "p": true,
+            "q": false,
+            "root": false,
+            "depths": [
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "id": 5,
+            "A": "10",
+            "p": true,
+            "q": false,
+            "root": true,
+            "depths": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 6,
+            "A": "9",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              12,
+              13
+            ]
+          },
+          {
+            "id": 7,
+            "A": "11",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 8,
+            "A": "10",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              18
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 3,
+          "8": 3,
+          "9": 3,
+          "10": 3,
+          "11": 3,
+          "12": 4,
+          "13": 4,
+          "14": 3,
+          "15": 3,
+          "16": 3,
+          "17": 3,
+          "18": 4
+        },
+        "all_smt_sha256": {
+          "0": "52af672c0fc7d1d0fa8a0f362f9e6f283fe981b1bcb2a302735d9e67b0ba8a8d",
+          "1": "23cd2f1f1dd27ce78588e08ab965b98b55927f449e1ce2ef91eb7f5f05b218c3",
+          "2": "f3de3c833c62dfb1214a37baccb973240ef82b73b8f1aa4e9855a6b928799115",
+          "3": "3fc10e94f52e7250b50aa436c690a4e401b65b330a7b460926ae0097994a791d",
+          "4": "fb29c694a5b9fb28e1fdf9431e1471cac3e6421049e92e1294075ca2a7fefeca",
+          "5": "72b6d2f4b43ac07edb6243ee928334f89d97c8809700583b968eae6f7330a13f",
+          "6": "979554fdaad575f630e12d5e1994e0803aea3b965ed785977792ccca434e8410",
+          "7": "0b52b5ec908cac56586e4a02d282b2d59acb030f3d6328d657129b33a0487325",
+          "8": "81b5c10ad9edb7597225b4aa9cad81087e15aab9327d319c1cac1fcb7a4b0c26",
+          "9": "e1a418eed0c53e112f7b837b99fd3ec06533cfc08ce6f6476ee0c1677d85f585",
+          "10": "bac355f8ff3dbfecbd71f4376dac8b84bef9d612841dcdcf5647b91b5e6aed28",
+          "11": "4204205420b3f418dbc9a354fe467e7935d7eb0ab39310230724e012915b72a5",
+          "12": "9fe8e0efd2fa824c6635e2f641b6165ca9ae50dd7ffe80d0254d5a6e05efc62a",
+          "13": "14f5a75e11ffb854705ef6858bcb9c791c13767b6bd9db856330cdf30597878d",
+          "14": "37de904af92341ba17dc4e183faa7d2c62b58904b4aa876dabaf5d6c9edd6b6a",
+          "15": "62f6867eb8ad7031c18508212ff5d2dc4ac07eb9141abeef8244e8f55c12fa09",
+          "16": "5683b0a26d2ac2877e31c551705447ea05aca0d5df768a77b08bd14e70f69e13",
+          "17": "e0ca4314874ecf2caa824240c47027364eb1f2f0737dcc654b69522ccabf2308",
+          "18": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": 8,
+        "falsifying_world_index": -1,
+        "witness_path": [],
+        "witness_agent_links": [],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "root_proposition": "p17",
+        "proposition": "p29",
+        "group": [
+          "A"
+        ],
+        "operator": "KA",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 4,
+          "send_labels": 4,
+          "deliver_labels": 4,
+          "participating_execution_automata": 2,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 5,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 6,
+              "deliver_label": 2
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "1",
+              "send_label": 7,
+              "deliver_label": 3
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "2",
+              "send_label": 8,
+              "deliver_label": 4
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3,
+        "12": 4,
+        "13": 4,
+        "14": 3,
+        "15": 3,
+        "16": 3,
+        "17": 3,
+        "18": 4
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "replay_ambiguity",
+      "test": "own_acceptance_unknown",
+      "formula": "EF(p17 & ~K[A](p29))",
+      "bound": 18,
+      "expected": "unsat",
+      "status": "unsat",
+      "method": "finite",
+      "model_sha256": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+      "smt_sha256": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "2",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "id": 3,
+            "A": "5",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 4,
+            "A": "8",
+            "p": true,
+            "q": false,
+            "root": false,
+            "depths": [
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "id": 5,
+            "A": "10",
+            "p": true,
+            "q": false,
+            "root": true,
+            "depths": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 6,
+            "A": "9",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              12,
+              13
+            ]
+          },
+          {
+            "id": 7,
+            "A": "11",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 8,
+            "A": "10",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              18
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 3,
+          "8": 3,
+          "9": 3,
+          "10": 3,
+          "11": 3,
+          "12": 4,
+          "13": 4,
+          "14": 3,
+          "15": 3,
+          "16": 3,
+          "17": 3,
+          "18": 4
+        },
+        "all_smt_sha256": {
+          "0": "52af672c0fc7d1d0fa8a0f362f9e6f283fe981b1bcb2a302735d9e67b0ba8a8d",
+          "1": "23cd2f1f1dd27ce78588e08ab965b98b55927f449e1ce2ef91eb7f5f05b218c3",
+          "2": "f3de3c833c62dfb1214a37baccb973240ef82b73b8f1aa4e9855a6b928799115",
+          "3": "3fc10e94f52e7250b50aa436c690a4e401b65b330a7b460926ae0097994a791d",
+          "4": "fb29c694a5b9fb28e1fdf9431e1471cac3e6421049e92e1294075ca2a7fefeca",
+          "5": "72b6d2f4b43ac07edb6243ee928334f89d97c8809700583b968eae6f7330a13f",
+          "6": "979554fdaad575f630e12d5e1994e0803aea3b965ed785977792ccca434e8410",
+          "7": "0b52b5ec908cac56586e4a02d282b2d59acb030f3d6328d657129b33a0487325",
+          "8": "81b5c10ad9edb7597225b4aa9cad81087e15aab9327d319c1cac1fcb7a4b0c26",
+          "9": "e1a418eed0c53e112f7b837b99fd3ec06533cfc08ce6f6476ee0c1677d85f585",
+          "10": "bac355f8ff3dbfecbd71f4376dac8b84bef9d612841dcdcf5647b91b5e6aed28",
+          "11": "4204205420b3f418dbc9a354fe467e7935d7eb0ab39310230724e012915b72a5",
+          "12": "9fe8e0efd2fa824c6635e2f641b6165ca9ae50dd7ffe80d0254d5a6e05efc62a",
+          "13": "14f5a75e11ffb854705ef6858bcb9c791c13767b6bd9db856330cdf30597878d",
+          "14": "37de904af92341ba17dc4e183faa7d2c62b58904b4aa876dabaf5d6c9edd6b6a",
+          "15": "62f6867eb8ad7031c18508212ff5d2dc4ac07eb9141abeef8244e8f55c12fa09",
+          "16": "5683b0a26d2ac2877e31c551705447ea05aca0d5df768a77b08bd14e70f69e13",
+          "17": "e0ca4314874ecf2caa824240c47027364eb1f2f0737dcc654b69522ccabf2308",
+          "18": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": -1,
+        "falsifying_world_index": -1,
+        "witness_path": [],
+        "witness_agent_links": [],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "root_proposition": "p17",
+        "proposition": "p29",
+        "group": [
+          "A"
+        ],
+        "operator": "KA",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 4,
+          "send_labels": 4,
+          "deliver_labels": 4,
+          "participating_execution_automata": 2,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 5,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 6,
+              "deliver_label": 2
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "1",
+              "send_label": 7,
+              "deliver_label": 3
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "2",
+              "send_label": 8,
+              "deliver_label": 4
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3,
+        "12": 4,
+        "13": 4,
+        "14": 3,
+        "15": 3,
+        "16": 3,
+        "17": 3,
+        "18": 4
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    },
+    {
+      "case": "replay_ambiguity",
+      "test": "wrong_acceptance_unknown",
+      "formula": "EF(p17 & ~K[A](p17))",
+      "bound": 18,
+      "expected": "sat",
+      "status": "sat",
+      "method": "finite",
+      "model_sha256": "b02d2ed936dbe6105ed6a0f2e0283e03f8df1c311295833053a9c5638ffadcba",
+      "smt_sha256": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47",
+      "finite_relation": {
+        "quotient_worlds": [
+          {
+            "id": 0,
+            "A": "0",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": 1,
+            "A": "2",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "id": 2,
+            "A": "1",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "id": 3,
+            "A": "5",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 4,
+            "A": "8",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              10,
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "id": 5,
+            "A": "10",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 6,
+            "A": "9",
+            "p": false,
+            "q": false,
+            "root": false,
+            "depths": [
+              12,
+              13
+            ]
+          },
+          {
+            "id": 7,
+            "A": "11",
+            "p": false,
+            "q": false,
+            "root": true,
+            "depths": [
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "id": 8,
+            "A": "10",
+            "p": true,
+            "q": true,
+            "root": true,
+            "depths": [
+              18
+            ]
+          }
+        ],
+        "reachable_classes_per_depth": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 3,
+          "8": 3,
+          "9": 3,
+          "10": 3,
+          "11": 3,
+          "12": 4,
+          "13": 4,
+          "14": 3,
+          "15": 3,
+          "16": 3,
+          "17": 3,
+          "18": 4
+        },
+        "all_smt_sha256": {
+          "0": "52af672c0fc7d1d0fa8a0f362f9e6f283fe981b1bcb2a302735d9e67b0ba8a8d",
+          "1": "23cd2f1f1dd27ce78588e08ab965b98b55927f449e1ce2ef91eb7f5f05b218c3",
+          "2": "f3de3c833c62dfb1214a37baccb973240ef82b73b8f1aa4e9855a6b928799115",
+          "3": "3fc10e94f52e7250b50aa436c690a4e401b65b330a7b460926ae0097994a791d",
+          "4": "fb29c694a5b9fb28e1fdf9431e1471cac3e6421049e92e1294075ca2a7fefeca",
+          "5": "72b6d2f4b43ac07edb6243ee928334f89d97c8809700583b968eae6f7330a13f",
+          "6": "979554fdaad575f630e12d5e1994e0803aea3b965ed785977792ccca434e8410",
+          "7": "0b52b5ec908cac56586e4a02d282b2d59acb030f3d6328d657129b33a0487325",
+          "8": "81b5c10ad9edb7597225b4aa9cad81087e15aab9327d319c1cac1fcb7a4b0c26",
+          "9": "e1a418eed0c53e112f7b837b99fd3ec06533cfc08ce6f6476ee0c1677d85f585",
+          "10": "bac355f8ff3dbfecbd71f4376dac8b84bef9d612841dcdcf5647b91b5e6aed28",
+          "11": "4204205420b3f418dbc9a354fe467e7935d7eb0ab39310230724e012915b72a5",
+          "12": "9fe8e0efd2fa824c6635e2f641b6165ca9ae50dd7ffe80d0254d5a6e05efc62a",
+          "13": "14f5a75e11ffb854705ef6858bcb9c791c13767b6bd9db856330cdf30597878d",
+          "14": "37de904af92341ba17dc4e183faa7d2c62b58904b4aa876dabaf5d6c9edd6b6a",
+          "15": "62f6867eb8ad7031c18508212ff5d2dc4ac07eb9141abeef8244e8f55c12fa09",
+          "16": "5683b0a26d2ac2877e31c551705447ea05aca0d5df768a77b08bd14e70f69e13",
+          "17": "e0ca4314874ecf2caa824240c47027364eb1f2f0737dcc654b69522ccabf2308",
+          "18": "b1189ab9f329d898fbe34569bf5758a09340853f4c914c46ee25163f8731ba47"
+        },
+        "closure_result": "individual-equivalence",
+        "root_index": 8,
+        "falsifying_world_index": 5,
+        "witness_path": [
+          8,
+          5
+        ],
+        "witness_agent_links": [
+          "A"
+        ],
+        "truth_values": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "root_proposition": "p17",
+        "proposition": "p17",
+        "group": [
+          "A"
+        ],
+        "operator": "KA",
+        "independent_relation_check": "validated",
+        "sstiis_check": {
+          "verified": true,
+          "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+          "phase_pairs": 4,
+          "send_labels": 4,
+          "deliver_labels": 4,
+          "participating_execution_automata": 2,
+          "pairs": [
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "1",
+              "send_label": 5,
+              "deliver_label": 1
+            },
+            {
+              "run": "r1",
+              "session": "1",
+              "step": "2",
+              "send_label": 6,
+              "deliver_label": 2
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "1",
+              "send_label": 7,
+              "deliver_label": 3
+            },
+            {
+              "run": "r2",
+              "session": "2",
+              "step": "2",
+              "send_label": 8,
+              "deliver_label": 4
+            }
+          ]
+        }
+      },
+      "per_depth": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3,
+        "12": 4,
+        "13": 4,
+        "14": 3,
+        "15": 3,
+        "16": 3,
+        "17": 3,
+        "18": 4
+      },
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "SAT means an eligible root at depth k satisfies the selected modal condition; UNSAT means no such root at that depth. All alternative observation classes from depths 0..k were enumerated by SMT. Native C++ evaluates the relation; a separate relation-matrix oracle agrees. This is not a timed execution trace or an unbounded verdict."
+    }
+  ]
+}

@@ -1,0 +1,3819 @@
+{
+  "format": "TimeSec-K guarded source-product NTA v1",
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "model_sha256": "866da1625a47e671fdc529ca2b3212e758ad0f3ff83973d48a2aae199cdd8f25",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "agents": {
+    "A": 1,
+    "B": 2,
+    "I": 3
+  },
+  "clock_names": [],
+  "clock_count": 1,
+  "location_counts": [
+    40,
+    4,
+    4,
+    9
+  ],
+  "max_actions": 8,
+  "native_max_even_cut": 16,
+  "vocabulary": {
+    "0": "Intruder derives Nonce#1",
+    "1": "All sessions completed normally"
+  },
+  "events": {
+    "1": {
+      "from": 0,
+      "to": 1,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "2": {
+      "from": 0,
+      "to": 2,
+      "event": [
+        2,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    "3": {
+      "from": 1,
+      "to": 3,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "4": {
+      "from": 1,
+      "to": 4,
+      "event": [
+        2,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    "5": {
+      "from": 2,
+      "to": 4,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "6": {
+      "from": 2,
+      "to": 5,
+      "event": [
+        2,
+        1,
+        "drop",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "7": {
+      "from": 2,
+      "to": 6,
+      "event": [
+        2,
+        1,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "8": {
+      "from": 2,
+      "to": 7,
+      "event": [
+        2,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "9": {
+      "from": 3,
+      "to": 8,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "10": {
+      "from": 3,
+      "to": 9,
+      "event": [
+        2,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    "11": {
+      "from": 4,
+      "to": 9,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "12": {
+      "from": 4,
+      "to": 10,
+      "event": [
+        2,
+        1,
+        "drop",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "13": {
+      "from": 4,
+      "to": 11,
+      "event": [
+        2,
+        1,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "14": {
+      "from": 4,
+      "to": 12,
+      "event": [
+        2,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "15": {
+      "from": 5,
+      "to": 10,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "16": {
+      "from": 6,
+      "to": 11,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "17": {
+      "from": 6,
+      "to": 13,
+      "event": [
+        2,
+        1,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "18": {
+      "from": 7,
+      "to": 12,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "19": {
+      "from": 7,
+      "to": 14,
+      "event": [
+        2,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "20": {
+      "from": 8,
+      "to": 15,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "21": {
+      "from": 8,
+      "to": 16,
+      "event": [
+        2,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    "22": {
+      "from": 9,
+      "to": 16,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "23": {
+      "from": 9,
+      "to": 17,
+      "event": [
+        2,
+        1,
+        "drop",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "24": {
+      "from": 9,
+      "to": 18,
+      "event": [
+        2,
+        1,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "25": {
+      "from": 9,
+      "to": 19,
+      "event": [
+        2,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "26": {
+      "from": 10,
+      "to": 17,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "27": {
+      "from": 11,
+      "to": 18,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "28": {
+      "from": 11,
+      "to": 20,
+      "event": [
+        2,
+        1,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "29": {
+      "from": 12,
+      "to": 19,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "30": {
+      "from": 12,
+      "to": 21,
+      "event": [
+        2,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "31": {
+      "from": 13,
+      "to": 20,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "32": {
+      "from": 14,
+      "to": 21,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "33": {
+      "from": 14,
+      "to": 22,
+      "event": [
+        2,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "34": {
+      "from": 15,
+      "to": 23,
+      "event": [
+        2,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#2"
+      ]
+    },
+    "35": {
+      "from": 16,
+      "to": 23,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "36": {
+      "from": 16,
+      "to": 24,
+      "event": [
+        2,
+        1,
+        "drop",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "37": {
+      "from": 16,
+      "to": 25,
+      "event": [
+        2,
+        1,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "38": {
+      "from": 16,
+      "to": 26,
+      "event": [
+        2,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "39": {
+      "from": 17,
+      "to": 24,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "40": {
+      "from": 18,
+      "to": 25,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "41": {
+      "from": 18,
+      "to": 27,
+      "event": [
+        2,
+        1,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "42": {
+      "from": 19,
+      "to": 26,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "43": {
+      "from": 19,
+      "to": 28,
+      "event": [
+        2,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "44": {
+      "from": 20,
+      "to": 27,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "45": {
+      "from": 21,
+      "to": 28,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "46": {
+      "from": 21,
+      "to": 29,
+      "event": [
+        2,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "47": {
+      "from": 22,
+      "to": 29,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "Nonce#1"
+      ]
+    },
+    "48": {
+      "from": 23,
+      "to": 30,
+      "event": [
+        2,
+        1,
+        "drop",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "49": {
+      "from": 23,
+      "to": 31,
+      "event": [
+        2,
+        1,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "50": {
+      "from": 23,
+      "to": 32,
+      "event": [
+        2,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "51": {
+      "from": 24,
+      "to": 30,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "52": {
+      "from": 25,
+      "to": 31,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "53": {
+      "from": 25,
+      "to": 33,
+      "event": [
+        2,
+        1,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "54": {
+      "from": 26,
+      "to": 32,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "55": {
+      "from": 26,
+      "to": 34,
+      "event": [
+        2,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "56": {
+      "from": 27,
+      "to": 33,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "57": {
+      "from": 28,
+      "to": 34,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "58": {
+      "from": 28,
+      "to": 35,
+      "event": [
+        2,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "59": {
+      "from": 29,
+      "to": 35,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "60": {
+      "from": 31,
+      "to": 36,
+      "event": [
+        2,
+        1,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "61": {
+      "from": 32,
+      "to": 37,
+      "event": [
+        2,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "62": {
+      "from": 33,
+      "to": 36,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "63": {
+      "from": 34,
+      "to": 37,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "64": {
+      "from": 34,
+      "to": 38,
+      "event": [
+        2,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "65": {
+      "from": 35,
+      "to": 38,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "66": {
+      "from": 37,
+      "to": 39,
+      "event": [
+        2,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "67": {
+      "from": 38,
+      "to": 39,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    }
+  },
+  "worlds": [
+    {
+      "location": 0,
+      "tuple": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 1,
+      "tuple": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 2,
+      "tuple": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 3,
+      "tuple": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 4,
+      "tuple": [
+        4,
+        3,
+        0,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 5,
+      "tuple": [
+        5,
+        2,
+        0,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          -1,
+          "drop"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 6,
+      "tuple": [
+        6,
+        2,
+        0,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "transit",
+          1,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 7,
+      "tuple": [
+        7,
+        2,
+        2,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 8,
+      "tuple": [
+        8,
+        1,
+        1,
+        4
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 9,
+      "tuple": [
+        9,
+        3,
+        1,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 10,
+      "tuple": [
+        10,
+        3,
+        0,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          -1,
+          "drop"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 11,
+      "tuple": [
+        11,
+        3,
+        0,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "transit",
+          1,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 12,
+      "tuple": [
+        12,
+        3,
+        2,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 13,
+      "tuple": [
+        13,
+        2,
+        0,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          0,
+          "deliver"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 14,
+      "tuple": [
+        14,
+        2,
+        2,
+        5
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 15,
+      "tuple": [
+        15,
+        1,
+        1,
+        4
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 16,
+      "tuple": [
+        16,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 17,
+      "tuple": [
+        17,
+        3,
+        1,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          -1,
+          "drop"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 18,
+      "tuple": [
+        18,
+        3,
+        1,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "transit",
+          1,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 19,
+      "tuple": [
+        19,
+        3,
+        3,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 20,
+      "tuple": [
+        20,
+        3,
+        0,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          0,
+          "deliver"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 21,
+      "tuple": [
+        21,
+        3,
+        2,
+        7
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 22,
+      "tuple": [
+        22,
+        2,
+        2,
+        5
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 23,
+      "tuple": [
+        23,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 24,
+      "tuple": [
+        24,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          -1,
+          "drop"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 25,
+      "tuple": [
+        25,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "transit",
+          1,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 26,
+      "tuple": [
+        26,
+        3,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 27,
+      "tuple": [
+        27,
+        3,
+        1,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          0,
+          "deliver"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 28,
+      "tuple": [
+        28,
+        3,
+        3,
+        7
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 29,
+      "tuple": [
+        29,
+        3,
+        2,
+        7
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 30,
+      "tuple": [
+        30,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          -1,
+          "drop"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 31,
+      "tuple": [
+        31,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "transit",
+          1,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 32,
+      "tuple": [
+        32,
+        3,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 33,
+      "tuple": [
+        33,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          0,
+          "deliver"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 34,
+      "tuple": [
+        34,
+        3,
+        3,
+        8
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 35,
+      "tuple": [
+        35,
+        3,
+        3,
+        7
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 36,
+      "tuple": [
+        36,
+        3,
+        1,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "terminal",
+          1,
+          0,
+          "deliver"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 37,
+      "tuple": [
+        37,
+        3,
+        3,
+        8
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 38,
+      "tuple": [
+        38,
+        3,
+        3,
+        8
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 39,
+      "tuple": [
+        39,
+        3,
+        3,
+        8
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ],
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p1"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "Nonce#1",
+            "Nonce#2"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,Nonce#1>",
+            "<KA,Nonce#2>",
+            "<KB,Nonce#1>",
+            "<KB,Nonce#2>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    }
+  ]
+}

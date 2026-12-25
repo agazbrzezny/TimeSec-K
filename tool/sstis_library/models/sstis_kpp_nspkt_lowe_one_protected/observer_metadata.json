@@ -1,0 +1,408 @@
+{
+  "events": [
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 1,
+      "labels": [
+        1
+      ],
+      "execution_component": 0,
+      "message": "<Kb,Ta#1|A>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "deliver",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "A",
+      "source_label": 2,
+      "labels": [
+        2
+      ],
+      "execution_component": 0,
+      "message": "<Ka,Ta#1|Tb#1|B>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "deliver",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "B",
+      "source_label": 3,
+      "labels": [
+        3
+      ],
+      "execution_component": 0,
+      "message": "<Kb,Tb#1>",
+      "generated": []
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 1,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 4,
+      "labels": [
+        4
+      ],
+      "execution_component": 0,
+      "message": "<Kb,Ta#1|A>",
+      "generated": [
+        "Ta#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 2,
+      "phase": "send",
+      "sender": "B",
+      "receiver": "A",
+      "owner": "B",
+      "source_label": 5,
+      "labels": [
+        5
+      ],
+      "execution_component": 0,
+      "message": "<Ka,Ta#1|Tb#1|B>",
+      "generated": [
+        "Tb#1"
+      ]
+    },
+    {
+      "run": "r1",
+      "sid": 1,
+      "step": 3,
+      "phase": "send",
+      "sender": "A",
+      "receiver": "B",
+      "owner": "A",
+      "source_label": 6,
+      "labels": [
+        6
+      ],
+      "execution_component": 0,
+      "message": "<Kb,Tb#1>",
+      "generated": []
+    }
+  ],
+  "kp_knowledge": {
+    "scope": "Explicit finite key ownership and term generation on a prescribed message schedule; no name-based key inference. Environment is execution automata and shared clocks; agents observe finite closed term sets.",
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "Ka",
+        "Ka-",
+        "Kb"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "Ka",
+        "Kb",
+        "Kb-"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "Ka",
+        "Kb"
+      ]
+    },
+    "universe": [
+      "<Ka,Ta#1|Tb#1|B>",
+      "<Kb,Ta#1|A>",
+      "<Kb,Tb#1>",
+      "A",
+      "B",
+      "I",
+      "Ka",
+      "Ka-",
+      "Kb",
+      "Kb-",
+      "Ta#1",
+      "Ta#1|A",
+      "Ta#1|Tb#1|B",
+      "Tb#1"
+    ],
+    "components": {
+      "A": {
+        "component": 1,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "<Kb,Ta#1|A>",
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb",
+            "Ta#1",
+            "Ta#1|A",
+            "Ta#1|Tb#1|B",
+            "Tb#1"
+          ],
+          [
+            "<Kb,Ta#1|A>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Ka-",
+            "Kb",
+            "Ta#1",
+            "Ta#1|A"
+          ]
+        ],
+        "unreachable_reserved_location": 3,
+        "permanently_blocked_labels": [],
+        "transitions": 7
+      },
+      "B": {
+        "component": 2,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-"
+          ],
+          [
+            "<Kb,Ta#1|A>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-",
+            "Ta#1",
+            "Ta#1|A"
+          ],
+          [
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-",
+            "Tb#1"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "<Kb,Ta#1|A>",
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb",
+            "Kb-",
+            "Ta#1",
+            "Ta#1|A",
+            "Ta#1|Tb#1|B",
+            "Tb#1"
+          ]
+        ],
+        "unreachable_reserved_location": 4,
+        "permanently_blocked_labels": [],
+        "transitions": 10
+      },
+      "I": {
+        "component": 3,
+        "states": [
+          [
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Kb,Ta#1|A>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "<Kb,Ta#1|A>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Kb,Ta#1|A>",
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ],
+          [
+            "<Ka,Ta#1|Tb#1|B>",
+            "<Kb,Ta#1|A>",
+            "<Kb,Tb#1>",
+            "A",
+            "B",
+            "I",
+            "Ka",
+            "Kb"
+          ]
+        ],
+        "unreachable_reserved_location": 8,
+        "permanently_blocked_labels": [],
+        "transitions": 24
+      }
+    },
+    "descriptions": {
+      "p8": "Agent A can derive term <Ka,Ta#1|Tb#1|B> (finite symbolic term possession, not modal knowledge)",
+      "p9": "Agent A can derive term <Kb,Ta#1|A> (finite symbolic term possession, not modal knowledge)",
+      "p10": "Agent A can derive term <Kb,Tb#1> (finite symbolic term possession, not modal knowledge)",
+      "p11": "Agent A can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p12": "Agent A can derive term Tb#1 (finite symbolic term possession, not modal knowledge)",
+      "p13": "Agent A: finite knowledge state 0",
+      "p14": "Agent A: finite knowledge state 1",
+      "p15": "Agent A: finite knowledge state 2",
+      "p16": "Agent A: finite knowledge state 3 (unreachable reserved valuation)",
+      "p17": "Agent B can derive term <Ka,Ta#1|Tb#1|B> (finite symbolic term possession, not modal knowledge)",
+      "p18": "Agent B can derive term <Kb,Ta#1|A> (finite symbolic term possession, not modal knowledge)",
+      "p19": "Agent B can derive term <Kb,Tb#1> (finite symbolic term possession, not modal knowledge)",
+      "p20": "Agent B can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p21": "Agent B can derive term Tb#1 (finite symbolic term possession, not modal knowledge)",
+      "p22": "Agent B: finite knowledge state 0",
+      "p23": "Agent B: finite knowledge state 1",
+      "p24": "Agent B: finite knowledge state 2",
+      "p25": "Agent B: finite knowledge state 3",
+      "p26": "Agent B: finite knowledge state 4 (unreachable reserved valuation)",
+      "p27": "Agent I can derive term <Ka,Ta#1|Tb#1|B> (finite symbolic term possession, not modal knowledge)",
+      "p28": "Agent I can derive term <Kb,Ta#1|A> (finite symbolic term possession, not modal knowledge)",
+      "p29": "Agent I can derive term <Kb,Tb#1> (finite symbolic term possession, not modal knowledge)",
+      "p30": "Agent I can derive term Ta#1 (finite symbolic term possession, not modal knowledge)",
+      "p31": "Agent I can derive term Tb#1 (finite symbolic term possession, not modal knowledge)",
+      "p32": "Agent I: finite knowledge state 0",
+      "p33": "Agent I: finite knowledge state 1",
+      "p34": "Agent I: finite knowledge state 2",
+      "p35": "Agent I: finite knowledge state 3",
+      "p36": "Agent I: finite knowledge state 4",
+      "p37": "Agent I: finite knowledge state 5",
+      "p38": "Agent I: finite knowledge state 6",
+      "p39": "Agent I: finite knowledge state 7",
+      "p40": "Agent I: finite knowledge state 8 (unreachable reserved valuation)"
+    },
+    "properties": {
+      "A:<Ka,Ta#1|Tb#1|B>": "p8",
+      "A:<Kb,Ta#1|A>": "p9",
+      "A:<Kb,Tb#1>": "p10",
+      "A:Ta#1": "p11",
+      "A:Tb#1": "p12",
+      "B:<Ka,Ta#1|Tb#1|B>": "p17",
+      "B:<Kb,Ta#1|A>": "p18",
+      "B:<Kb,Tb#1>": "p19",
+      "B:Ta#1": "p20",
+      "B:Tb#1": "p21",
+      "I:<Ka,Ta#1|Tb#1|B>": "p27",
+      "I:<Kb,Ta#1|A>": "p28",
+      "I:<Kb,Tb#1>": "p29",
+      "I:Ta#1": "p30",
+      "I:Tb#1": "p31"
+    },
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "Ka",
+        "Kb"
+      ],
+      "inverses": {
+        "Ka": "Ka-",
+        "Ka-": "Ka",
+        "Kb": "Kb-",
+        "Kb-": "Kb"
+      },
+      "initial": {
+        "A": [
+          "Ka-"
+        ],
+        "B": [
+          "Kb-"
+        ],
+        "I": []
+      },
+      "extra_generation": {},
+      "description": "Explicit initial key ownership. No long-term private/shared key initially disclosed to I. Fresh non-clock terms are generated at declared honest SEND events without adding a clock."
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Visual editor custom two-step protocol",
+  "ab": "1. A -> B : {Nonce}KB\n2. B -> A : {Nonce}KA\n",
+  "knowledge_mode": "active",
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I"
+    ],
+    "public": [
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KB"
+    ],
+    "inverses": {
+      "KA": "KA-",
+      "KA-": "KA",
+      "KB": "KB-",
+      "KB-": "KB"
+    },
+    "initial": {
+      "A": [
+        "KA-"
+      ],
+      "B": [
+        "KB-"
+      ],
+      "I": []
+    },
+    "extra_generation": {
+      "1:1": [
+        "Nonce#1"
+      ]
+    },
+    "timed_generation": {},
+    "target_term": "Nonce#1",
+    "delivery_choices": {
+      "1:2": {
+        "drop": true,
+        "inject": [
+          "<KA,Nonce#1>",
+          "A"
+        ]
+      }
+    },
+    "receiver_checks": {
+      "1:2": "session_nonce"
+    }
+  },
+  "session_vars": "Nonce",
+  "sessions": 1,
+  "bound": 10,
+  "scenario": "honest"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "validated",
+  "received_term_clocks_checked": 1,
+  "received_age_accept_edges_checked": 2,
+  "received_age_reject_edges_checked": 2,
+  "received_age_generation_resets_checked": 1,
+  "active_branches_checked": 3,
+  "active_environment_edges_checked": 5,
+  "receiver_decisions_checked": 3,
+  "local_gate_updates_checked": 78,
+  "disabled_prestate_cases": 23,
+  "local_decision_valuations_checked": 12,
+  "scope": "Exhaustive local singleton table check using independent Horn saturation."
+}

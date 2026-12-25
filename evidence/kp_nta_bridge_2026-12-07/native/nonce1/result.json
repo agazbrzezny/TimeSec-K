@@ -1,0 +1,935 @@
+{
+  "status": "complete",
+  "source_status": "sat",
+  "native_status": "sat",
+  "agreement": true,
+  "formula": "EF(p1)",
+  "native_formula": "EF(p1)",
+  "action_cut": 14,
+  "native_depth": 28,
+  "alternative_depths": "0..28",
+  "source_worlds": 23,
+  "source_roots": 1,
+  "source_zones": 23,
+  "model_sha256": "8c36f09e516ca965983dec76ad6f507cbb93e1666f4de77140bddfc4280186ca",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "binary_sha256": "d8153bdfc5586e88a7584ae28f85ffd4716065ff1ef7d153f72d1903450e1ce0",
+  "smt_sha256": "57a15a30fa59428a8a1bfbdf823e46b3d76660825b9a5e72a3b8406c58c534b5",
+  "smt_bytes": 133838,
+  "elapsed_s": 2.067,
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "witness_status": "validated",
+  "native_witness": {
+    "trace": [
+      {
+        "depth": 0,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 1,
+        "locations": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 2,
+        "locations": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "actions": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 3,
+        "locations": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 4,
+        "locations": {
+          "1": 2,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "actions": {
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 5,
+        "locations": {
+          "1": 2,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 6,
+        "locations": {
+          "1": 3,
+          "2": 1,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 3,
+          "2": 3,
+          "3": 3,
+          "4": 3
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 7,
+        "locations": {
+          "1": 3,
+          "2": 1,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 8,
+        "locations": {
+          "1": 5,
+          "2": 1,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 5,
+          "2": 5,
+          "3": 5,
+          "4": 5
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 9,
+        "locations": {
+          "1": 5,
+          "2": 1,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 10,
+        "locations": {
+          "1": 7,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 7,
+          "2": 7,
+          "3": 7,
+          "4": 7
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 11,
+        "locations": {
+          "1": 7,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 12,
+        "locations": {
+          "1": 11,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 11
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 13,
+        "locations": {
+          "1": 11,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 14,
+        "locations": {
+          "1": 12,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 12,
+          "2": 12,
+          "3": 12,
+          "4": 12
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 15,
+        "locations": {
+          "1": 12,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 16,
+        "locations": {
+          "1": 13,
+          "2": 2,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 13,
+          "2": 13,
+          "3": 13,
+          "4": 13
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 17,
+        "locations": {
+          "1": 13,
+          "2": 2,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 18,
+        "locations": {
+          "1": 14,
+          "2": 6,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 14,
+          "2": 14,
+          "3": 14,
+          "4": 14
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 19,
+        "locations": {
+          "1": 14,
+          "2": 6,
+          "3": 2,
+          "4": 3
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 20,
+        "locations": {
+          "1": 15,
+          "2": 6,
+          "3": 2,
+          "4": 4
+        },
+        "actions": {
+          "1": 15,
+          "2": 15,
+          "3": 15,
+          "4": 15
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 21,
+        "locations": {
+          "1": 15,
+          "2": 6,
+          "3": 2,
+          "4": 4
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 22,
+        "locations": {
+          "1": 17,
+          "2": 6,
+          "3": 2,
+          "4": 4
+        },
+        "actions": {
+          "1": 17,
+          "2": 17,
+          "3": 17,
+          "4": 17
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 23,
+        "locations": {
+          "1": 17,
+          "2": 6,
+          "3": 2,
+          "4": 4
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 24,
+        "locations": {
+          "1": 19,
+          "2": 6,
+          "3": 3,
+          "4": 4
+        },
+        "actions": {
+          "1": 19,
+          "2": 19,
+          "3": 19,
+          "4": 19
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 25,
+        "locations": {
+          "1": 19,
+          "2": 6,
+          "3": 3,
+          "4": 4
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 26,
+        "locations": {
+          "1": 23,
+          "2": 6,
+          "3": 3,
+          "4": 4
+        },
+        "actions": {
+          "1": 23,
+          "2": 23,
+          "3": 23,
+          "4": 23
+        },
+        "time_value": "0.0"
+      },
+      {
+        "depth": 27,
+        "locations": {
+          "1": 23,
+          "2": 6,
+          "3": 3,
+          "4": 4
+        },
+        "actions": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "time_value": "(/ 1.0 16.0)"
+      },
+      {
+        "depth": 28,
+        "locations": {
+          "1": 24,
+          "2": 6,
+          "3": 3,
+          "4": 4
+        },
+        "actions": {
+          "1": 24,
+          "2": 24,
+          "3": 24,
+          "4": 24
+        },
+        "time_value": "0.0"
+      }
+    ],
+    "source_events": [
+      {
+        "event": [
+          1,
+          1,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "1/16"
+      },
+      {
+        "event": [
+          1,
+          1,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "1/8"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "3/16"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "1/4"
+      },
+      {
+        "event": [
+          1,
+          2,
+          "decision",
+          -1,
+          "accept"
+        ],
+        "time": "5/16"
+      },
+      {
+        "event": [
+          1,
+          3,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "3/8"
+      },
+      {
+        "event": [
+          1,
+          3,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "7/16"
+      },
+      {
+        "event": [
+          1,
+          4,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "1/2"
+      },
+      {
+        "event": [
+          1,
+          4,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "9/16"
+      },
+      {
+        "event": [
+          1,
+          5,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "5/8"
+      },
+      {
+        "event": [
+          1,
+          5,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "11/16"
+      },
+      {
+        "event": [
+          1,
+          5,
+          "decision",
+          -1,
+          "accept"
+        ],
+        "time": "3/4"
+      },
+      {
+        "event": [
+          1,
+          6,
+          "send",
+          -1,
+          ""
+        ],
+        "time": "13/16"
+      },
+      {
+        "event": [
+          1,
+          6,
+          "receive",
+          -1,
+          ""
+        ],
+        "time": "7/8"
+      }
+    ],
+    "source_endpoint": {
+      "phases": [
+        [
+          "ready",
+          7,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p1",
+        "p4",
+        "p8",
+        "p13",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    "replay": {
+      "term_knowledge_audit": null,
+      "replay_provenance": null,
+      "status": "validated",
+      "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+      "root_atom": null,
+      "steps": 28,
+      "total_elapsed": "7/8",
+      "events": [],
+      "timeline": [
+        {
+          "depth": 1,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "1/16"
+        },
+        {
+          "depth": 2,
+          "kind": "action",
+          "labels": [
+            1
+          ],
+          "elapsed": "1/16"
+        },
+        {
+          "depth": 3,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "1/8"
+        },
+        {
+          "depth": 4,
+          "kind": "action",
+          "labels": [
+            2
+          ],
+          "elapsed": "1/8"
+        },
+        {
+          "depth": 5,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "3/16"
+        },
+        {
+          "depth": 6,
+          "kind": "action",
+          "labels": [
+            3
+          ],
+          "elapsed": "3/16"
+        },
+        {
+          "depth": 7,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "1/4"
+        },
+        {
+          "depth": 8,
+          "kind": "action",
+          "labels": [
+            5
+          ],
+          "elapsed": "1/4"
+        },
+        {
+          "depth": 9,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "5/16"
+        },
+        {
+          "depth": 10,
+          "kind": "action",
+          "labels": [
+            7
+          ],
+          "elapsed": "5/16"
+        },
+        {
+          "depth": 11,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "3/8"
+        },
+        {
+          "depth": 12,
+          "kind": "action",
+          "labels": [
+            11
+          ],
+          "elapsed": "3/8"
+        },
+        {
+          "depth": 13,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "7/16"
+        },
+        {
+          "depth": 14,
+          "kind": "action",
+          "labels": [
+            12
+          ],
+          "elapsed": "7/16"
+        },
+        {
+          "depth": 15,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "1/2"
+        },
+        {
+          "depth": 16,
+          "kind": "action",
+          "labels": [
+            13
+          ],
+          "elapsed": "1/2"
+        },
+        {
+          "depth": 17,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "9/16"
+        },
+        {
+          "depth": 18,
+          "kind": "action",
+          "labels": [
+            14
+          ],
+          "elapsed": "9/16"
+        },
+        {
+          "depth": 19,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "5/8"
+        },
+        {
+          "depth": 20,
+          "kind": "action",
+          "labels": [
+            15
+          ],
+          "elapsed": "5/8"
+        },
+        {
+          "depth": 21,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "11/16"
+        },
+        {
+          "depth": 22,
+          "kind": "action",
+          "labels": [
+            17
+          ],
+          "elapsed": "11/16"
+        },
+        {
+          "depth": 23,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "3/4"
+        },
+        {
+          "depth": 24,
+          "kind": "action",
+          "labels": [
+            19
+          ],
+          "elapsed": "3/4"
+        },
+        {
+          "depth": 25,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "13/16"
+        },
+        {
+          "depth": 26,
+          "kind": "action",
+          "labels": [
+            23
+          ],
+          "elapsed": "13/16"
+        },
+        {
+          "depth": 27,
+          "kind": "time",
+          "delta": "1/16",
+          "elapsed": "7/8"
+        },
+        {
+          "depth": 28,
+          "kind": "action",
+          "labels": [
+            24
+          ],
+          "elapsed": "7/8"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Nested timed reference",
+  "ab": "1. A -> B: A, {Ta, {Nonce}KAB}KAB\n2. B -> A: {Ta, Nonce}KAB\n3. A -> B: {Nonce, Ta}KAB.\n",
+  "knowledge_mode": "singleton",
+  "key_policy": "{\"agents\": [\"A\", \"B\", \"I\"], \"public\": [\"A\", \"B\", \"I\"], \"inverses\": {\"KAB\": \"KAB\"}, \"initial\": {\"A\": [\"KAB\"], \"B\": [\"KAB\"], \"I\": []}, \"extra_generation\": {\"1:1\": [\"Nonce#1\"], \"2:1\": [\"Nonce#2\"]}, \"timed_generation\": {\"1:1\": [\"Ta#1\"], \"2:1\": [\"Ta#2\"]}, \"target_term\": \"Nonce#1\"}",
+  "session_vars": "Nonce",
+  "bound": 4,
+  "sessions": 2,
+  "lifetimes": "Ta:4",
+  "delays": "1:1;2:2"
+}

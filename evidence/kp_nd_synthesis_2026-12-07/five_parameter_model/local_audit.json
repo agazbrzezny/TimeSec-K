@@ -1,0 +1,33 @@
+{
+  "status": "validated",
+  "receiver_deadline_clocks_checked": 3,
+  "deadline_accept_edges_checked": 3,
+  "deadline_timeout_edges_checked": 3,
+  "deadline_reset_edges_checked": 3,
+  "received_term_clocks_checked": 2,
+  "received_age_accept_edges_checked": 2,
+  "received_age_reject_edges_checked": 2,
+  "received_age_generation_resets_checked": 2,
+  "active_branches_checked": 3,
+  "active_environment_edges_checked": 3,
+  "receiver_decisions_checked": 3,
+  "translation_certificate": {
+    "reference_edges_checked": 12,
+    "final_execution_edges_checked": 23,
+    "clock_origins_checked": 5,
+    "decision_outcome_edges_checked": 8,
+    "certificate_version": 1,
+    "term_valuation_checks": 4131,
+    "memory_valuation_checks": 6160,
+    "ordinary_local_states": 456,
+    "location_markers": 483,
+    "finite_terms": 18,
+    "semantic_atoms": 43,
+    "unique_event_labels": 23
+  },
+  "local_gate_updates_checked": 6000,
+  "disabled_prestate_cases": 2252,
+  "local_decision_valuations_checked": 2304,
+  "local_timing_valuations_checked": 3840,
+  "scope": "Exhaustive local singleton table check using independent Horn saturation."
+}

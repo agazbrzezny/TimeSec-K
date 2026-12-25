@@ -1,0 +1,429 @@
+{
+  "id": "sstis_user_c63a0de283534e8c820dea28",
+  "label": "Received term age: age_only",
+  "source_protocol": "Received term age: age_only",
+  "ab": "user_projects/sstis_user_c63a0de283534e8c820dea28/protocol.ab",
+  "interpretations": "user_projects/sstis_user_c63a0de283534e8c820dea28/interpretations.json",
+  "source_sha256": {
+    "ab": "bb535d86bc87b78b6f7ff9c316196c6b7cd91f9be6c448b2f9acac91bd5706c6",
+    "json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d"
+  },
+  "model_sha256": "245927ef04a8813be63703a6d22e44f4f853b47a1464a58289ecc1ee58321577",
+  "sessions": 1,
+  "steps": 2,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 1,
+  "timed_lifetimes": "",
+  "timed_variant": true,
+  "components": 4,
+  "clocks": 2,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 10,
+  "predicate": "p38",
+  "predicate_meaning": "Intruder can derive Nonce#1 in this finite schedule.",
+  "source_warning": "Explicit receiver decision after raw receipt. Wrong-term acceptance is terminal; no subsequent substitution or full authentication verdict. Compare replay receipt, rejection, wrong acceptance and reference completion. Idealised check of actual payload age from its original generation; no implemented remote timestamp validation. Agents additionally observe their own recorded slot verdicts, not global correctness.",
+  "limitations": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Idealised actual-payload age guard at decision, reset only at declared fresh-atom generation; no timestamp implementation or observable clock. If both limits fail, response-deadline rejection takes priority. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history.",
+  "user_import": true,
+  "derived_scenario": true,
+  "import_settings": {
+    "sessions": 1,
+    "bound": 10,
+    "lifetimes": {},
+    "delays": {},
+    "session_vars": "Nonce",
+    "scenario": "honest",
+    "knowledge_mode": "active",
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "description": "Idealised actual nonce age from unique generation; no response deadline; clocks hidden, own verdict observed.",
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true,
+      "received_term_max_age": {
+        "1:2": 3
+      }
+    }
+  },
+  "kp_experiment": {
+    "mode": "active",
+    "properties": {
+      "A:<KA,Nonce#1>": "p15",
+      "A:<KB,Nonce#1>": "p16",
+      "A:A": "p17",
+      "A:Nonce#1": "p18",
+      "A:decision:1:2:accept": "p19",
+      "A:decision:1:2:reject": "p20",
+      "B:<KA,Nonce#1>": "p28",
+      "B:<KB,Nonce#1>": "p29",
+      "B:A": "p30",
+      "B:Nonce#1": "p31",
+      "I:<KA,Nonce#1>": "p35",
+      "I:<KB,Nonce#1>": "p36",
+      "I:A": "p37",
+      "I:Nonce#1": "p38"
+    },
+    "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Idealised actual-payload age guard at decision, reset only at declared fresh-atom generation; no timestamp implementation or observable clock. If both limits fail, response-deadline rejection takes priority. Agent observations include own slot verdicts. Agents observe their closed term sets and own slot verdicts, not global provenance or full history.",
+    "source_correction": "Explicit receiver decision after raw receipt. Wrong-term acceptance is terminal; no subsequent substitution or full authentication verdict. Compare replay receipt, rejection, wrong acceptance and reference completion. Idealised check of actual payload age from its original generation; no implemented remote timestamp validation. Agents additionally observe their own recorded slot verdicts, not global correctness.",
+    "compromised_KA_private": false,
+    "key_policy": {
+      "agents": [
+        "A",
+        "B",
+        "I"
+      ],
+      "public": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI"
+      ],
+      "inverses": {
+        "KA": "KA-",
+        "KA-": "KA",
+        "KB": "KB-",
+        "KB-": "KB",
+        "KI": "KI-",
+        "KI-": "KI"
+      },
+      "initial": {
+        "A": [
+          "KA-"
+        ],
+        "B": [
+          "KB-"
+        ],
+        "I": [
+          "KI-"
+        ]
+      },
+      "extra_generation": {
+        "1:1": [
+          "Nonce#1"
+        ]
+      },
+      "timed_generation": {},
+      "target_term": "Nonce#1",
+      "delivery_choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "description": "Idealised actual nonce age from unique generation; no response deadline; clocks hidden, own verdict observed.",
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "observe_receiver_decisions": true,
+      "received_term_max_age": {
+        "1:2": 3
+      }
+    },
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 6,
+      "B": 2,
+      "I": 4
+    },
+    "secret": "Nonce#1",
+    "constructor_send_atom": null,
+    "completion_atoms": {
+      "1": "p4"
+    },
+    "source_protoc_sha256": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+    "model_protoc_sha256": "55bf888d02d97319b2284b3b087c8dc10cc424944bbd0bba65df5dfb57798324",
+    "metadata_sha256": "f098142e9bfd036aefa868411fb7561c3dcc4c3cec46dcd4ea83ea16fa23048e",
+    "obs_sha256": "671a747d33a7c14ead0d143ba71ed1df8741d95f043cfa758d1d99bc30fcb8e9",
+    "active_delivery": {
+      "scope": "Explicit finite receiver checks on selected untimed active delivery slots: raw receipt then deterministic accept/reject. Receiver initially knows the inverse key and generated its expected nonce at an earlier step of the same session. Shape-only versus nonce-bound comparison; a wrong accepted ground term is terminal, not a continuation or a general authentication verdict. Idealised actual-payload age guard at decision, reset only at declared fresh-atom generation; no timestamp implementation or observable clock. If both limits fail, response-deadline rejection takes priority. Agent observations include own slot verdicts.",
+      "choices": {
+        "1:2": {
+          "drop": true,
+          "inject": [
+            "<KA,Nonce#1>",
+            "A"
+          ]
+        }
+      },
+      "branches": [
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "drop",
+          "label": 5,
+          "location": 5,
+          "atom": "p5"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "<KA,Nonce#1>",
+          "match": true,
+          "send_label": 6,
+          "deliver_label": 7,
+          "transit_location": 6,
+          "transit_atom": "p6",
+          "delivery_location": 4,
+          "unmatched_atom": null
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "expected": "<KA,Nonce#1>",
+          "receiver": "A",
+          "kind": "inject",
+          "message": "A",
+          "match": false,
+          "send_label": 8,
+          "deliver_label": 9,
+          "transit_location": 7,
+          "transit_atom": "p7",
+          "delivery_location": 8,
+          "unmatched_atom": "p8"
+        }
+      ],
+      "descriptions": {
+        "p5": "Session 1, step 2: original message suppressed (terminal)",
+        "p6": "Session 1, step 2: intruder injection in transit: <KA,Nonce#1>",
+        "p7": "Session 1, step 2: intruder injection in transit: A",
+        "p8": "Session 1, step 2: raw mismatching receipt, receiver check pending: A",
+        "p9": "Session 1, step 2: raw receipt, receiver check pending: <KA,Nonce#1>",
+        "p10": "Session 1, step 2: raw receipt, receiver check pending: <KA,Nonce#1>",
+        "p11": "Session 1, step 2: receiver accepted wrong ground term (terminal): A",
+        "p12": "Session 1, step 2: receiver rejected wrong ground term (terminal): A",
+        "p13": "Session 1, step 2: idealised age rejection of Nonce#1 (actual payload)",
+        "p14": "Session 1, step 2: idealised age rejection of Nonce#1 (actual payload)"
+      },
+      "receiver_checks": {
+        "1:2": "session_nonce"
+      },
+      "decisions": [
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 2,
+          "decision_label": 10,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#1>",
+          "match": true,
+          "receipt_location": 9,
+          "receipt_atom": "p9",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept",
+          "received_age": {
+            "clock": "x1",
+            "term": "Nonce#1",
+            "generation_label": 3,
+            "generation_session": 1,
+            "generation_step": 1,
+            "generator": "A",
+            "component": 0,
+            "limit": 3
+          },
+          "age_reject_label": 13,
+          "age_reject_location": 13,
+          "age_reject_atom": "p13"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 7,
+          "decision_label": 11,
+          "message": "<KA,Nonce#1>",
+          "expected": "<KA,Nonce#1>",
+          "match": true,
+          "receipt_location": 10,
+          "receipt_atom": "p10",
+          "accepted_location": 4,
+          "accepted_atom": null,
+          "rejected_location": null,
+          "rejected_atom": null,
+          "outcome": "accept",
+          "received_age": {
+            "clock": "x1",
+            "term": "Nonce#1",
+            "generation_label": 3,
+            "generation_session": 1,
+            "generation_step": 1,
+            "generator": "A",
+            "component": 0,
+            "limit": 3
+          },
+          "age_reject_label": 14,
+          "age_reject_location": 14,
+          "age_reject_atom": "p14"
+        },
+        {
+          "session": 1,
+          "step": 2,
+          "component": 0,
+          "receiver": "A",
+          "rule": "session_nonce",
+          "delivery_label": 9,
+          "decision_label": 12,
+          "message": "A",
+          "expected": "<KA,Nonce#1>",
+          "match": false,
+          "receipt_location": 8,
+          "receipt_atom": "p8",
+          "accepted_location": 11,
+          "accepted_atom": "p11",
+          "rejected_location": 12,
+          "rejected_atom": "p12",
+          "outcome": "reject"
+        }
+      ],
+      "received_term_max_age": {
+        "1:2": 3
+      },
+      "received_term_timers": {
+        "Nonce#1": {
+          "clock": "x1",
+          "term": "Nonce#1",
+          "generation_label": 3,
+          "generation_session": 1,
+          "generation_step": 1,
+          "generator": "A",
+          "component": 0
+        }
+      }
+    }
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge and own-decision products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 2,
+    "send_labels": 2,
+    "deliver_labels": 2,
+    "participating_execution_automata": 1,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 3,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 4,
+        "deliver_label": 2
+      }
+    ]
+  },
+  "policy_artifact_sha256": {
+    "key_policy.json": "7f801a3ff9510d8715b7b63e466a292258c743cc115d4b9419a1e2982d508904",
+    "checked_policy.json": "bb3d2fbffd172b56b2c19ee1221ea9e86d1fd808685a4a62e352f3642a449c0f",
+    "local_audit.json": "e69e2fca23a0b7193dbdaa0e51519a3cfed2a00f9c3a9d24777e04c4a5959441"
+  }
+}

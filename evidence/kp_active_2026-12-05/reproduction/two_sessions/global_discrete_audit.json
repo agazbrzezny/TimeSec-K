@@ -1,0 +1,107 @@
+{
+  "status": "validated",
+  "scope": "Complete discrete interleaved location/term quotient for the declared untimed model; clock steps projected out. Not a proof for arbitrary TIS joint actions or general attacker.",
+  "states": 61,
+  "edges": 113,
+  "reachable_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17
+  ],
+  "unreachable_labels": [
+    12,
+    13
+  ],
+  "first_label_paths": {
+    "1": [
+      5,
+      1
+    ],
+    "2": [
+      5,
+      1,
+      6,
+      2
+    ],
+    "3": [
+      7,
+      3
+    ],
+    "4": [
+      7,
+      3,
+      8,
+      4
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5,
+      1,
+      6
+    ],
+    "7": [
+      7
+    ],
+    "8": [
+      7,
+      3,
+      8
+    ],
+    "9": [
+      5,
+      9
+    ],
+    "10": [
+      5,
+      10
+    ],
+    "11": [
+      5,
+      10,
+      11
+    ],
+    "14": [
+      5,
+      14
+    ],
+    "15": [
+      5,
+      14,
+      15
+    ],
+    "16": [
+      5,
+      7,
+      16
+    ],
+    "17": [
+      5,
+      7,
+      16,
+      17
+    ]
+  },
+  "matching_relay_completion_paths": {
+    "11": [
+      5,
+      10,
+      11,
+      6,
+      2
+    ]
+  }
+}

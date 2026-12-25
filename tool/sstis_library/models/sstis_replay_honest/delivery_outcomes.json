@@ -1,0 +1,56 @@
+{
+  "outcomes": [
+    {
+      "run": "r1",
+      "session": 1,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A",
+      "source_component": 0,
+      "source_location": 3,
+      "good_label": 9,
+      "fail_label": 10,
+      "monitor_component": 22,
+      "guard": {
+        "clock": "x2",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 2,
+      "pending_atom": "p52",
+      "accepted_atom": "p53",
+      "rejected_atom": "p54"
+    },
+    {
+      "run": "r2",
+      "session": 2,
+      "step": 2,
+      "sender": "B",
+      "receiver": "A",
+      "source_component": 1,
+      "source_location": 3,
+      "good_label": 11,
+      "fail_label": 12,
+      "monitor_component": 23,
+      "guard": {
+        "clock": "x3",
+        "good_operator": "<=",
+        "threshold": 9,
+        "bad_operator": ">"
+      },
+      "original_label": 4,
+      "pending_atom": "p55",
+      "accepted_atom": "p56",
+      "rejected_atom": "p57"
+    }
+  ],
+  "scenario_target": null,
+  "observation_audit": {
+    "checked": true,
+    "owned_components": 30,
+    "event_monitors": 8,
+    "outcome_monitors": 2,
+    "scope": "Ownership and passive-monitor structure verified; not full protocol local-state or perfect-recall adequacy."
+  }
+}

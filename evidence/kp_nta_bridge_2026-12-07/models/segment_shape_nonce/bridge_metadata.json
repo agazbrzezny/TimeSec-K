@@ -1,0 +1,4336 @@
+{
+  "format": "TimeSec-K guarded source-product NTA v1",
+  "scope": "Finite guarded source-product NTA, positive-delay split-step SSTIIS, zero clocks, hidden clock valuations, endpoint local term/decision observations. Shared discrete source rules; independent native SMT timing translation only when executed.",
+  "model_sha256": "9b3af24323d949fdb0f601bbb44a1570a5abe8934029443606069019639a85cc",
+  "observers_sha256": "630ca4441155e51bded9892ab2c0490a060085e8963510b3de9cd68a05618624",
+  "agents": {
+    "A": 1,
+    "B": 2,
+    "I": 3
+  },
+  "clock_names": [
+    "M#1",
+    "N#1",
+    "X#1"
+  ],
+  "clock_count": 3,
+  "location_counts": [
+    41,
+    8,
+    13,
+    8
+  ],
+  "max_actions": 15,
+  "native_max_even_cut": 30,
+  "vocabulary": {
+    "0": "Intruder derives N#1",
+    "1": "All sessions completed normally",
+    "2": "Session/step 1:2: foreign ciphertext accepted",
+    "3": "Session/step 1:2: foreign ciphertext rejected for age",
+    "4": "Session/step 1:2: normal response accepted",
+    "5": "Session/step 1:2: foreign ciphertext rejected for deadline",
+    "6": "Session/step 1:5: foreign ciphertext accepted",
+    "7": "Session/step 1:5: foreign ciphertext rejected for age",
+    "8": "Session/step 1:5: normal response accepted",
+    "9": "Session/step 1:5: foreign ciphertext rejected for deadline",
+    "10": "Session 1: bound suffix completed with foreign payload",
+    "11": "Session 1: binding 2-3 completed with foreign payload",
+    "12": "Session 1: binding 5-6 completed with foreign payload",
+    "13": "A records binding 1:2:binding = N#1",
+    "14": "A records binding 1:2:binding = X#1",
+    "15": "B records binding 1:5:binding = M#1"
+  },
+  "events": {
+    "1": {
+      "from": 0,
+      "to": 1,
+      "event": [
+        1,
+        1,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "N#1",
+        "X#1"
+      ]
+    },
+    "2": {
+      "from": 1,
+      "to": 2,
+      "event": [
+        1,
+        1,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "3": {
+      "from": 2,
+      "to": 3,
+      "event": [
+        1,
+        2,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "4": {
+      "from": 3,
+      "to": 4,
+      "event": [
+        1,
+        2,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "5": {
+      "from": 3,
+      "to": 5,
+      "event": [
+        1,
+        2,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "6": {
+      "from": 4,
+      "to": 6,
+      "event": [
+        1,
+        2,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "7": {
+      "from": 5,
+      "to": 7,
+      "event": [
+        1,
+        2,
+        "decision",
+        -1,
+        "accept"
+      ],
+      "guards": [
+        [
+          "N#1",
+          "<=",
+          5
+        ],
+        [
+          "N#1",
+          "<=",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "8": {
+      "from": 5,
+      "to": 8,
+      "event": [
+        1,
+        2,
+        "decision",
+        -1,
+        "age"
+      ],
+      "guards": [
+        [
+          "N#1",
+          "<=",
+          5
+        ],
+        [
+          "N#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "9": {
+      "from": 5,
+      "to": 9,
+      "event": [
+        1,
+        2,
+        "decision",
+        -1,
+        "timeout"
+      ],
+      "guards": [
+        [
+          "N#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "10": {
+      "from": 6,
+      "to": 10,
+      "event": [
+        1,
+        2,
+        "decision",
+        0,
+        "accept"
+      ],
+      "guards": [
+        [
+          "N#1",
+          "<=",
+          5
+        ],
+        [
+          "X#1",
+          "<=",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "11": {
+      "from": 6,
+      "to": 11,
+      "event": [
+        1,
+        2,
+        "decision",
+        0,
+        "age"
+      ],
+      "guards": [
+        [
+          "N#1",
+          "<=",
+          5
+        ],
+        [
+          "X#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "12": {
+      "from": 6,
+      "to": 12,
+      "event": [
+        1,
+        2,
+        "decision",
+        0,
+        "timeout"
+      ],
+      "guards": [
+        [
+          "N#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "13": {
+      "from": 7,
+      "to": 13,
+      "event": [
+        1,
+        3,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "14": {
+      "from": 10,
+      "to": 14,
+      "event": [
+        1,
+        3,
+        "send",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "15": {
+      "from": 13,
+      "to": 15,
+      "event": [
+        1,
+        3,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "16": {
+      "from": 14,
+      "to": 16,
+      "event": [
+        1,
+        3,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "17": {
+      "from": 15,
+      "to": 17,
+      "event": [
+        1,
+        4,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "M#1",
+        "Y#1"
+      ]
+    },
+    "18": {
+      "from": 16,
+      "to": 18,
+      "event": [
+        1,
+        4,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": [
+        "M#1",
+        "Y#1"
+      ]
+    },
+    "19": {
+      "from": 17,
+      "to": 19,
+      "event": [
+        1,
+        4,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "20": {
+      "from": 18,
+      "to": 20,
+      "event": [
+        1,
+        4,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "21": {
+      "from": 19,
+      "to": 21,
+      "event": [
+        1,
+        5,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "22": {
+      "from": 20,
+      "to": 22,
+      "event": [
+        1,
+        5,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "23": {
+      "from": 21,
+      "to": 23,
+      "event": [
+        1,
+        5,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "24": {
+      "from": 21,
+      "to": 24,
+      "event": [
+        1,
+        5,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "25": {
+      "from": 22,
+      "to": 25,
+      "event": [
+        1,
+        5,
+        "inject",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "26": {
+      "from": 22,
+      "to": 26,
+      "event": [
+        1,
+        5,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "27": {
+      "from": 23,
+      "to": 27,
+      "event": [
+        1,
+        5,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "28": {
+      "from": 24,
+      "to": 28,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "accept"
+      ],
+      "guards": [
+        [
+          "M#1",
+          "<=",
+          5
+        ],
+        [
+          "M#1",
+          "<=",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "29": {
+      "from": 24,
+      "to": 29,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "age"
+      ],
+      "guards": [
+        [
+          "M#1",
+          "<=",
+          5
+        ],
+        [
+          "M#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "30": {
+      "from": 24,
+      "to": 30,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "timeout"
+      ],
+      "guards": [
+        [
+          "M#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "31": {
+      "from": 25,
+      "to": 31,
+      "event": [
+        1,
+        5,
+        "receive",
+        0,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "32": {
+      "from": 26,
+      "to": 32,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "accept"
+      ],
+      "guards": [
+        [
+          "M#1",
+          "<=",
+          5
+        ],
+        [
+          "M#1",
+          "<=",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "33": {
+      "from": 26,
+      "to": 33,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "age"
+      ],
+      "guards": [
+        [
+          "M#1",
+          "<=",
+          5
+        ],
+        [
+          "M#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "34": {
+      "from": 26,
+      "to": 34,
+      "event": [
+        1,
+        5,
+        "decision",
+        -1,
+        "timeout"
+      ],
+      "guards": [
+        [
+          "M#1",
+          ">",
+          5
+        ]
+      ],
+      "generated": []
+    },
+    "35": {
+      "from": 27,
+      "to": 35,
+      "event": [
+        1,
+        5,
+        "decision",
+        0,
+        "content"
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "36": {
+      "from": 28,
+      "to": 36,
+      "event": [
+        1,
+        6,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "37": {
+      "from": 31,
+      "to": 37,
+      "event": [
+        1,
+        5,
+        "decision",
+        0,
+        "content"
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "38": {
+      "from": 32,
+      "to": 38,
+      "event": [
+        1,
+        6,
+        "send",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "39": {
+      "from": 36,
+      "to": 39,
+      "event": [
+        1,
+        6,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    },
+    "40": {
+      "from": 38,
+      "to": 40,
+      "event": [
+        1,
+        6,
+        "receive",
+        -1,
+        ""
+      ],
+      "guards": [],
+      "generated": []
+    }
+  },
+  "worlds": [
+    {
+      "location": 0,
+      "tuple": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "phases": [
+        [
+          "ready",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 1,
+      "tuple": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "phases": [
+        [
+          "pending",
+          1,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 2,
+      "tuple": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "phases": [
+        [
+          "ready",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 3,
+      "tuple": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "pending",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 4,
+      "tuple": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "transit",
+          2,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 5,
+      "tuple": [
+        5,
+        1,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "receipt",
+          2,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 6,
+      "tuple": [
+        6,
+        1,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "receipt",
+          2,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 7,
+      "tuple": [
+        7,
+        2,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 8,
+      "tuple": [
+        8,
+        3,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "terminal",
+          2,
+          -1,
+          "age"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "reject",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "fail"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 9,
+      "tuple": [
+        9,
+        4,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "terminal",
+          2,
+          -1,
+          "timeout"
+        ]
+      ],
+      "atoms": [],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "reject",
+            "1:2:deadline": "fail"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 10,
+      "tuple": [
+        10,
+        5,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          3,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 11,
+      "tuple": [
+        11,
+        3,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "terminal",
+          2,
+          0,
+          "age"
+        ]
+      ],
+      "atoms": [
+        "p3"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "reject",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "fail"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 12,
+      "tuple": [
+        12,
+        4,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "terminal",
+          2,
+          0,
+          "timeout"
+        ]
+      ],
+      "atoms": [
+        "p5"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "reject",
+            "1:2:deadline": "fail"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 13,
+      "tuple": [
+        13,
+        2,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "pending",
+          3,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 14,
+      "tuple": [
+        14,
+        5,
+        1,
+        3
+      ],
+      "phases": [
+        [
+          "pending",
+          3,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 15,
+      "tuple": [
+        15,
+        2,
+        1,
+        2
+      ],
+      "phases": [
+        [
+          "ready",
+          4,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 16,
+      "tuple": [
+        16,
+        5,
+        2,
+        3
+      ],
+      "phases": [
+        [
+          "ready",
+          4,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 17,
+      "tuple": [
+        17,
+        2,
+        3,
+        4
+      ],
+      "phases": [
+        [
+          "pending",
+          4,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 18,
+      "tuple": [
+        18,
+        5,
+        4,
+        5
+      ],
+      "phases": [
+        [
+          "pending",
+          4,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 19,
+      "tuple": [
+        19,
+        6,
+        3,
+        4
+      ],
+      "phases": [
+        [
+          "ready",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 20,
+      "tuple": [
+        20,
+        7,
+        4,
+        5
+      ],
+      "phases": [
+        [
+          "ready",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 21,
+      "tuple": [
+        21,
+        6,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 22,
+      "tuple": [
+        22,
+        7,
+        4,
+        7
+      ],
+      "phases": [
+        [
+          "pending",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 23,
+      "tuple": [
+        23,
+        6,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "transit",
+          5,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 24,
+      "tuple": [
+        24,
+        6,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "receipt",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 25,
+      "tuple": [
+        25,
+        7,
+        4,
+        7
+      ],
+      "phases": [
+        [
+          "transit",
+          5,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 26,
+      "tuple": [
+        26,
+        7,
+        4,
+        7
+      ],
+      "phases": [
+        [
+          "receipt",
+          5,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 27,
+      "tuple": [
+        27,
+        6,
+        3,
+        6
+      ],
+      "phases": [
+        [
+          "receipt",
+          5,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 28,
+      "tuple": [
+        28,
+        6,
+        5,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          6,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p8",
+        "p13",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 29,
+      "tuple": [
+        29,
+        6,
+        6,
+        6
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          -1,
+          "age"
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "fail"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 30,
+      "tuple": [
+        30,
+        6,
+        7,
+        6
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          -1,
+          "timeout"
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject",
+            "1:5:deadline": "fail"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 31,
+      "tuple": [
+        31,
+        7,
+        4,
+        7
+      ],
+      "phases": [
+        [
+          "receipt",
+          5,
+          0,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {}
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 32,
+      "tuple": [
+        32,
+        7,
+        8,
+        7
+      ],
+      "phases": [
+        [
+          "ready",
+          6,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p8",
+        "p11",
+        "p14",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 33,
+      "tuple": [
+        33,
+        7,
+        9,
+        7
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          -1,
+          "age"
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "fail"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 34,
+      "tuple": [
+        34,
+        7,
+        10,
+        7
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          -1,
+          "timeout"
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject",
+            "1:5:deadline": "fail"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 35,
+      "tuple": [
+        35,
+        6,
+        11,
+        6
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          0,
+          "content"
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p13"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 36,
+      "tuple": [
+        36,
+        6,
+        5,
+        6
+      ],
+      "phases": [
+        [
+          "pending",
+          6,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p4",
+        "p8",
+        "p13",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 37,
+      "tuple": [
+        37,
+        7,
+        12,
+        7
+      ],
+      "phases": [
+        [
+          "terminal",
+          5,
+          0,
+          "content"
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p11",
+        "p14"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "reject"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 38,
+      "tuple": [
+        38,
+        7,
+        8,
+        7
+      ],
+      "phases": [
+        [
+          "pending",
+          6,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p8",
+        "p11",
+        "p14",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 39,
+      "tuple": [
+        39,
+        6,
+        5,
+        6
+      ],
+      "phases": [
+        [
+          "ready",
+          7,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p1",
+        "p4",
+        "p8",
+        "p13",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "N#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    },
+    {
+      "location": 40,
+      "tuple": [
+        40,
+        7,
+        8,
+        7
+      ],
+      "phases": [
+        [
+          "ready",
+          7,
+          -1,
+          ""
+        ]
+      ],
+      "atoms": [
+        "p2",
+        "p8",
+        "p10",
+        "p11",
+        "p14",
+        "p15"
+      ],
+      "observations": {
+        "A": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KA-",
+            "KB",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1"
+          ],
+          "decisions": {
+            "1:2": "accept",
+            "1:2:binding": "X#1",
+            "1:2:deadline": "pass",
+            "1:2:received_age": "pass"
+          }
+        },
+        "B": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KB-",
+            "KI",
+            "M#1",
+            "N#1",
+            "X#1",
+            "Y#1"
+          ],
+          "decisions": {
+            "1:5": "accept",
+            "1:5:binding": "M#1",
+            "1:5:deadline": "pass",
+            "1:5:received_age": "pass"
+          }
+        },
+        "I": {
+          "terms": [
+            "<KA,M#1>",
+            "<KA,M#1>|<KB,Y#1>",
+            "<KA,N#1>",
+            "<KA,X#1>",
+            "<KB,M#1>",
+            "<KB,N#1>",
+            "<KB,N#1>|<KA,X#1>",
+            "<KB,X#1>",
+            "<KB,Y#1>",
+            "A",
+            "B",
+            "I",
+            "KA",
+            "KB",
+            "KI",
+            "KI-"
+          ],
+          "decisions": {}
+        }
+      }
+    }
+  ]
+}

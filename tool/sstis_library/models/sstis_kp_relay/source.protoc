@@ -1,0 +1,21 @@
+u=3;
+p=4;
+s=5;
+n=2;
+# sessions k=2, interpretations expanded into per-sid runs
+protocol;
+A,B;L:<KB,Ta|A>;D=0;G=-;
+B,A;L:<KA,Ta|Tb>;D=0;G=-;
+A,B;L:<KB,Tb>;D=0;G=-;
+
+executions;
+// run r1  # mitm1_lowe [sid=1]
+sid=1;step=1;A->I;D=0;kind=replace;tc=-;G=Ta#1;L:<KB,Ta#1|A>;
+sid=1;step=2;I->A;D=0;kind=intruder;tc=c - c[Ta#1] <= 9, c - c[Tb#1] <= 9;G=-;L:<KA,Ta#1|Tb#1>;
+sid=1;step=3;A->I;D=0;kind=replace;tc=c - c[Tb#1] <= 9;G=-;L:<KB,Tb#1>;
+
+// run r2  # mitm1_lowe [sid=2]
+sid=2;step=1;I->B;D=0;kind=intruder;tc=c - c[Ta#1] <= 9;G=-;L:<KB,Ta#1|A>;
+sid=2;step=2;B->I;D=0;kind=replace;tc=c - c[Ta#1] <= 9, c - c[Tb#1] <= 9;G=-;L:<KA,Ta#1|Tb#1>;
+sid=2;step=3;I->B;D=0;kind=intruder;tc=c - c[Tb#1] <= 9;G=-;L:<KB,Tb#1>;
+

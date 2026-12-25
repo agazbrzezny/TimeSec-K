@@ -1,0 +1,6 @@
+1. A -> B : {N1}KB
+2. B -> A : {N1}KA
+3. A -> B : {N2}KB
+4. B -> A : {N2}KA
+5. A -> B : {N3}KB
+6. B -> A : {N3}KA

@@ -1,0 +1,49 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB"
+  ],
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB"
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": []
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1",
+  "delivery_choices": {
+    "1:2": {
+      "drop": true,
+      "inject": [
+        "<KA,Nonce#1>",
+        "A"
+      ]
+    }
+  },
+  "receiver_checks": {
+    "1:2": "session_nonce"
+  },
+  "description": "User-declared initial key ownership and term generation."
+}

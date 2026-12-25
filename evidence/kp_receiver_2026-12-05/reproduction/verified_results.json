@@ -1,0 +1,4922 @@
+{
+  "status": "validated",
+  "scope": "Native exact-depth EF and complete discrete interleaved quotient of paired finite untimed ground models; no unbounded attacker or general authentication claim.",
+  "summaries": {
+    "ciphertext_shape": {
+      "states": 66,
+      "edges": 117,
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "receiver_decisions_checked": 4,
+        "local_gate_updates_checked": 188,
+        "disabled_prestate_cases": 20,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "replay_decision": {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "ciphertext_shape",
+        "delivery_label": 11,
+        "decision_label": 17,
+        "message": "<KA,Nonce#1>",
+        "expected": "<KA,Nonce#2>",
+        "match": false,
+        "receipt_location": 7,
+        "receipt_atom": "p12",
+        "accepted_location": 12,
+        "accepted_atom": "p17",
+        "rejected_location": 13,
+        "rejected_atom": "p18",
+        "outcome": "accept"
+      }
+    },
+    "session_nonce": {
+      "states": 66,
+      "edges": 117,
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "local_audit": {
+        "status": "validated",
+        "active_branches_checked": 4,
+        "active_environment_edges_checked": 7,
+        "receiver_decisions_checked": 4,
+        "local_gate_updates_checked": 188,
+        "disabled_prestate_cases": 20,
+        "scope": "Exhaustive local singleton table check using independent Horn saturation."
+      },
+      "replay_decision": {
+        "session": 2,
+        "step": 2,
+        "component": 1,
+        "receiver": "A",
+        "rule": "session_nonce",
+        "delivery_label": 11,
+        "decision_label": 17,
+        "message": "<KA,Nonce#1>",
+        "expected": "<KA,Nonce#2>",
+        "match": false,
+        "receipt_location": 7,
+        "receipt_atom": "p12",
+        "accepted_location": 12,
+        "accepted_atom": "p17",
+        "rejected_location": 13,
+        "rejected_atom": "p18",
+        "outcome": "reject"
+      }
+    }
+  },
+  "queries": [
+    {
+      "case": "ciphertext_shape",
+      "test": "normal_completion",
+      "formula": "EF(p9)",
+      "bound": 10,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "smt_sha256": "5d4b94a4b91829cb55c8b455a33a2947d1a2a78f4097f22a038134f995ae57ab",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#2>",
+              "receipt_depth": 8,
+              "decision_depth": 10,
+              "decision": "accept",
+              "matches_expected": true,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p9",
+        "steps": 10,
+        "total_elapsed": "5/8",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 4,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 11,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 16,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 11,
+            "target": 4,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Receiver accepted matching nonce"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              16
+            ],
+            "elapsed": "5/8"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 0,
+            "2": 11,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 4,
+            "3": 4,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 0,
+            "2": 11,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 0,
+            "2": 4,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 16,
+            "3": 16,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "ciphertext_shape",
+      "test": "old_response_raw_receipt",
+      "formula": "EF(p12)",
+      "bound": 16,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "smt_sha256": "0b07af03dfa2ac581e987feb7ff9588a83452c88eb92611b60bc79f0c0c5b824",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 6,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [],
+          "pending_receipts": [
+            {
+              "session": 2,
+              "step": 2,
+              "receipt_depth": 16
+            }
+          ]
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p12",
+        "steps": 16,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 6,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 10,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 6,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 6,
+            "target": 7,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 6
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 6
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 11,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "ciphertext_shape",
+      "test": "old_response_accepted",
+      "formula": "EF(p17)",
+      "bound": 18,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "smt_sha256": "80d6873cdd0146ac1ff5eb4aee3e5afa0ea005fda7f6860b4c8dcca2dad27a65",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 6,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 16,
+              "decision_depth": 18,
+              "decision": "accept",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p17",
+        "steps": 18,
+        "total_elapsed": "9/8",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 6,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 10,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 6,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 6,
+            "target": 7,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 18,
+            "elapsed": "9/8",
+            "label": 17,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 7,
+            "target": 12,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver accepted wrong ground term (terminal)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 17,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 18,
+            "kind": "action",
+            "labels": [
+              17
+            ],
+            "elapsed": "9/8"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 6
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 11,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 17,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 18,
+          "locations": {
+            "1": 3,
+            "2": 12,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 17,
+            "3": 17,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "ciphertext_shape",
+      "test": "old_response_rejected",
+      "formula": "EF(p18)",
+      "bound": 18,
+      "depth_mode": "exact",
+      "expected": "unsat",
+      "status": "unsat",
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "smt_sha256": "b50c8ef8653a220552b884141903a1fbdb68b18c7b697a397e0616bfdca2318b",
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "No satisfying location-property witness found at this bound and observation profile; NOT a proof of protocol security."
+    },
+    {
+      "case": "ciphertext_shape",
+      "test": "plaintext_rejected",
+      "formula": "EF(p21)",
+      "bound": 12,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "7598bec3b4245d023dfe89a954efac4e81fb8c24d1443368944aa8189ddcbe98",
+      "smt_sha256": "3cb29fdf99d103fac13ca5c1911da26855bdccd299ceb1ab0d0f3aae6cd77718",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "ciphertext_shape",
+              "expected": "<KA,Nonce#2>",
+              "received": "A",
+              "receipt_depth": 10,
+              "decision_depth": 12,
+              "decision": "reject",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p21",
+        "steps": 12,
+        "total_elapsed": "3/4",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 14,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 9,
+            "message": "A",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 15,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 9,
+            "target": 10,
+            "message": "A",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 19,
+            "session": 2,
+            "step": 2,
+            "phase": "reject",
+            "sender": "A",
+            "receiver": "A",
+            "source": 10,
+            "target": 16,
+            "message": "A",
+            "outcome": "Receiver rejected wrong ground term (terminal)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              14
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              15
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              19
+            ],
+            "elapsed": "3/4"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 0,
+            "2": 9,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 14,
+            "3": 0,
+            "4": 0,
+            "5": 14
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 0,
+            "2": 9,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 0,
+            "2": 10,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 15,
+            "3": 15,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 0,
+            "2": 10,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 0,
+            "2": 16,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 19,
+            "3": 19,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "session_nonce",
+      "test": "normal_completion",
+      "formula": "EF(p9)",
+      "bound": 10,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "smt_sha256": "df7571ad52f2d0eff85e0ba3cd4c8b01b1f0014037a63858615d5d8b52453052",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "session_nonce",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#2>",
+              "receipt_depth": 8,
+              "decision_depth": 10,
+              "decision": "accept",
+              "matches_expected": true,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p9",
+        "steps": 10,
+        "total_elapsed": "5/8",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 4,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "B",
+            "receiver": "A",
+            "source": 3,
+            "target": 11,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 16,
+            "session": 2,
+            "step": 2,
+            "phase": "accept",
+            "sender": "A",
+            "receiver": "A",
+            "source": 11,
+            "target": 4,
+            "message": "<KA,Nonce#2>",
+            "outcome": "Receiver accepted matching nonce"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              4
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              16
+            ],
+            "elapsed": "5/8"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 0,
+            "2": 11,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 4,
+            "3": 4,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 0,
+            "2": 11,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 0,
+            "2": 4,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 16,
+            "3": 16,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "session_nonce",
+      "test": "old_response_raw_receipt",
+      "formula": "EF(p12)",
+      "bound": 16,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "smt_sha256": "744a47ee4aa223a80575d494f828a83a63148acf14e1739d7faab7bae62e1fed",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 6,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [],
+          "pending_receipts": [
+            {
+              "session": 2,
+              "step": 2,
+              "receipt_depth": 16
+            }
+          ]
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p12",
+        "steps": 16,
+        "total_elapsed": "1",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 6,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 10,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 6,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 6,
+            "target": 7,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 1
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 6
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 2,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 6
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 11,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "session_nonce",
+      "test": "old_response_accepted",
+      "formula": "EF(p17)",
+      "bound": 18,
+      "depth_mode": "exact",
+      "expected": "unsat",
+      "status": "unsat",
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "smt_sha256": "6ef1fb97eedd13b0717ebab70519539c9496257dd484bf34146eed8a66860221",
+      "witness_audit": null,
+      "root_witness": null,
+      "interpretation": "No satisfying location-property witness found at this bound and observation profile; NOT a proof of protocol security."
+    },
+    {
+      "case": "session_nonce",
+      "test": "old_response_rejected",
+      "formula": "EF(p18)",
+      "bound": 18,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "smt_sha256": "d481ae4d674a2cc9f0d241f296df5d6c7191efaed73521b74704c39df2c6b058",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 5,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#1>"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 8,
+              "label": 1,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#1>",
+                "<KB,Nonce#1>",
+                "Nonce#1"
+              ]
+            },
+            {
+              "depth": 10,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 12,
+              "label": 6,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#1>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#1",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#1>",
+              "<KA,Nonce#2>",
+              "<KB,Nonce#1>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "session_nonce",
+              "expected": "<KA,Nonce#2>",
+              "received": "<KA,Nonce#1>",
+              "receipt_depth": 16,
+              "decision_depth": 18,
+              "decision": "reject",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p18",
+        "steps": 18,
+        "total_elapsed": "9/8",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 5,
+            "session": 1,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 1,
+            "session": 1,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#1>"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 6,
+            "session": 1,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#1>"
+          },
+          {
+            "depth": 14,
+            "elapsed": "7/8",
+            "label": 10,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 6,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 16,
+            "elapsed": "1",
+            "label": 11,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 6,
+            "target": 7,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 18,
+            "elapsed": "9/8",
+            "label": 17,
+            "session": 2,
+            "step": 2,
+            "phase": "reject",
+            "sender": "A",
+            "receiver": "A",
+            "source": 7,
+            "target": 13,
+            "message": "<KA,Nonce#1>",
+            "outcome": "Receiver rejected wrong ground term (terminal)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              5
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              1
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              6
+            ],
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 13,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 14,
+            "kind": "action",
+            "labels": [
+              10
+            ],
+            "elapsed": "7/8"
+          },
+          {
+            "depth": 15,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1"
+          },
+          {
+            "depth": 16,
+            "kind": "action",
+            "labels": [
+              11
+            ],
+            "elapsed": "1"
+          },
+          {
+            "depth": 17,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "9/8"
+          },
+          {
+            "depth": 18,
+            "kind": "action",
+            "labels": [
+              17
+            ],
+            "elapsed": "9/8"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 5,
+            "2": 0,
+            "3": 5,
+            "4": 0,
+            "5": 5
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 1,
+            "2": 1,
+            "3": 3,
+            "4": 0,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 2,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 6
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 2,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 13
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 6,
+            "2": 0,
+            "3": 0,
+            "4": 6,
+            "5": 6
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 13,
+          "locations": {
+            "1": 3,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 14,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 10,
+            "3": 0,
+            "4": 0,
+            "5": 10
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 15,
+          "locations": {
+            "1": 3,
+            "2": 6,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 16,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 11,
+            "3": 11,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 17,
+          "locations": {
+            "1": 3,
+            "2": 7,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 18,
+          "locations": {
+            "1": 3,
+            "2": 13,
+            "3": 3,
+            "4": 3,
+            "5": 15
+          },
+          "actions": {
+            "1": 0,
+            "2": 17,
+            "3": 17,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    },
+    {
+      "case": "session_nonce",
+      "test": "plaintext_rejected",
+      "formula": "EF(p21)",
+      "bound": 12,
+      "depth_mode": "exact",
+      "expected": "sat",
+      "status": "sat",
+      "model_sha256": "70fe113946ef14165f430b59d14d190d42462ba2d556ff7f3ce50bf310c16826",
+      "smt_sha256": "7c8d25ab484357816abd890a767efc37d79d65f7b8bed1d2ebba51c5e0474c37",
+      "witness_audit": {
+        "term_knowledge_audit": {
+          "status": "validated",
+          "scope": "Replayed symbolic term derivability along the concrete root witness; distinct from epistemic quantification.",
+          "knowledge_changes": [
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "A",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 2,
+              "label": 7,
+              "agent": "I",
+              "new_terms": [
+                "<KB,Nonce#2>"
+              ]
+            },
+            {
+              "depth": 4,
+              "label": 3,
+              "agent": "B",
+              "new_terms": [
+                "<KA,Nonce#2>",
+                "<KB,Nonce#2>",
+                "Nonce#2"
+              ]
+            },
+            {
+              "depth": 6,
+              "label": 8,
+              "agent": "I",
+              "new_terms": [
+                "<KA,Nonce#2>"
+              ]
+            }
+          ],
+          "final_knowledge": {
+            "A": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KA-",
+              "KB",
+              "KI",
+              "Nonce#2"
+            ],
+            "B": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KB-",
+              "KI",
+              "Nonce#2"
+            ],
+            "I": [
+              "<KA,Nonce#2>",
+              "<KB,Nonce#2>",
+              "A",
+              "B",
+              "I",
+              "KA",
+              "KB",
+              "KI",
+              "KI-"
+            ]
+          },
+          "receiver_decisions": [
+            {
+              "session": 2,
+              "step": 2,
+              "receiver": "A",
+              "rule": "session_nonce",
+              "expected": "<KA,Nonce#2>",
+              "received": "A",
+              "receipt_depth": 10,
+              "decision_depth": 12,
+              "decision": "reject",
+              "matches_expected": false,
+              "expected_nonce_known_before_receipt": true
+            }
+          ],
+          "pending_receipts": []
+        },
+        "replay_provenance": null,
+        "status": "validated",
+        "scope": "Independent exact-rational replay of the concrete root path against declared NTA transitions, clocks, synchronization and final location predicate when requested. Modal alternatives and full protocol semantics not checked.",
+        "root_atom": "p21",
+        "steps": 12,
+        "total_elapsed": "3/4",
+        "events": [
+          {
+            "depth": 2,
+            "elapsed": "1/8",
+            "label": 7,
+            "session": 2,
+            "step": 1,
+            "phase": "send",
+            "sender": "A",
+            "receiver": "B",
+            "source": 0,
+            "target": 1,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 4,
+            "elapsed": "1/4",
+            "label": 3,
+            "session": 2,
+            "step": 1,
+            "phase": "deliver",
+            "sender": "A",
+            "receiver": "B",
+            "source": 1,
+            "target": 2,
+            "message": "<KB,Nonce#2>"
+          },
+          {
+            "depth": 6,
+            "elapsed": "3/8",
+            "label": 8,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "B",
+            "receiver": "A",
+            "source": 2,
+            "target": 3,
+            "message": "<KA,Nonce#2>"
+          },
+          {
+            "depth": 8,
+            "elapsed": "1/2",
+            "label": 14,
+            "session": 2,
+            "step": 2,
+            "phase": "send",
+            "sender": "I",
+            "receiver": "A",
+            "source": 3,
+            "target": 9,
+            "message": "A",
+            "outcome": "Derivability-gated intruder injection in transit"
+          },
+          {
+            "depth": 10,
+            "elapsed": "5/8",
+            "label": 15,
+            "session": 2,
+            "step": 2,
+            "phase": "deliver",
+            "sender": "I",
+            "receiver": "A",
+            "source": 9,
+            "target": 10,
+            "message": "A",
+            "outcome": "Raw receipt; receiver check pending"
+          },
+          {
+            "depth": 12,
+            "elapsed": "3/4",
+            "label": 19,
+            "session": 2,
+            "step": 2,
+            "phase": "reject",
+            "sender": "A",
+            "receiver": "A",
+            "source": 10,
+            "target": 16,
+            "message": "A",
+            "outcome": "Receiver rejected wrong ground term (terminal)"
+          }
+        ],
+        "timeline": [
+          {
+            "depth": 1,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 2,
+            "kind": "action",
+            "labels": [
+              7
+            ],
+            "elapsed": "1/8"
+          },
+          {
+            "depth": 3,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 4,
+            "kind": "action",
+            "labels": [
+              3
+            ],
+            "elapsed": "1/4"
+          },
+          {
+            "depth": 5,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 6,
+            "kind": "action",
+            "labels": [
+              8
+            ],
+            "elapsed": "3/8"
+          },
+          {
+            "depth": 7,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 8,
+            "kind": "action",
+            "labels": [
+              14
+            ],
+            "elapsed": "1/2"
+          },
+          {
+            "depth": 9,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 10,
+            "kind": "action",
+            "labels": [
+              15
+            ],
+            "elapsed": "5/8"
+          },
+          {
+            "depth": 11,
+            "kind": "time",
+            "delta": "1/8",
+            "elapsed": "3/4"
+          },
+          {
+            "depth": 12,
+            "kind": "action",
+            "labels": [
+              19
+            ],
+            "elapsed": "3/4"
+          }
+        ]
+      },
+      "root_witness": [
+        {
+          "depth": 0,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 1,
+          "locations": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 2,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 7,
+            "3": 7,
+            "4": 0,
+            "5": 7
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 3,
+          "locations": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 4,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 3,
+            "3": 0,
+            "4": 3,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 5,
+          "locations": {
+            "1": 0,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 3
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 6,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 8,
+            "3": 0,
+            "4": 8,
+            "5": 8
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 7,
+          "locations": {
+            "1": 0,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 8,
+          "locations": {
+            "1": 0,
+            "2": 9,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 14,
+            "3": 0,
+            "4": 0,
+            "5": 14
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 9,
+          "locations": {
+            "1": 0,
+            "2": 9,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 10,
+          "locations": {
+            "1": 0,
+            "2": 10,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 15,
+            "3": 15,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        },
+        {
+          "depth": 11,
+          "locations": {
+            "1": 0,
+            "2": 10,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "(/ 1.0 8.0)"
+        },
+        {
+          "depth": 12,
+          "locations": {
+            "1": 0,
+            "2": 16,
+            "3": 2,
+            "4": 2,
+            "5": 10
+          },
+          "actions": {
+            "1": 0,
+            "2": 19,
+            "3": 19,
+            "4": 0,
+            "5": 0
+          },
+          "time_value": "0.0"
+        }
+      ],
+      "interpretation": "A bounded witness satisfies this bounded location-property query. This is NOT a verified attack or protocol authentication."
+    }
+  ]
+}

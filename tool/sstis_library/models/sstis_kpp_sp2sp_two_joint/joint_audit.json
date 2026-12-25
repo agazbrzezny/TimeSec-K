@@ -1,0 +1,9 @@
+{
+  "status": "validated",
+  "bundles": 48,
+  "multi_event_bundles": 36,
+  "environment_edges_checked": 112,
+  "local_gate_updates_checked": 3828,
+  "disabled_prestate_cases": 272,
+  "scope": "Exhaustive local finite compilation audit using an independent Horn-rule saturation algorithm; no claim about unbounded term algebra or all TIS models."
+}

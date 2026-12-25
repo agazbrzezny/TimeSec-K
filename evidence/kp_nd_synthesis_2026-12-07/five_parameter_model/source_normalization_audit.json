@@ -1,0 +1,96 @@
+{
+  "age_guard_count": 0,
+  "extra_generation_count": 3,
+  "ground_steps": 6,
+  "rows": [
+    {
+      "delay": 0,
+      "extra_generation": [
+        "N1#1"
+      ],
+      "receiver": "B",
+      "sender": "A",
+      "session": 1,
+      "step": 1,
+      "term": "<KB,N1#1>",
+      "timed_generation": [],
+      "uses": []
+    },
+    {
+      "delay": 0,
+      "extra_generation": [],
+      "receiver": "A",
+      "sender": "B",
+      "session": 1,
+      "step": 2,
+      "term": "<KA,N1#1>",
+      "timed_generation": [],
+      "uses": []
+    },
+    {
+      "delay": 0,
+      "extra_generation": [
+        "N2#1"
+      ],
+      "receiver": "B",
+      "sender": "A",
+      "session": 1,
+      "step": 3,
+      "term": "<KB,N2#1>",
+      "timed_generation": [],
+      "uses": []
+    },
+    {
+      "delay": 0,
+      "extra_generation": [],
+      "receiver": "A",
+      "sender": "B",
+      "session": 1,
+      "step": 4,
+      "term": "<KA,N2#1>",
+      "timed_generation": [],
+      "uses": []
+    },
+    {
+      "delay": 0,
+      "extra_generation": [
+        "N3#1"
+      ],
+      "receiver": "B",
+      "sender": "A",
+      "session": 1,
+      "step": 5,
+      "term": "<KB,N3#1>",
+      "timed_generation": [],
+      "uses": []
+    },
+    {
+      "delay": 0,
+      "extra_generation": [],
+      "receiver": "A",
+      "sender": "B",
+      "session": 1,
+      "step": 6,
+      "term": "<KA,N3#1>",
+      "timed_generation": [],
+      "uses": []
+    }
+  ],
+  "scope": "finite unmodified reference schedule; syntactic instantiation, not a security verdict",
+  "settings": {
+    "delays": {},
+    "lifetimes": {},
+    "scenario": "honest",
+    "session_vars": "N1;N2;N3",
+    "sessions": 1
+  },
+  "skeleton_steps": 6,
+  "source_sha256": {
+    "interpretations.json": "78c1f25ebd1e3135d90920ca06998e3531fd87524337dcf5205d5dd77dede07d",
+    "protocol.ab": "2780cf5dc42968516674710bfdddeb7d99556e33316b15d189f73419bdff151b",
+    "source.protoc": "8c95f6543a41605a400be0868155ce55c372fd5e214262decf8c95632782a68a"
+  },
+  "status": "validated",
+  "timed_generation_count": 0,
+  "version": "kp-reference-normalization-v1"
+}

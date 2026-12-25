@@ -1,0 +1,58 @@
+{
+  "agents": [
+    "A",
+    "B",
+    "I"
+  ],
+  "public": [
+    "A",
+    "B",
+    "I",
+    "KA",
+    "KB",
+    "KI"
+  ],
+  "inverses": {
+    "KA": "KA-",
+    "KA-": "KA",
+    "KB": "KB-",
+    "KB-": "KB",
+    "KI": "KI-",
+    "KI-": "KI"
+  },
+  "initial": {
+    "A": [
+      "KA-"
+    ],
+    "B": [
+      "KB-"
+    ],
+    "I": [
+      "KI-"
+    ]
+  },
+  "extra_generation": {
+    "1:1": [
+      "Nonce#1"
+    ]
+  },
+  "timed_generation": {},
+  "target_term": "Nonce#1",
+  "delivery_choices": {
+    "1:2": {
+      "drop": true,
+      "inject": [
+        "<KA,Nonce#1>",
+        "A"
+      ]
+    }
+  },
+  "description": "Idealised actual nonce age from unique generation; no response deadline; clocks hidden, own verdict observed.",
+  "receiver_checks": {
+    "1:2": "session_nonce"
+  },
+  "observe_receiver_decisions": true,
+  "received_term_max_age": {
+    "1:2": 3
+  }
+}

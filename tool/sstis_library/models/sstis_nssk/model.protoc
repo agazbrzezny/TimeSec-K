@@ -1,0 +1,27 @@
+u=3;
+p=4;
+s=5;
+n=2;
+# sessions k=2, interpretations expanded into per-sid runs
+protocol;
+A,S;L:A|B|Ta;D=0;G=-;
+S,A;L:<KAS,Ta|B|KAB|<KBS,KAB|A>>;D=0;G=-;
+A,B;L:<KBS,KAB|A>;D=0;G=-;
+B,A;L:<KAB,Tb>;D=0;G=-;
+A,B;L:<KAB,Tb|OK>;D=0;G=-;
+
+executions;
+// run r1  # honest [sid=1]
+sid=1;step=1;A->S;D=0;kind=honest;tc=-;G=-;L:A|B|Ta;
+sid=1;step=2;S->A;D=0;kind=honest;tc=-;G=-;L:<KAS,Ta|B|KAB|<KBS,KAB|A>>;
+sid=1;step=3;A->B;D=0;kind=honest;tc=-;G=-;L:<KBS,KAB|A>;
+sid=1;step=4;B->A;D=0;kind=honest;tc=-;G=-;L:<KAB,Tb>;
+sid=1;step=5;A->B;D=0;kind=honest;tc=-;G=-;L:<KAB,Tb|OK>;
+
+// run r2  # honest [sid=2]
+sid=2;step=1;A->S;D=0;kind=honest;tc=-;G=-;L:A|B|Ta;
+sid=2;step=2;S->A;D=0;kind=honest;tc=-;G=-;L:<KAS,Ta|B|KAB|<KBS,KAB|A>>;
+sid=2;step=3;A->B;D=0;kind=honest;tc=-;G=-;L:<KBS,KAB|A>;
+sid=2;step=4;B->A;D=0;kind=honest;tc=-;G=-;L:<KAB,Tb>;
+sid=2;step=5;A->B;D=0;kind=honest;tc=-;G=-;L:<KAB,Tb|OK>;
+

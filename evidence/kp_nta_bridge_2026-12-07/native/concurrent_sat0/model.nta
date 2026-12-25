@@ -1,0 +1,4803 @@
+network
+
+clocks 2
+# c[Nonce#1] -> x0
+# c[Nonce#2] -> x1
+
+automaton #1
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+location 10
+end
+location 11
+end
+location 12
+end
+location 13
+end
+location 14
+end
+location 15
+end
+location 16
+end
+location 17
+end
+location 18
+end
+location 19
+end
+location 20
+end
+location 21
+end
+location 22
+end
+location 23
+end
+location 24
+end
+location 25
+end
+location 26
+end
+location 27
+end
+location 28
+end
+location 29
+end
+location 30
+end
+location 31
+end
+location 32
+end
+location 33
+end
+location 34
+end
+location 35
+end
+location 36
+end
+location 37
+end
+location 38
+end
+location 39
+end
+location 40
+end
+location 41
+end
+location 42
+end
+location 43
+end
+location 44
+end
+location 45
+end
+location 46
+end
+location 47
+end
+location 48
+end
+location 49
+end
+location 50
+end
+location 51
+end
+location 52
+end
+location 53
+end
+location 54
+end
+location 55
+end
+location 56
+end
+location 57
+end
+location 58
+end
+location 59
+end
+location 60
+end
+location 61
+end
+location 62
+end
+location 63
+end
+location 64
+end
+location 65
+end
+location 66
+end
+location 67
+end
+location 68
+end
+location 69
+end
+location 70
+end
+location 71
+end
+location 72
+end
+location 73
+end
+location 74
+end
+location 75
+end
+location 76
+end
+location 77
+end
+location 78
+end
+location 79
+end
+location 80
+end
+location 81
+end
+location 82
+end
+location 83
+end
+location 84
+end
+location 85
+end
+location 86
+end
+location 87
+end
+location 88
+end
+location 89
+end
+location 90
+end
+location 91
+end
+location 92
+end
+location 93
+end
+location 94
+end
+location 95
+end
+location 96
+end
+location 97
+end
+location 98
+end
+location 99
+end
+location 100
+end
+location 101
+end
+location 102
+end
+location 103
+end
+location 104
+end
+location 105
+end
+location 106
+end
+location 107
+end
+location 108
+end
+location 109
+end
+location 110
+end
+location 111
+end
+location 112
+end
+location 113
+end
+location 114
+end
+location 115
+end
+location 116
+end
+location 117
+end
+location 118
+end
+location 119
+end
+location 120
+end
+location 121
+end
+location 122
+end
+location 123
+end
+location 124
+end
+location 125
+end
+location 126
+end
+location 127
+end
+location 128
+end
+location 129
+end
+location 130
+end
+location 131
+end
+location 132
+end
+location 133
+end
+location 134
+end
+location 135
+end
+location 136
+end
+location 137
+end
+location 138
+end
+location 139
+end
+location 140
+end
+location 141
+end
+location 142
+end
+location 143
+end
+location 144
+end
+location 145
+end
+location 146
+end
+location 147
+end
+location 148
+end
+location 149
+end
+location 150
+end
+location 151
+end
+location 152
+end
+location 153
+end
+location 154
+end
+location 155
+end
+location 156
+end
+location 157
+end
+location 158
+end
+location 159
+end
+location 160
+end
+location 161
+end
+location 162
+end
+location 163
+end
+location 164
+end
+location 165
+end
+location 166
+end
+location 167
+end
+location 168
+end
+location 169
+end
+location 170
+end
+location 171
+end
+location 172
+end
+location 173
+end
+location 174
+end
+location 175
+end
+location 176
+end
+location 177
+end
+location 178
+end
+location 179
+end
+location 180
+end
+location 181
+end
+location 182
+end
+location 183
+end
+location 184
+end
+location 185
+end
+location 186
+end
+location 187
+end
+location 188
+end
+location 189
+end
+location 190
+end
+location 191
+end
+location 192
+end
+location 193
+end
+location 194
+end
+location 195
+end
+location 196
+end
+location 197
+end
+location 198
+end
+location 199
+end
+location 200
+end
+location 201
+end
+location 202
+end
+location 203
+end
+location 204
+end
+location 205
+end
+location 206
+end
+location 207
+end
+location 208
+end
+location 209
+end
+location 210
+end
+location 211
+end
+location 212
+end
+location 213
+end
+location 214
+end
+location 215
+end
+location 216
+end
+location 217
+end
+location 218
+end
+location 219
+end
+location 220
+end
+location 221
+end
+location 222
+end
+location 223
+end
+location 224
+end
+location 225
+end
+location 226
+end
+location 227
+end
+location 228
+end
+location 229
+end
+location 230
+end
+location 231
+end
+location 232
+end
+location 233
+end
+location 234
+end
+location 235
+end
+location 236
+end
+location 237
+end
+location 238
+end
+location 239
+end
+location 240
+end
+location 241
+end
+location 242
+end
+location 243
+end
+location 244
+end
+location 245
+end
+location 246
+end
+transition 0 1 1
+reset x0
+end
+transition 0 2 2
+reset x1
+end
+transition 1 3 3
+end
+transition 1 4 4
+reset x1
+end
+transition 2 4 5
+reset x0
+end
+transition 2 5 6
+end
+transition 3 6 7
+end
+transition 3 7 8
+reset x1
+end
+transition 4 7 9
+end
+transition 4 8 10
+end
+transition 5 8 11
+reset x0
+end
+transition 5 9 12
+end
+transition 6 10 13
+end
+transition 6 11 14
+reset x1
+end
+transition 7 11 15
+end
+transition 7 12 16
+end
+transition 8 12 17
+end
+transition 8 13 18
+end
+transition 9 13 19
+reset x0
+end
+transition 9 14 20
+end
+transition 10 15 21
+x0 <= 5
+x0 <= 5
+end
+transition 10 16 22
+x0 <= 5
+x0 > 5
+end
+transition 10 17 23
+x0 > 5
+end
+transition 10 18 24
+reset x1
+end
+transition 11 18 25
+end
+transition 11 19 26
+end
+transition 12 19 27
+end
+transition 12 20 28
+end
+transition 13 20 29
+end
+transition 13 21 30
+end
+transition 14 21 31
+reset x0
+end
+transition 14 22 32
+x1 <= 5
+x1 <= 5
+end
+transition 14 23 33
+x1 <= 5
+x1 > 5
+end
+transition 14 24 34
+x1 > 5
+end
+transition 15 25 35
+end
+transition 15 26 36
+reset x1
+end
+transition 16 27 37
+reset x1
+end
+transition 17 28 38
+reset x1
+end
+transition 18 26 39
+x0 <= 5
+x0 <= 5
+end
+transition 18 27 40
+x0 <= 5
+x0 > 5
+end
+transition 18 28 41
+x0 > 5
+end
+transition 18 29 42
+end
+transition 19 29 43
+end
+transition 19 30 44
+end
+transition 20 30 45
+end
+transition 20 31 46
+end
+transition 21 31 47
+end
+transition 21 32 48
+x1 <= 5
+x1 <= 5
+end
+transition 21 33 49
+x1 <= 5
+x1 > 5
+end
+transition 21 34 50
+x1 > 5
+end
+transition 22 32 51
+reset x0
+end
+transition 22 35 52
+end
+transition 23 33 53
+reset x0
+end
+transition 24 34 54
+reset x0
+end
+transition 25 36 55
+end
+transition 25 37 56
+reset x1
+end
+transition 26 37 57
+end
+transition 26 38 58
+end
+transition 27 39 59
+end
+transition 28 40 60
+end
+transition 29 38 61
+x0 <= 5
+x0 <= 5
+end
+transition 29 39 62
+x0 <= 5
+x0 > 5
+end
+transition 29 40 63
+x0 > 5
+end
+transition 29 41 64
+end
+transition 30 42 65
+end
+transition 30 41 66
+end
+transition 30 43 67
+end
+transition 30 44 68
+end
+transition 31 44 69
+end
+transition 31 45 70
+x1 <= 5
+x1 <= 5
+end
+transition 31 46 71
+x1 <= 5
+x1 > 5
+end
+transition 31 47 72
+x1 > 5
+end
+transition 32 45 73
+end
+transition 32 48 74
+end
+transition 33 46 75
+end
+transition 34 47 76
+end
+transition 35 48 77
+reset x0
+end
+transition 35 49 78
+end
+transition 36 50 79
+reset x1
+end
+transition 37 50 80
+end
+transition 37 51 81
+end
+transition 38 51 82
+end
+transition 38 52 83
+end
+transition 39 53 84
+end
+transition 40 54 85
+end
+transition 41 52 86
+x0 <= 5
+x0 <= 5
+end
+transition 41 53 87
+x0 <= 5
+x0 > 5
+end
+transition 41 54 88
+x0 > 5
+end
+transition 41 55 89
+end
+transition 41 56 90
+end
+transition 42 57 91
+end
+transition 42 58 92
+end
+transition 42 59 93
+end
+transition 43 58 94
+end
+transition 43 55 95
+end
+transition 43 60 96
+end
+transition 44 59 97
+end
+transition 44 56 98
+end
+transition 44 61 99
+x1 <= 5
+x1 <= 5
+end
+transition 44 62 100
+x1 <= 5
+x1 > 5
+end
+transition 44 63 101
+x1 > 5
+end
+transition 45 61 102
+end
+transition 45 64 103
+end
+transition 46 62 104
+end
+transition 47 63 105
+end
+transition 48 64 106
+end
+transition 48 65 107
+end
+transition 49 65 108
+reset x0
+end
+transition 50 66 109
+end
+transition 51 66 110
+end
+transition 51 67 111
+end
+transition 52 67 112
+end
+transition 52 68 113
+end
+transition 52 69 114
+end
+transition 53 70 115
+end
+transition 53 71 116
+end
+transition 54 72 117
+end
+transition 54 73 118
+end
+transition 55 68 119
+x0 <= 5
+x0 <= 5
+end
+transition 55 70 120
+x0 <= 5
+x0 > 5
+end
+transition 55 72 121
+x0 > 5
+end
+transition 55 74 122
+end
+transition 56 69 123
+x0 <= 5
+x0 <= 5
+end
+transition 56 71 124
+x0 <= 5
+x0 > 5
+end
+transition 56 73 125
+x0 > 5
+end
+transition 56 75 126
+x1 <= 5
+x1 <= 5
+end
+transition 56 76 127
+x1 <= 5
+x1 > 5
+end
+transition 56 77 128
+x1 > 5
+end
+transition 57 78 129
+x0 <= 5
+x1 <= 5
+end
+transition 57 79 130
+x0 <= 5
+x1 > 5
+end
+transition 57 80 131
+x0 > 5
+end
+transition 57 81 132
+end
+transition 57 82 133
+end
+transition 58 81 134
+end
+transition 58 83 135
+end
+transition 59 82 136
+end
+transition 59 84 137
+x1 <= 5
+x1 <= 5
+end
+transition 59 85 138
+x1 <= 5
+x1 > 5
+end
+transition 59 86 139
+x1 > 5
+end
+transition 60 83 140
+end
+transition 60 74 141
+end
+transition 60 87 142
+x1 <= 5
+x0 <= 5
+end
+transition 60 88 143
+x1 <= 5
+x0 > 5
+end
+transition 60 89 144
+x1 > 5
+end
+transition 61 84 145
+end
+transition 61 75 146
+end
+transition 61 90 147
+end
+transition 62 85 148
+end
+transition 62 76 149
+end
+transition 63 86 150
+end
+transition 63 77 151
+end
+transition 64 90 152
+end
+transition 64 91 153
+end
+transition 65 91 154
+end
+transition 66 92 155
+end
+transition 67 92 156
+end
+transition 67 93 157
+end
+transition 67 94 158
+end
+transition 68 93 159
+end
+transition 68 95 160
+end
+transition 69 94 161
+end
+transition 69 96 162
+x1 <= 5
+x1 <= 5
+end
+transition 69 97 163
+x1 <= 5
+x1 > 5
+end
+transition 69 98 164
+x1 > 5
+end
+transition 70 99 165
+end
+transition 71 100 166
+x1 <= 5
+x1 <= 5
+end
+transition 71 101 167
+x1 <= 5
+x1 > 5
+end
+transition 71 102 168
+x1 > 5
+end
+transition 72 103 169
+end
+transition 73 104 170
+x1 <= 5
+x1 <= 5
+end
+transition 73 105 171
+x1 <= 5
+x1 > 5
+end
+transition 73 106 172
+x1 > 5
+end
+transition 74 95 173
+x0 <= 5
+x0 <= 5
+end
+transition 74 99 174
+x0 <= 5
+x0 > 5
+end
+transition 74 103 175
+x0 > 5
+end
+transition 74 107 176
+x1 <= 5
+x0 <= 5
+end
+transition 74 108 177
+x1 <= 5
+x0 > 5
+end
+transition 74 109 178
+x1 > 5
+end
+transition 75 96 179
+x0 <= 5
+x0 <= 5
+end
+transition 75 100 180
+x0 <= 5
+x0 > 5
+end
+transition 75 104 181
+x0 > 5
+end
+transition 75 110 182
+end
+transition 76 97 183
+x0 <= 5
+x0 <= 5
+end
+transition 76 101 184
+x0 <= 5
+x0 > 5
+end
+transition 76 105 185
+x0 > 5
+end
+transition 77 98 186
+x0 <= 5
+x0 <= 5
+end
+transition 77 102 187
+x0 <= 5
+x0 > 5
+end
+transition 77 106 188
+x0 > 5
+end
+transition 78 111 189
+end
+transition 78 112 190
+end
+transition 78 113 191
+end
+transition 79 114 192
+end
+transition 79 115 193
+end
+transition 80 116 194
+end
+transition 80 117 195
+end
+transition 81 112 196
+x0 <= 5
+x1 <= 5
+end
+transition 81 114 197
+x0 <= 5
+x1 > 5
+end
+transition 81 116 198
+x0 > 5
+end
+transition 81 118 199
+end
+transition 82 113 200
+x0 <= 5
+x1 <= 5
+end
+transition 82 115 201
+x0 <= 5
+x1 > 5
+end
+transition 82 117 202
+x0 > 5
+end
+transition 82 119 203
+x1 <= 5
+x1 <= 5
+end
+transition 82 120 204
+x1 <= 5
+x1 > 5
+end
+transition 82 121 205
+x1 > 5
+end
+transition 83 118 206
+end
+transition 83 122 207
+x1 <= 5
+x0 <= 5
+end
+transition 83 123 208
+x1 <= 5
+x0 > 5
+end
+transition 83 124 209
+x1 > 5
+end
+transition 84 119 210
+end
+transition 84 125 211
+end
+transition 85 120 212
+end
+transition 86 121 213
+end
+transition 87 122 214
+end
+transition 87 107 215
+end
+transition 87 126 216
+end
+transition 88 123 217
+end
+transition 88 108 218
+end
+transition 89 124 219
+end
+transition 89 109 220
+end
+transition 90 125 221
+end
+transition 90 110 222
+end
+transition 90 127 223
+end
+transition 91 127 224
+end
+transition 92 128 225
+end
+transition 92 129 226
+end
+transition 93 128 227
+end
+transition 93 130 228
+end
+transition 94 129 229
+end
+transition 94 131 230
+x1 <= 5
+x1 <= 5
+end
+transition 94 132 231
+x1 <= 5
+x1 > 5
+end
+transition 94 133 232
+x1 > 5
+end
+transition 95 130 233
+end
+transition 95 134 234
+x1 <= 5
+x0 <= 5
+end
+transition 95 135 235
+x1 <= 5
+x0 > 5
+end
+transition 95 136 236
+x1 > 5
+end
+transition 96 131 237
+end
+transition 96 137 238
+end
+transition 97 132 239
+end
+transition 98 133 240
+end
+transition 99 138 241
+x1 <= 5
+x0 <= 5
+end
+transition 99 139 242
+x1 <= 5
+x0 > 5
+end
+transition 99 140 243
+x1 > 5
+end
+transition 100 141 244
+end
+transition 103 142 245
+x1 <= 5
+x0 <= 5
+end
+transition 103 143 246
+x1 <= 5
+x0 > 5
+end
+transition 103 144 247
+x1 > 5
+end
+transition 104 145 248
+end
+transition 107 134 249
+x0 <= 5
+x0 <= 5
+end
+transition 107 138 250
+x0 <= 5
+x0 > 5
+end
+transition 107 142 251
+x0 > 5
+end
+transition 107 146 252
+end
+transition 108 135 253
+x0 <= 5
+x0 <= 5
+end
+transition 108 139 254
+x0 <= 5
+x0 > 5
+end
+transition 108 143 255
+x0 > 5
+end
+transition 109 136 256
+x0 <= 5
+x0 <= 5
+end
+transition 109 140 257
+x0 <= 5
+x0 > 5
+end
+transition 109 144 258
+x0 > 5
+end
+transition 110 137 259
+x0 <= 5
+x0 <= 5
+end
+transition 110 141 260
+x0 <= 5
+x0 > 5
+end
+transition 110 145 261
+x0 > 5
+end
+transition 110 147 262
+end
+transition 111 148 263
+end
+transition 111 149 264
+end
+transition 111 150 265
+end
+transition 112 149 266
+end
+transition 112 151 267
+end
+transition 113 150 268
+end
+transition 113 152 269
+x1 <= 5
+x1 <= 5
+end
+transition 113 153 270
+x1 <= 5
+x1 > 5
+end
+transition 113 154 271
+x1 > 5
+end
+transition 114 155 272
+end
+transition 115 156 273
+x1 <= 5
+x1 <= 5
+end
+transition 115 157 274
+x1 <= 5
+x1 > 5
+end
+transition 115 158 275
+x1 > 5
+end
+transition 116 159 276
+end
+transition 117 160 277
+x1 <= 5
+x1 <= 5
+end
+transition 117 161 278
+x1 <= 5
+x1 > 5
+end
+transition 117 162 279
+x1 > 5
+end
+transition 118 151 280
+x0 <= 5
+x1 <= 5
+end
+transition 118 155 281
+x0 <= 5
+x1 > 5
+end
+transition 118 159 282
+x0 > 5
+end
+transition 118 163 283
+x1 <= 5
+x0 <= 5
+end
+transition 118 164 284
+x1 <= 5
+x0 > 5
+end
+transition 118 165 285
+x1 > 5
+end
+transition 119 152 286
+x0 <= 5
+x1 <= 5
+end
+transition 119 156 287
+x0 <= 5
+x1 > 5
+end
+transition 119 160 288
+x0 > 5
+end
+transition 119 166 289
+end
+transition 120 153 290
+x0 <= 5
+x1 <= 5
+end
+transition 120 157 291
+x0 <= 5
+x1 > 5
+end
+transition 120 161 292
+x0 > 5
+end
+transition 121 154 293
+x0 <= 5
+x1 <= 5
+end
+transition 121 158 294
+x0 <= 5
+x1 > 5
+end
+transition 121 162 295
+x0 > 5
+end
+transition 122 163 296
+end
+transition 122 167 297
+end
+transition 123 164 298
+end
+transition 124 165 299
+end
+transition 125 166 300
+end
+transition 125 168 301
+end
+transition 126 167 302
+end
+transition 126 146 303
+end
+transition 126 169 304
+end
+transition 127 168 305
+end
+transition 127 147 306
+end
+transition 128 170 307
+end
+transition 129 171 308
+x1 <= 5
+x1 <= 5
+end
+transition 129 172 309
+x1 <= 5
+x1 > 5
+end
+transition 129 173 310
+x1 > 5
+end
+transition 130 170 311
+end
+transition 130 174 312
+x1 <= 5
+x0 <= 5
+end
+transition 130 175 313
+x1 <= 5
+x0 > 5
+end
+transition 130 176 314
+x1 > 5
+end
+transition 131 171 315
+end
+transition 131 177 316
+end
+transition 132 172 317
+end
+transition 133 173 318
+end
+transition 134 174 319
+end
+transition 134 178 320
+end
+transition 135 175 321
+end
+transition 136 176 322
+end
+transition 137 177 323
+end
+transition 137 179 324
+end
+transition 138 180 325
+end
+transition 141 181 326
+end
+transition 142 182 327
+end
+transition 145 183 328
+end
+transition 146 178 329
+x0 <= 5
+x0 <= 5
+end
+transition 146 180 330
+x0 <= 5
+x0 > 5
+end
+transition 146 182 331
+x0 > 5
+end
+transition 146 184 332
+end
+transition 147 179 333
+x0 <= 5
+x0 <= 5
+end
+transition 147 181 334
+x0 <= 5
+x0 > 5
+end
+transition 147 183 335
+x0 > 5
+end
+transition 148 185 336
+end
+transition 148 186 337
+end
+transition 149 185 338
+end
+transition 149 187 339
+end
+transition 150 186 340
+end
+transition 150 188 341
+x1 <= 5
+x1 <= 5
+end
+transition 150 189 342
+x1 <= 5
+x1 > 5
+end
+transition 150 190 343
+x1 > 5
+end
+transition 151 187 344
+end
+transition 151 191 345
+x1 <= 5
+x0 <= 5
+end
+transition 151 192 346
+x1 <= 5
+x0 > 5
+end
+transition 151 193 347
+x1 > 5
+end
+transition 152 188 348
+end
+transition 152 194 349
+end
+transition 153 189 350
+end
+transition 154 190 351
+end
+transition 155 195 352
+x1 <= 5
+x0 <= 5
+end
+transition 155 196 353
+x1 <= 5
+x0 > 5
+end
+transition 155 197 354
+x1 > 5
+end
+transition 156 198 355
+end
+transition 159 199 356
+x1 <= 5
+x0 <= 5
+end
+transition 159 200 357
+x1 <= 5
+x0 > 5
+end
+transition 159 201 358
+x1 > 5
+end
+transition 160 202 359
+end
+transition 163 191 360
+x0 <= 5
+x1 <= 5
+end
+transition 163 195 361
+x0 <= 5
+x1 > 5
+end
+transition 163 199 362
+x0 > 5
+end
+transition 163 203 363
+end
+transition 164 192 364
+x0 <= 5
+x1 <= 5
+end
+transition 164 196 365
+x0 <= 5
+x1 > 5
+end
+transition 164 200 366
+x0 > 5
+end
+transition 165 193 367
+x0 <= 5
+x1 <= 5
+end
+transition 165 197 368
+x0 <= 5
+x1 > 5
+end
+transition 165 201 369
+x0 > 5
+end
+transition 166 194 370
+x0 <= 5
+x1 <= 5
+end
+transition 166 198 371
+x0 <= 5
+x1 > 5
+end
+transition 166 202 372
+x0 > 5
+end
+transition 166 204 373
+end
+transition 167 203 374
+end
+transition 167 205 375
+end
+transition 168 204 376
+end
+transition 169 205 377
+end
+transition 169 184 378
+end
+transition 170 206 379
+x1 <= 5
+x0 <= 5
+end
+transition 170 207 380
+x1 <= 5
+x0 > 5
+end
+transition 170 208 381
+x1 > 5
+end
+transition 171 209 382
+end
+transition 174 206 383
+end
+transition 174 210 384
+end
+transition 175 207 385
+end
+transition 176 208 386
+end
+transition 177 209 387
+end
+transition 177 211 388
+end
+transition 178 210 389
+end
+transition 178 212 390
+end
+transition 179 211 391
+end
+transition 180 213 392
+end
+transition 182 214 393
+end
+transition 184 212 394
+x0 <= 5
+x0 <= 5
+end
+transition 184 213 395
+x0 <= 5
+x0 > 5
+end
+transition 184 214 396
+x0 > 5
+end
+transition 185 215 397
+end
+transition 186 216 398
+x1 <= 5
+x1 <= 5
+end
+transition 186 217 399
+x1 <= 5
+x1 > 5
+end
+transition 186 218 400
+x1 > 5
+end
+transition 187 215 401
+end
+transition 187 219 402
+x1 <= 5
+x0 <= 5
+end
+transition 187 220 403
+x1 <= 5
+x0 > 5
+end
+transition 187 221 404
+x1 > 5
+end
+transition 188 216 405
+end
+transition 188 222 406
+end
+transition 189 217 407
+end
+transition 190 218 408
+end
+transition 191 219 409
+end
+transition 191 223 410
+end
+transition 192 220 411
+end
+transition 193 221 412
+end
+transition 194 222 413
+end
+transition 194 224 414
+end
+transition 195 225 415
+end
+transition 198 226 416
+end
+transition 199 227 417
+end
+transition 202 228 418
+end
+transition 203 223 419
+x0 <= 5
+x1 <= 5
+end
+transition 203 225 420
+x0 <= 5
+x1 > 5
+end
+transition 203 227 421
+x0 > 5
+end
+transition 203 229 422
+end
+transition 204 224 423
+x0 <= 5
+x1 <= 5
+end
+transition 204 226 424
+x0 <= 5
+x1 > 5
+end
+transition 204 228 425
+x0 > 5
+end
+transition 205 229 426
+end
+transition 206 230 427
+end
+transition 209 231 428
+end
+transition 210 230 429
+end
+transition 210 232 430
+end
+transition 211 231 431
+end
+transition 212 232 432
+end
+transition 215 233 433
+x1 <= 5
+x0 <= 5
+end
+transition 215 234 434
+x1 <= 5
+x0 > 5
+end
+transition 215 235 435
+x1 > 5
+end
+transition 216 236 436
+end
+transition 219 233 437
+end
+transition 219 237 438
+end
+transition 220 234 439
+end
+transition 221 235 440
+end
+transition 222 236 441
+end
+transition 222 238 442
+end
+transition 223 237 443
+end
+transition 223 239 444
+end
+transition 224 238 445
+end
+transition 225 240 446
+end
+transition 227 241 447
+end
+transition 229 239 448
+x0 <= 5
+x1 <= 5
+end
+transition 229 240 449
+x0 <= 5
+x1 > 5
+end
+transition 229 241 450
+x0 > 5
+end
+transition 230 242 451
+end
+transition 232 242 452
+end
+transition 233 243 453
+end
+transition 236 244 454
+end
+transition 237 243 455
+end
+transition 237 245 456
+end
+transition 238 244 457
+end
+transition 239 245 458
+end
+transition 243 246 459
+end
+transition 245 246 460
+end
+valuation
+15 4 12
+22 8 15
+25 4 12
+26 4 12
+32 8 15
+35 8 15
+36 4 12
+37 4 12
+38 4 12
+45 8 15
+48 8 15
+49 8 15
+50 4 12
+51 4 12
+52 4 12
+61 8 15
+64 8 15
+65 8 15
+66 4 12
+67 4 12
+68 4 12
+69 4 12
+75 8 15
+78 2 13
+79 3
+80 5
+84 8 15
+87 6 14
+88 7
+89 9
+90 8 15
+91 8 15
+92 4 12
+93 4 12
+94 4 12
+95 4 12
+96 4 8 12 15
+97 4 12
+98 4 12
+100 8 15
+104 8 15
+107 6 14
+108 7
+109 9
+110 8 15
+111 2 13
+112 2 13
+113 2 13
+114 3
+115 3
+116 5
+117 5
+119 8 15
+122 6 14
+123 7
+124 9
+125 8 15
+126 6 14
+127 8 15
+128 4 12
+129 4 12
+130 4 12
+131 4 8 12 15
+132 4 12
+133 4 12
+134 4 6 12 14
+135 4 7 12
+136 4 9 12
+137 4 8 12 15
+138 6 14
+139 7
+140 9
+141 8 15
+142 6 14
+143 7
+144 9
+145 8 15
+146 6 14
+147 8 15
+148 2 10 13
+149 2 13
+150 2 13
+151 2 13
+152 2 8 13 15
+153 2 13
+154 2 13
+155 3
+156 3 8 15
+157 3
+158 3
+159 5
+160 5 8 15
+161 5
+162 5
+163 6 14
+164 7
+165 9
+166 8 15
+167 6 14
+168 8 15
+169 6 11 14
+170 4 12
+171 4 8 12 15
+172 4 12
+173 4 12
+174 4 6 12 14
+175 4 7 12
+176 4 9 12
+177 4 8 12 15
+178 4 6 12 14
+179 4 8 12 15
+180 6 14
+181 8 15
+182 6 14
+183 8 15
+184 6 11 14
+185 2 10 13
+186 2 10 13
+187 2 13
+188 2 8 13 15
+189 2 13
+190 2 13
+191 2 6 13 14
+192 2 7 13
+193 2 9 13
+194 2 8 13 15
+195 3 6 14
+196 3 7
+197 3 9
+198 3 8 15
+199 5 6 14
+200 5 7
+201 5 9
+202 5 8 15
+203 6 14
+204 8 15
+205 6 11 14
+206 4 6 12 14
+207 4 7 12
+208 4 9 12
+209 4 8 12 15
+210 4 6 12 14
+211 4 8 12 15
+212 4 6 11 12 14
+213 6 11 14
+214 6 11 14
+215 2 10 13
+216 2 8 10 13 15
+217 2 10 13
+218 2 10 13
+219 2 6 13 14
+220 2 7 13
+221 2 9 13
+222 2 8 13 15
+223 2 6 13 14
+224 2 8 13 15
+225 3 6 14
+226 3 8 15
+227 5 6 14
+228 5 8 15
+229 6 11 14
+230 4 6 12 14
+231 1 4 8 12 15
+232 4 6 11 12 14
+233 2 6 10 13 14
+234 2 7 10 13
+235 2 9 10 13
+236 2 8 10 13 15
+237 2 6 13 14
+238 2 8 13 15
+239 2 6 11 13 14
+240 3 6 11 14
+241 5 6 11 14
+242 4 6 11 12 14
+243 2 6 10 13 14
+244 2 8 10 13 15
+245 2 6 11 13 14
+246 2 6 10 11 13 14
+end
+end #automaton 1
+
+automaton #2
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+location 9
+end
+location 10
+end
+location 11
+end
+location 12
+end
+location 13
+end
+location 14
+end
+location 15
+end
+location 16
+end
+location 17
+end
+location 18
+end
+location 19
+end
+location 20
+end
+location 21
+end
+location 22
+end
+location 23
+end
+location 24
+end
+location 25
+end
+location 26
+end
+location 27
+end
+location 28
+end
+location 29
+end
+location 30
+end
+location 31
+end
+location 32
+end
+location 33
+end
+transition 0 1 1
+end
+transition 0 2 2
+end
+transition 1 1 3
+end
+transition 1 3 4
+end
+transition 2 3 5
+end
+transition 2 2 6
+end
+transition 1 1 7
+end
+transition 1 3 8
+end
+transition 3 3 9
+end
+transition 3 3 10
+end
+transition 2 3 11
+end
+transition 2 2 12
+end
+transition 1 1 13
+end
+transition 1 3 14
+end
+transition 3 3 15
+end
+transition 3 3 16
+end
+transition 3 3 17
+end
+transition 3 3 18
+end
+transition 2 3 19
+end
+transition 2 2 20
+end
+transition 1 4 21
+end
+transition 1 5 22
+end
+transition 1 6 23
+end
+transition 1 3 24
+end
+transition 3 3 25
+end
+transition 3 3 26
+end
+transition 3 3 27
+end
+transition 3 3 28
+end
+transition 3 3 29
+end
+transition 3 3 30
+end
+transition 2 3 31
+end
+transition 2 7 32
+end
+transition 2 8 33
+end
+transition 2 9 34
+end
+transition 4 4 35
+end
+transition 4 10 36
+end
+transition 5 11 37
+end
+transition 6 12 38
+end
+transition 3 10 39
+end
+transition 3 11 40
+end
+transition 3 12 41
+end
+transition 3 3 42
+end
+transition 3 3 43
+end
+transition 3 3 44
+end
+transition 3 3 45
+end
+transition 3 3 46
+end
+transition 3 3 47
+end
+transition 3 13 48
+end
+transition 3 14 49
+end
+transition 3 15 50
+end
+transition 7 13 51
+end
+transition 7 7 52
+end
+transition 8 14 53
+end
+transition 9 15 54
+end
+transition 4 4 55
+end
+transition 4 10 56
+end
+transition 10 10 57
+end
+transition 10 10 58
+end
+transition 11 11 59
+end
+transition 12 12 60
+end
+transition 3 10 61
+end
+transition 3 11 62
+end
+transition 3 12 63
+end
+transition 3 3 64
+end
+transition 3 3 65
+end
+transition 3 3 66
+end
+transition 3 3 67
+end
+transition 3 3 68
+end
+transition 3 3 69
+end
+transition 3 13 70
+end
+transition 3 14 71
+end
+transition 3 15 72
+end
+transition 13 13 73
+end
+transition 13 13 74
+end
+transition 14 14 75
+end
+transition 15 15 76
+end
+transition 7 13 77
+end
+transition 7 7 78
+end
+transition 4 10 79
+end
+transition 10 10 80
+end
+transition 10 10 81
+end
+transition 10 10 82
+end
+transition 10 10 83
+end
+transition 11 11 84
+end
+transition 12 12 85
+end
+transition 3 10 86
+end
+transition 3 11 87
+end
+transition 3 12 88
+end
+transition 3 3 89
+end
+transition 3 3 90
+end
+transition 3 3 91
+end
+transition 3 3 92
+end
+transition 3 3 93
+end
+transition 3 3 94
+end
+transition 3 3 95
+end
+transition 3 3 96
+end
+transition 3 3 97
+end
+transition 3 3 98
+end
+transition 3 13 99
+end
+transition 3 14 100
+end
+transition 3 15 101
+end
+transition 13 13 102
+end
+transition 13 13 103
+end
+transition 14 14 104
+end
+transition 15 15 105
+end
+transition 13 13 106
+end
+transition 13 13 107
+end
+transition 7 13 108
+end
+transition 10 10 109
+end
+transition 10 10 110
+end
+transition 10 10 111
+end
+transition 10 10 112
+end
+transition 10 10 113
+end
+transition 10 10 114
+end
+transition 11 11 115
+end
+transition 11 11 116
+end
+transition 12 12 117
+end
+transition 12 12 118
+end
+transition 3 10 119
+end
+transition 3 11 120
+end
+transition 3 12 121
+end
+transition 3 3 122
+end
+transition 3 10 123
+end
+transition 3 11 124
+end
+transition 3 12 125
+end
+transition 3 13 126
+end
+transition 3 14 127
+end
+transition 3 15 128
+end
+transition 3 16 129
+end
+transition 3 11 130
+end
+transition 3 12 131
+end
+transition 3 3 132
+end
+transition 3 3 133
+end
+transition 3 3 134
+end
+transition 3 3 135
+end
+transition 3 3 136
+end
+transition 3 13 137
+end
+transition 3 14 138
+end
+transition 3 15 139
+end
+transition 3 3 140
+end
+transition 3 3 141
+end
+transition 3 17 142
+end
+transition 3 14 143
+end
+transition 3 15 144
+end
+transition 13 13 145
+end
+transition 13 13 146
+end
+transition 13 13 147
+end
+transition 14 14 148
+end
+transition 14 14 149
+end
+transition 15 15 150
+end
+transition 15 15 151
+end
+transition 13 13 152
+end
+transition 13 13 153
+end
+transition 13 13 154
+end
+transition 10 10 155
+end
+transition 10 10 156
+end
+transition 10 10 157
+end
+transition 10 10 158
+end
+transition 10 10 159
+end
+transition 10 10 160
+end
+transition 10 10 161
+end
+transition 10 18 162
+end
+transition 10 19 163
+end
+transition 10 20 164
+end
+transition 11 11 165
+end
+transition 11 21 166
+end
+transition 11 22 167
+end
+transition 11 23 168
+end
+transition 12 12 169
+end
+transition 12 24 170
+end
+transition 12 25 171
+end
+transition 12 26 172
+end
+transition 3 10 173
+end
+transition 3 11 174
+end
+transition 3 12 175
+end
+transition 3 17 176
+end
+transition 3 14 177
+end
+transition 3 15 178
+end
+transition 13 18 179
+end
+transition 13 21 180
+end
+transition 13 24 181
+end
+transition 13 13 182
+end
+transition 14 19 183
+end
+transition 14 22 184
+end
+transition 14 25 185
+end
+transition 15 20 186
+end
+transition 15 23 187
+end
+transition 15 26 188
+end
+transition 16 16 189
+end
+transition 16 16 190
+end
+transition 16 16 191
+end
+transition 11 11 192
+end
+transition 11 11 193
+end
+transition 12 12 194
+end
+transition 12 12 195
+end
+transition 3 16 196
+end
+transition 3 11 197
+end
+transition 3 12 198
+end
+transition 3 3 199
+end
+transition 3 16 200
+end
+transition 3 11 201
+end
+transition 3 12 202
+end
+transition 3 13 203
+end
+transition 3 14 204
+end
+transition 3 15 205
+end
+transition 3 3 206
+end
+transition 3 17 207
+end
+transition 3 14 208
+end
+transition 3 15 209
+end
+transition 13 13 210
+end
+transition 13 13 211
+end
+transition 14 14 212
+end
+transition 15 15 213
+end
+transition 17 17 214
+end
+transition 17 17 215
+end
+transition 17 17 216
+end
+transition 14 14 217
+end
+transition 14 14 218
+end
+transition 15 15 219
+end
+transition 15 15 220
+end
+transition 13 13 221
+end
+transition 13 13 222
+end
+transition 13 13 223
+end
+transition 13 13 224
+end
+transition 10 10 225
+end
+transition 10 10 226
+end
+transition 10 10 227
+end
+transition 10 10 228
+end
+transition 10 10 229
+end
+transition 10 18 230
+end
+transition 10 19 231
+end
+transition 10 20 232
+end
+transition 10 10 233
+end
+transition 10 27 234
+end
+transition 10 19 235
+end
+transition 10 20 236
+end
+transition 18 18 237
+end
+transition 18 18 238
+end
+transition 19 19 239
+end
+transition 20 20 240
+end
+transition 11 28 241
+end
+transition 11 22 242
+end
+transition 11 23 243
+end
+transition 21 21 244
+end
+transition 12 29 245
+end
+transition 12 25 246
+end
+transition 12 26 247
+end
+transition 24 24 248
+end
+transition 17 27 249
+end
+transition 17 28 250
+end
+transition 17 29 251
+end
+transition 17 17 252
+end
+transition 14 19 253
+end
+transition 14 22 254
+end
+transition 14 25 255
+end
+transition 15 20 256
+end
+transition 15 23 257
+end
+transition 15 26 258
+end
+transition 13 18 259
+end
+transition 13 21 260
+end
+transition 13 24 261
+end
+transition 13 13 262
+end
+transition 16 16 263
+end
+transition 16 16 264
+end
+transition 16 16 265
+end
+transition 16 16 266
+end
+transition 16 16 267
+end
+transition 16 16 268
+end
+transition 16 30 269
+end
+transition 16 31 270
+end
+transition 16 32 271
+end
+transition 11 11 272
+end
+transition 11 21 273
+end
+transition 11 22 274
+end
+transition 11 23 275
+end
+transition 12 12 276
+end
+transition 12 24 277
+end
+transition 12 25 278
+end
+transition 12 26 279
+end
+transition 3 16 280
+end
+transition 3 11 281
+end
+transition 3 12 282
+end
+transition 3 17 283
+end
+transition 3 14 284
+end
+transition 3 15 285
+end
+transition 13 30 286
+end
+transition 13 21 287
+end
+transition 13 24 288
+end
+transition 13 13 289
+end
+transition 14 31 290
+end
+transition 14 22 291
+end
+transition 14 25 292
+end
+transition 15 32 293
+end
+transition 15 23 294
+end
+transition 15 26 295
+end
+transition 17 17 296
+end
+transition 17 17 297
+end
+transition 14 14 298
+end
+transition 15 15 299
+end
+transition 13 13 300
+end
+transition 13 13 301
+end
+transition 17 17 302
+end
+transition 17 17 303
+end
+transition 17 17 304
+end
+transition 13 13 305
+end
+transition 13 13 306
+end
+transition 10 10 307
+end
+transition 10 18 308
+end
+transition 10 19 309
+end
+transition 10 20 310
+end
+transition 10 10 311
+end
+transition 10 27 312
+end
+transition 10 19 313
+end
+transition 10 20 314
+end
+transition 18 18 315
+end
+transition 18 18 316
+end
+transition 19 19 317
+end
+transition 20 20 318
+end
+transition 27 27 319
+end
+transition 27 27 320
+end
+transition 19 19 321
+end
+transition 20 20 322
+end
+transition 18 18 323
+end
+transition 18 18 324
+end
+transition 28 28 325
+end
+transition 21 21 326
+end
+transition 29 29 327
+end
+transition 24 24 328
+end
+transition 17 27 329
+end
+transition 17 28 330
+end
+transition 17 29 331
+end
+transition 17 17 332
+end
+transition 13 18 333
+end
+transition 13 21 334
+end
+transition 13 24 335
+end
+transition 16 16 336
+end
+transition 16 16 337
+end
+transition 16 16 338
+end
+transition 16 16 339
+end
+transition 16 16 340
+end
+transition 16 30 341
+end
+transition 16 31 342
+end
+transition 16 32 343
+end
+transition 16 16 344
+end
+transition 16 33 345
+end
+transition 16 31 346
+end
+transition 16 32 347
+end
+transition 30 30 348
+end
+transition 30 30 349
+end
+transition 31 31 350
+end
+transition 32 32 351
+end
+transition 11 28 352
+end
+transition 11 22 353
+end
+transition 11 23 354
+end
+transition 21 21 355
+end
+transition 12 29 356
+end
+transition 12 25 357
+end
+transition 12 26 358
+end
+transition 24 24 359
+end
+transition 17 33 360
+end
+transition 17 28 361
+end
+transition 17 29 362
+end
+transition 17 17 363
+end
+transition 14 31 364
+end
+transition 14 22 365
+end
+transition 14 25 366
+end
+transition 15 32 367
+end
+transition 15 23 368
+end
+transition 15 26 369
+end
+transition 13 30 370
+end
+transition 13 21 371
+end
+transition 13 24 372
+end
+transition 13 13 373
+end
+transition 17 17 374
+end
+transition 17 17 375
+end
+transition 13 13 376
+end
+transition 17 17 377
+end
+transition 17 17 378
+end
+transition 10 27 379
+end
+transition 10 19 380
+end
+transition 10 20 381
+end
+transition 18 18 382
+end
+transition 27 27 383
+end
+transition 27 27 384
+end
+transition 19 19 385
+end
+transition 20 20 386
+end
+transition 18 18 387
+end
+transition 18 18 388
+end
+transition 27 27 389
+end
+transition 27 27 390
+end
+transition 18 18 391
+end
+transition 28 28 392
+end
+transition 29 29 393
+end
+transition 17 27 394
+end
+transition 17 28 395
+end
+transition 17 29 396
+end
+transition 16 16 397
+end
+transition 16 30 398
+end
+transition 16 31 399
+end
+transition 16 32 400
+end
+transition 16 16 401
+end
+transition 16 33 402
+end
+transition 16 31 403
+end
+transition 16 32 404
+end
+transition 30 30 405
+end
+transition 30 30 406
+end
+transition 31 31 407
+end
+transition 32 32 408
+end
+transition 33 33 409
+end
+transition 33 33 410
+end
+transition 31 31 411
+end
+transition 32 32 412
+end
+transition 30 30 413
+end
+transition 30 30 414
+end
+transition 28 28 415
+end
+transition 21 21 416
+end
+transition 29 29 417
+end
+transition 24 24 418
+end
+transition 17 33 419
+end
+transition 17 28 420
+end
+transition 17 29 421
+end
+transition 17 17 422
+end
+transition 13 30 423
+end
+transition 13 21 424
+end
+transition 13 24 425
+end
+transition 17 17 426
+end
+transition 27 27 427
+end
+transition 18 18 428
+end
+transition 27 27 429
+end
+transition 27 27 430
+end
+transition 18 18 431
+end
+transition 27 27 432
+end
+transition 16 33 433
+end
+transition 16 31 434
+end
+transition 16 32 435
+end
+transition 30 30 436
+end
+transition 33 33 437
+end
+transition 33 33 438
+end
+transition 31 31 439
+end
+transition 32 32 440
+end
+transition 30 30 441
+end
+transition 30 30 442
+end
+transition 33 33 443
+end
+transition 33 33 444
+end
+transition 30 30 445
+end
+transition 28 28 446
+end
+transition 29 29 447
+end
+transition 17 33 448
+end
+transition 17 28 449
+end
+transition 17 29 450
+end
+transition 27 27 451
+end
+transition 27 27 452
+end
+transition 33 33 453
+end
+transition 30 30 454
+end
+transition 33 33 455
+end
+transition 33 33 456
+end
+transition 30 30 457
+end
+transition 33 33 458
+end
+transition 33 33 459
+end
+transition 33 33 460
+end
+valuation
+end
+end #automaton 2
+
+automaton #3
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+transition 0 0 1
+end
+transition 0 0 2
+end
+transition 0 1 3
+end
+transition 0 0 4
+end
+transition 0 0 5
+end
+transition 0 2 6
+end
+transition 1 1 7
+end
+transition 1 1 8
+end
+transition 0 1 9
+end
+transition 0 2 10
+end
+transition 2 2 11
+end
+transition 2 2 12
+end
+transition 1 1 13
+end
+transition 1 1 14
+end
+transition 1 1 15
+end
+transition 1 3 16
+end
+transition 2 3 17
+end
+transition 2 2 18
+end
+transition 2 2 19
+end
+transition 2 2 20
+end
+transition 1 1 21
+end
+transition 1 1 22
+end
+transition 1 1 23
+end
+transition 1 1 24
+end
+transition 1 1 25
+end
+transition 1 3 26
+end
+transition 3 3 27
+end
+transition 3 3 28
+end
+transition 2 3 29
+end
+transition 2 2 30
+end
+transition 2 2 31
+end
+transition 2 2 32
+end
+transition 2 2 33
+end
+transition 2 2 34
+end
+transition 1 1 35
+end
+transition 1 1 36
+end
+transition 1 1 37
+end
+transition 1 1 38
+end
+transition 1 1 39
+end
+transition 1 1 40
+end
+transition 1 1 41
+end
+transition 1 3 42
+end
+transition 3 3 43
+end
+transition 3 3 44
+end
+transition 3 3 45
+end
+transition 3 3 46
+end
+transition 2 3 47
+end
+transition 2 2 48
+end
+transition 2 2 49
+end
+transition 2 2 50
+end
+transition 2 2 51
+end
+transition 2 2 52
+end
+transition 2 2 53
+end
+transition 2 2 54
+end
+transition 1 1 55
+end
+transition 1 1 56
+end
+transition 1 1 57
+end
+transition 1 3 58
+end
+transition 1 3 59
+end
+transition 1 3 60
+end
+transition 3 3 61
+end
+transition 3 3 62
+end
+transition 3 3 63
+end
+transition 3 3 64
+end
+transition 3 3 65
+end
+transition 3 3 66
+end
+transition 3 3 67
+end
+transition 3 3 68
+end
+transition 3 3 69
+end
+transition 3 3 70
+end
+transition 3 3 71
+end
+transition 3 3 72
+end
+transition 2 3 73
+end
+transition 2 2 74
+end
+transition 2 3 75
+end
+transition 2 3 76
+end
+transition 2 2 77
+end
+transition 2 2 78
+end
+transition 1 1 79
+end
+transition 1 1 80
+end
+transition 1 3 81
+end
+transition 3 3 82
+end
+transition 3 3 83
+end
+transition 3 3 84
+end
+transition 3 3 85
+end
+transition 3 3 86
+end
+transition 3 3 87
+end
+transition 3 3 88
+end
+transition 3 3 89
+end
+transition 3 3 90
+end
+transition 3 3 91
+end
+transition 3 3 92
+end
+transition 3 3 93
+end
+transition 3 3 94
+end
+transition 3 3 95
+end
+transition 3 3 96
+end
+transition 3 3 97
+end
+transition 3 3 98
+end
+transition 3 3 99
+end
+transition 3 3 100
+end
+transition 3 3 101
+end
+transition 3 3 102
+end
+transition 3 3 103
+end
+transition 3 3 104
+end
+transition 3 3 105
+end
+transition 2 3 106
+end
+transition 2 2 107
+end
+transition 2 2 108
+end
+transition 1 3 109
+end
+transition 3 3 110
+end
+transition 3 3 111
+end
+transition 3 3 112
+end
+transition 3 3 113
+end
+transition 3 3 114
+end
+transition 3 3 115
+end
+transition 3 3 116
+end
+transition 3 3 117
+end
+transition 3 3 118
+end
+transition 3 3 119
+end
+transition 3 3 120
+end
+transition 3 3 121
+end
+transition 3 3 122
+end
+transition 3 3 123
+end
+transition 3 3 124
+end
+transition 3 3 125
+end
+transition 3 3 126
+end
+transition 3 3 127
+end
+transition 3 3 128
+end
+transition 3 3 129
+end
+transition 3 3 130
+end
+transition 3 3 131
+end
+transition 3 3 132
+end
+transition 3 3 133
+end
+transition 3 3 134
+end
+transition 3 3 135
+end
+transition 3 3 136
+end
+transition 3 3 137
+end
+transition 3 3 138
+end
+transition 3 3 139
+end
+transition 3 3 140
+end
+transition 3 3 141
+end
+transition 3 3 142
+end
+transition 3 3 143
+end
+transition 3 3 144
+end
+transition 3 3 145
+end
+transition 3 3 146
+end
+transition 3 3 147
+end
+transition 3 3 148
+end
+transition 3 3 149
+end
+transition 3 3 150
+end
+transition 3 3 151
+end
+transition 3 3 152
+end
+transition 3 3 153
+end
+transition 2 3 154
+end
+transition 3 3 155
+end
+transition 3 3 156
+end
+transition 3 3 157
+end
+transition 3 3 158
+end
+transition 3 3 159
+end
+transition 3 3 160
+end
+transition 3 3 161
+end
+transition 3 3 162
+end
+transition 3 3 163
+end
+transition 3 3 164
+end
+transition 3 3 165
+end
+transition 3 3 166
+end
+transition 3 3 167
+end
+transition 3 3 168
+end
+transition 3 3 169
+end
+transition 3 3 170
+end
+transition 3 3 171
+end
+transition 3 3 172
+end
+transition 3 3 173
+end
+transition 3 3 174
+end
+transition 3 3 175
+end
+transition 3 3 176
+end
+transition 3 3 177
+end
+transition 3 3 178
+end
+transition 3 3 179
+end
+transition 3 3 180
+end
+transition 3 3 181
+end
+transition 3 3 182
+end
+transition 3 3 183
+end
+transition 3 3 184
+end
+transition 3 3 185
+end
+transition 3 3 186
+end
+transition 3 3 187
+end
+transition 3 3 188
+end
+transition 3 3 189
+end
+transition 3 3 190
+end
+transition 3 3 191
+end
+transition 3 3 192
+end
+transition 3 3 193
+end
+transition 3 3 194
+end
+transition 3 3 195
+end
+transition 3 3 196
+end
+transition 3 3 197
+end
+transition 3 3 198
+end
+transition 3 3 199
+end
+transition 3 3 200
+end
+transition 3 3 201
+end
+transition 3 3 202
+end
+transition 3 3 203
+end
+transition 3 3 204
+end
+transition 3 3 205
+end
+transition 3 3 206
+end
+transition 3 3 207
+end
+transition 3 3 208
+end
+transition 3 3 209
+end
+transition 3 3 210
+end
+transition 3 3 211
+end
+transition 3 3 212
+end
+transition 3 3 213
+end
+transition 3 3 214
+end
+transition 3 3 215
+end
+transition 3 3 216
+end
+transition 3 3 217
+end
+transition 3 3 218
+end
+transition 3 3 219
+end
+transition 3 3 220
+end
+transition 3 3 221
+end
+transition 3 3 222
+end
+transition 3 3 223
+end
+transition 3 3 224
+end
+transition 3 3 225
+end
+transition 3 3 226
+end
+transition 3 3 227
+end
+transition 3 3 228
+end
+transition 3 3 229
+end
+transition 3 3 230
+end
+transition 3 3 231
+end
+transition 3 3 232
+end
+transition 3 3 233
+end
+transition 3 3 234
+end
+transition 3 3 235
+end
+transition 3 3 236
+end
+transition 3 3 237
+end
+transition 3 3 238
+end
+transition 3 3 239
+end
+transition 3 3 240
+end
+transition 3 3 241
+end
+transition 3 3 242
+end
+transition 3 3 243
+end
+transition 3 3 244
+end
+transition 3 3 245
+end
+transition 3 3 246
+end
+transition 3 3 247
+end
+transition 3 3 248
+end
+transition 3 3 249
+end
+transition 3 3 250
+end
+transition 3 3 251
+end
+transition 3 3 252
+end
+transition 3 3 253
+end
+transition 3 3 254
+end
+transition 3 3 255
+end
+transition 3 3 256
+end
+transition 3 3 257
+end
+transition 3 3 258
+end
+transition 3 3 259
+end
+transition 3 3 260
+end
+transition 3 3 261
+end
+transition 3 3 262
+end
+transition 3 3 263
+end
+transition 3 3 264
+end
+transition 3 3 265
+end
+transition 3 3 266
+end
+transition 3 3 267
+end
+transition 3 3 268
+end
+transition 3 3 269
+end
+transition 3 3 270
+end
+transition 3 3 271
+end
+transition 3 3 272
+end
+transition 3 3 273
+end
+transition 3 3 274
+end
+transition 3 3 275
+end
+transition 3 3 276
+end
+transition 3 3 277
+end
+transition 3 3 278
+end
+transition 3 3 279
+end
+transition 3 3 280
+end
+transition 3 3 281
+end
+transition 3 3 282
+end
+transition 3 3 283
+end
+transition 3 3 284
+end
+transition 3 3 285
+end
+transition 3 3 286
+end
+transition 3 3 287
+end
+transition 3 3 288
+end
+transition 3 3 289
+end
+transition 3 3 290
+end
+transition 3 3 291
+end
+transition 3 3 292
+end
+transition 3 3 293
+end
+transition 3 3 294
+end
+transition 3 3 295
+end
+transition 3 3 296
+end
+transition 3 3 297
+end
+transition 3 3 298
+end
+transition 3 3 299
+end
+transition 3 3 300
+end
+transition 3 3 301
+end
+transition 3 3 302
+end
+transition 3 3 303
+end
+transition 3 3 304
+end
+transition 3 3 305
+end
+transition 3 3 306
+end
+transition 3 3 307
+end
+transition 3 3 308
+end
+transition 3 3 309
+end
+transition 3 3 310
+end
+transition 3 3 311
+end
+transition 3 3 312
+end
+transition 3 3 313
+end
+transition 3 3 314
+end
+transition 3 3 315
+end
+transition 3 3 316
+end
+transition 3 3 317
+end
+transition 3 3 318
+end
+transition 3 3 319
+end
+transition 3 3 320
+end
+transition 3 3 321
+end
+transition 3 3 322
+end
+transition 3 3 323
+end
+transition 3 3 324
+end
+transition 3 3 325
+end
+transition 3 3 326
+end
+transition 3 3 327
+end
+transition 3 3 328
+end
+transition 3 3 329
+end
+transition 3 3 330
+end
+transition 3 3 331
+end
+transition 3 3 332
+end
+transition 3 3 333
+end
+transition 3 3 334
+end
+transition 3 3 335
+end
+transition 3 3 336
+end
+transition 3 3 337
+end
+transition 3 3 338
+end
+transition 3 3 339
+end
+transition 3 3 340
+end
+transition 3 3 341
+end
+transition 3 3 342
+end
+transition 3 3 343
+end
+transition 3 3 344
+end
+transition 3 3 345
+end
+transition 3 3 346
+end
+transition 3 3 347
+end
+transition 3 3 348
+end
+transition 3 3 349
+end
+transition 3 3 350
+end
+transition 3 3 351
+end
+transition 3 3 352
+end
+transition 3 3 353
+end
+transition 3 3 354
+end
+transition 3 3 355
+end
+transition 3 3 356
+end
+transition 3 3 357
+end
+transition 3 3 358
+end
+transition 3 3 359
+end
+transition 3 3 360
+end
+transition 3 3 361
+end
+transition 3 3 362
+end
+transition 3 3 363
+end
+transition 3 3 364
+end
+transition 3 3 365
+end
+transition 3 3 366
+end
+transition 3 3 367
+end
+transition 3 3 368
+end
+transition 3 3 369
+end
+transition 3 3 370
+end
+transition 3 3 371
+end
+transition 3 3 372
+end
+transition 3 3 373
+end
+transition 3 3 374
+end
+transition 3 3 375
+end
+transition 3 3 376
+end
+transition 3 3 377
+end
+transition 3 3 378
+end
+transition 3 3 379
+end
+transition 3 3 380
+end
+transition 3 3 381
+end
+transition 3 3 382
+end
+transition 3 3 383
+end
+transition 3 3 384
+end
+transition 3 3 385
+end
+transition 3 3 386
+end
+transition 3 3 387
+end
+transition 3 3 388
+end
+transition 3 3 389
+end
+transition 3 3 390
+end
+transition 3 3 391
+end
+transition 3 3 392
+end
+transition 3 3 393
+end
+transition 3 3 394
+end
+transition 3 3 395
+end
+transition 3 3 396
+end
+transition 3 3 397
+end
+transition 3 3 398
+end
+transition 3 3 399
+end
+transition 3 3 400
+end
+transition 3 3 401
+end
+transition 3 3 402
+end
+transition 3 3 403
+end
+transition 3 3 404
+end
+transition 3 3 405
+end
+transition 3 3 406
+end
+transition 3 3 407
+end
+transition 3 3 408
+end
+transition 3 3 409
+end
+transition 3 3 410
+end
+transition 3 3 411
+end
+transition 3 3 412
+end
+transition 3 3 413
+end
+transition 3 3 414
+end
+transition 3 3 415
+end
+transition 3 3 416
+end
+transition 3 3 417
+end
+transition 3 3 418
+end
+transition 3 3 419
+end
+transition 3 3 420
+end
+transition 3 3 421
+end
+transition 3 3 422
+end
+transition 3 3 423
+end
+transition 3 3 424
+end
+transition 3 3 425
+end
+transition 3 3 426
+end
+transition 3 3 427
+end
+transition 3 3 428
+end
+transition 3 3 429
+end
+transition 3 3 430
+end
+transition 3 3 431
+end
+transition 3 3 432
+end
+transition 3 3 433
+end
+transition 3 3 434
+end
+transition 3 3 435
+end
+transition 3 3 436
+end
+transition 3 3 437
+end
+transition 3 3 438
+end
+transition 3 3 439
+end
+transition 3 3 440
+end
+transition 3 3 441
+end
+transition 3 3 442
+end
+transition 3 3 443
+end
+transition 3 3 444
+end
+transition 3 3 445
+end
+transition 3 3 446
+end
+transition 3 3 447
+end
+transition 3 3 448
+end
+transition 3 3 449
+end
+transition 3 3 450
+end
+transition 3 3 451
+end
+transition 3 3 452
+end
+transition 3 3 453
+end
+transition 3 3 454
+end
+transition 3 3 455
+end
+transition 3 3 456
+end
+transition 3 3 457
+end
+transition 3 3 458
+end
+transition 3 3 459
+end
+transition 3 3 460
+end
+valuation
+end
+end #automaton 3
+
+automaton #4
+location 0
+end
+location 1
+end
+location 2
+end
+location 3
+end
+location 4
+end
+location 5
+end
+location 6
+end
+location 7
+end
+location 8
+end
+transition 0 1 1
+end
+transition 0 2 2
+end
+transition 1 1 3
+end
+transition 1 3 4
+end
+transition 2 3 5
+end
+transition 2 2 6
+end
+transition 1 4 7
+end
+transition 1 3 8
+end
+transition 3 3 9
+end
+transition 3 3 10
+end
+transition 2 3 11
+end
+transition 2 5 12
+end
+transition 4 4 13
+end
+transition 4 6 14
+end
+transition 3 6 15
+end
+transition 3 3 16
+end
+transition 3 3 17
+end
+transition 3 7 18
+end
+transition 5 7 19
+end
+transition 5 5 20
+end
+transition 4 4 21
+end
+transition 4 4 22
+end
+transition 4 4 23
+end
+transition 4 6 24
+end
+transition 6 6 25
+end
+transition 6 6 26
+end
+transition 3 6 27
+end
+transition 3 7 28
+end
+transition 7 7 29
+end
+transition 7 7 30
+end
+transition 5 7 31
+end
+transition 5 5 32
+end
+transition 5 5 33
+end
+transition 5 5 34
+end
+transition 4 4 35
+end
+transition 4 6 36
+end
+transition 4 6 37
+end
+transition 4 6 38
+end
+transition 6 6 39
+end
+transition 6 6 40
+end
+transition 6 6 41
+end
+transition 6 6 42
+end
+transition 6 6 43
+end
+transition 6 8 44
+end
+transition 7 8 45
+end
+transition 7 7 46
+end
+transition 7 7 47
+end
+transition 7 7 48
+end
+transition 7 7 49
+end
+transition 7 7 50
+end
+transition 5 7 51
+end
+transition 5 5 52
+end
+transition 5 7 53
+end
+transition 5 7 54
+end
+transition 4 4 55
+end
+transition 4 6 56
+end
+transition 6 6 57
+end
+transition 6 6 58
+end
+transition 6 6 59
+end
+transition 6 6 60
+end
+transition 6 6 61
+end
+transition 6 6 62
+end
+transition 6 6 63
+end
+transition 6 8 64
+end
+transition 8 8 65
+end
+transition 8 8 66
+end
+transition 8 8 67
+end
+transition 8 8 68
+end
+transition 7 8 69
+end
+transition 7 7 70
+end
+transition 7 7 71
+end
+transition 7 7 72
+end
+transition 7 7 73
+end
+transition 7 7 74
+end
+transition 7 7 75
+end
+transition 7 7 76
+end
+transition 5 7 77
+end
+transition 5 5 78
+end
+transition 4 6 79
+end
+transition 6 6 80
+end
+transition 6 6 81
+end
+transition 6 6 82
+end
+transition 6 8 83
+end
+transition 6 8 84
+end
+transition 6 8 85
+end
+transition 8 8 86
+end
+transition 8 8 87
+end
+transition 8 8 88
+end
+transition 8 8 89
+end
+transition 8 8 90
+end
+transition 8 8 91
+end
+transition 8 8 92
+end
+transition 8 8 93
+end
+transition 8 8 94
+end
+transition 8 8 95
+end
+transition 8 8 96
+end
+transition 8 8 97
+end
+transition 8 8 98
+end
+transition 8 8 99
+end
+transition 8 8 100
+end
+transition 8 8 101
+end
+transition 7 8 102
+end
+transition 7 7 103
+end
+transition 7 8 104
+end
+transition 7 8 105
+end
+transition 7 7 106
+end
+transition 7 7 107
+end
+transition 5 7 108
+end
+transition 6 6 109
+end
+transition 6 6 110
+end
+transition 6 8 111
+end
+transition 8 8 112
+end
+transition 8 8 113
+end
+transition 8 8 114
+end
+transition 8 8 115
+end
+transition 8 8 116
+end
+transition 8 8 117
+end
+transition 8 8 118
+end
+transition 8 8 119
+end
+transition 8 8 120
+end
+transition 8 8 121
+end
+transition 8 8 122
+end
+transition 8 8 123
+end
+transition 8 8 124
+end
+transition 8 8 125
+end
+transition 8 8 126
+end
+transition 8 8 127
+end
+transition 8 8 128
+end
+transition 8 8 129
+end
+transition 8 8 130
+end
+transition 8 8 131
+end
+transition 8 8 132
+end
+transition 8 8 133
+end
+transition 8 8 134
+end
+transition 8 8 135
+end
+transition 8 8 136
+end
+transition 8 8 137
+end
+transition 8 8 138
+end
+transition 8 8 139
+end
+transition 8 8 140
+end
+transition 8 8 141
+end
+transition 8 8 142
+end
+transition 8 8 143
+end
+transition 8 8 144
+end
+transition 8 8 145
+end
+transition 8 8 146
+end
+transition 8 8 147
+end
+transition 8 8 148
+end
+transition 8 8 149
+end
+transition 8 8 150
+end
+transition 8 8 151
+end
+transition 7 8 152
+end
+transition 7 7 153
+end
+transition 7 7 154
+end
+transition 6 8 155
+end
+transition 8 8 156
+end
+transition 8 8 157
+end
+transition 8 8 158
+end
+transition 8 8 159
+end
+transition 8 8 160
+end
+transition 8 8 161
+end
+transition 8 8 162
+end
+transition 8 8 163
+end
+transition 8 8 164
+end
+transition 8 8 165
+end
+transition 8 8 166
+end
+transition 8 8 167
+end
+transition 8 8 168
+end
+transition 8 8 169
+end
+transition 8 8 170
+end
+transition 8 8 171
+end
+transition 8 8 172
+end
+transition 8 8 173
+end
+transition 8 8 174
+end
+transition 8 8 175
+end
+transition 8 8 176
+end
+transition 8 8 177
+end
+transition 8 8 178
+end
+transition 8 8 179
+end
+transition 8 8 180
+end
+transition 8 8 181
+end
+transition 8 8 182
+end
+transition 8 8 183
+end
+transition 8 8 184
+end
+transition 8 8 185
+end
+transition 8 8 186
+end
+transition 8 8 187
+end
+transition 8 8 188
+end
+transition 8 8 189
+end
+transition 8 8 190
+end
+transition 8 8 191
+end
+transition 8 8 192
+end
+transition 8 8 193
+end
+transition 8 8 194
+end
+transition 8 8 195
+end
+transition 8 8 196
+end
+transition 8 8 197
+end
+transition 8 8 198
+end
+transition 8 8 199
+end
+transition 8 8 200
+end
+transition 8 8 201
+end
+transition 8 8 202
+end
+transition 8 8 203
+end
+transition 8 8 204
+end
+transition 8 8 205
+end
+transition 8 8 206
+end
+transition 8 8 207
+end
+transition 8 8 208
+end
+transition 8 8 209
+end
+transition 8 8 210
+end
+transition 8 8 211
+end
+transition 8 8 212
+end
+transition 8 8 213
+end
+transition 8 8 214
+end
+transition 8 8 215
+end
+transition 8 8 216
+end
+transition 8 8 217
+end
+transition 8 8 218
+end
+transition 8 8 219
+end
+transition 8 8 220
+end
+transition 8 8 221
+end
+transition 8 8 222
+end
+transition 8 8 223
+end
+transition 7 8 224
+end
+transition 8 8 225
+end
+transition 8 8 226
+end
+transition 8 8 227
+end
+transition 8 8 228
+end
+transition 8 8 229
+end
+transition 8 8 230
+end
+transition 8 8 231
+end
+transition 8 8 232
+end
+transition 8 8 233
+end
+transition 8 8 234
+end
+transition 8 8 235
+end
+transition 8 8 236
+end
+transition 8 8 237
+end
+transition 8 8 238
+end
+transition 8 8 239
+end
+transition 8 8 240
+end
+transition 8 8 241
+end
+transition 8 8 242
+end
+transition 8 8 243
+end
+transition 8 8 244
+end
+transition 8 8 245
+end
+transition 8 8 246
+end
+transition 8 8 247
+end
+transition 8 8 248
+end
+transition 8 8 249
+end
+transition 8 8 250
+end
+transition 8 8 251
+end
+transition 8 8 252
+end
+transition 8 8 253
+end
+transition 8 8 254
+end
+transition 8 8 255
+end
+transition 8 8 256
+end
+transition 8 8 257
+end
+transition 8 8 258
+end
+transition 8 8 259
+end
+transition 8 8 260
+end
+transition 8 8 261
+end
+transition 8 8 262
+end
+transition 8 8 263
+end
+transition 8 8 264
+end
+transition 8 8 265
+end
+transition 8 8 266
+end
+transition 8 8 267
+end
+transition 8 8 268
+end
+transition 8 8 269
+end
+transition 8 8 270
+end
+transition 8 8 271
+end
+transition 8 8 272
+end
+transition 8 8 273
+end
+transition 8 8 274
+end
+transition 8 8 275
+end
+transition 8 8 276
+end
+transition 8 8 277
+end
+transition 8 8 278
+end
+transition 8 8 279
+end
+transition 8 8 280
+end
+transition 8 8 281
+end
+transition 8 8 282
+end
+transition 8 8 283
+end
+transition 8 8 284
+end
+transition 8 8 285
+end
+transition 8 8 286
+end
+transition 8 8 287
+end
+transition 8 8 288
+end
+transition 8 8 289
+end
+transition 8 8 290
+end
+transition 8 8 291
+end
+transition 8 8 292
+end
+transition 8 8 293
+end
+transition 8 8 294
+end
+transition 8 8 295
+end
+transition 8 8 296
+end
+transition 8 8 297
+end
+transition 8 8 298
+end
+transition 8 8 299
+end
+transition 8 8 300
+end
+transition 8 8 301
+end
+transition 8 8 302
+end
+transition 8 8 303
+end
+transition 8 8 304
+end
+transition 8 8 305
+end
+transition 8 8 306
+end
+transition 8 8 307
+end
+transition 8 8 308
+end
+transition 8 8 309
+end
+transition 8 8 310
+end
+transition 8 8 311
+end
+transition 8 8 312
+end
+transition 8 8 313
+end
+transition 8 8 314
+end
+transition 8 8 315
+end
+transition 8 8 316
+end
+transition 8 8 317
+end
+transition 8 8 318
+end
+transition 8 8 319
+end
+transition 8 8 320
+end
+transition 8 8 321
+end
+transition 8 8 322
+end
+transition 8 8 323
+end
+transition 8 8 324
+end
+transition 8 8 325
+end
+transition 8 8 326
+end
+transition 8 8 327
+end
+transition 8 8 328
+end
+transition 8 8 329
+end
+transition 8 8 330
+end
+transition 8 8 331
+end
+transition 8 8 332
+end
+transition 8 8 333
+end
+transition 8 8 334
+end
+transition 8 8 335
+end
+transition 8 8 336
+end
+transition 8 8 337
+end
+transition 8 8 338
+end
+transition 8 8 339
+end
+transition 8 8 340
+end
+transition 8 8 341
+end
+transition 8 8 342
+end
+transition 8 8 343
+end
+transition 8 8 344
+end
+transition 8 8 345
+end
+transition 8 8 346
+end
+transition 8 8 347
+end
+transition 8 8 348
+end
+transition 8 8 349
+end
+transition 8 8 350
+end
+transition 8 8 351
+end
+transition 8 8 352
+end
+transition 8 8 353
+end
+transition 8 8 354
+end
+transition 8 8 355
+end
+transition 8 8 356
+end
+transition 8 8 357
+end
+transition 8 8 358
+end
+transition 8 8 359
+end
+transition 8 8 360
+end
+transition 8 8 361
+end
+transition 8 8 362
+end
+transition 8 8 363
+end
+transition 8 8 364
+end
+transition 8 8 365
+end
+transition 8 8 366
+end
+transition 8 8 367
+end
+transition 8 8 368
+end
+transition 8 8 369
+end
+transition 8 8 370
+end
+transition 8 8 371
+end
+transition 8 8 372
+end
+transition 8 8 373
+end
+transition 8 8 374
+end
+transition 8 8 375
+end
+transition 8 8 376
+end
+transition 8 8 377
+end
+transition 8 8 378
+end
+transition 8 8 379
+end
+transition 8 8 380
+end
+transition 8 8 381
+end
+transition 8 8 382
+end
+transition 8 8 383
+end
+transition 8 8 384
+end
+transition 8 8 385
+end
+transition 8 8 386
+end
+transition 8 8 387
+end
+transition 8 8 388
+end
+transition 8 8 389
+end
+transition 8 8 390
+end
+transition 8 8 391
+end
+transition 8 8 392
+end
+transition 8 8 393
+end
+transition 8 8 394
+end
+transition 8 8 395
+end
+transition 8 8 396
+end
+transition 8 8 397
+end
+transition 8 8 398
+end
+transition 8 8 399
+end
+transition 8 8 400
+end
+transition 8 8 401
+end
+transition 8 8 402
+end
+transition 8 8 403
+end
+transition 8 8 404
+end
+transition 8 8 405
+end
+transition 8 8 406
+end
+transition 8 8 407
+end
+transition 8 8 408
+end
+transition 8 8 409
+end
+transition 8 8 410
+end
+transition 8 8 411
+end
+transition 8 8 412
+end
+transition 8 8 413
+end
+transition 8 8 414
+end
+transition 8 8 415
+end
+transition 8 8 416
+end
+transition 8 8 417
+end
+transition 8 8 418
+end
+transition 8 8 419
+end
+transition 8 8 420
+end
+transition 8 8 421
+end
+transition 8 8 422
+end
+transition 8 8 423
+end
+transition 8 8 424
+end
+transition 8 8 425
+end
+transition 8 8 426
+end
+transition 8 8 427
+end
+transition 8 8 428
+end
+transition 8 8 429
+end
+transition 8 8 430
+end
+transition 8 8 431
+end
+transition 8 8 432
+end
+transition 8 8 433
+end
+transition 8 8 434
+end
+transition 8 8 435
+end
+transition 8 8 436
+end
+transition 8 8 437
+end
+transition 8 8 438
+end
+transition 8 8 439
+end
+transition 8 8 440
+end
+transition 8 8 441
+end
+transition 8 8 442
+end
+transition 8 8 443
+end
+transition 8 8 444
+end
+transition 8 8 445
+end
+transition 8 8 446
+end
+transition 8 8 447
+end
+transition 8 8 448
+end
+transition 8 8 449
+end
+transition 8 8 450
+end
+transition 8 8 451
+end
+transition 8 8 452
+end
+transition 8 8 453
+end
+transition 8 8 454
+end
+transition 8 8 455
+end
+transition 8 8 456
+end
+transition 8 8 457
+end
+transition 8 8 458
+end
+transition 8 8 459
+end
+transition 8 8 460
+end
+valuation
+end
+end #automaton 4
+
+end #network

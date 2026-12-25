@@ -1,0 +1,4 @@
+# Reduced local endpoint projections; no raw message or origin oracle.
+A: 4 6 7
+B: 8 9
+G: 4 6 7 8 9

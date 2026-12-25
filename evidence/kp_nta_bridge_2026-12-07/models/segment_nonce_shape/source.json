@@ -1,0 +1,100 @@
+{
+  "name": "Two binding segments / 1 sessions / 1 active / nonce_shape",
+  "ab": "1. A -> B : {N}KB | {X}KA\n2. B -> A : {N}KA\n3. A -> B : {N}KB\n4. B -> A : {M}KA | {Y}KB\n5. A -> B : {M}KB\n6. B -> A : {M}KA",
+  "knowledge_mode": "active",
+  "key_policy": {
+    "agents": [
+      "A",
+      "B",
+      "I"
+    ],
+    "public": [
+      "A",
+      "B",
+      "I",
+      "KA",
+      "KB",
+      "KI"
+    ],
+    "inverses": {
+      "KA": "KA-",
+      "KA-": "KA",
+      "KB": "KB-",
+      "KB-": "KB",
+      "KI": "KI-",
+      "KI-": "KI"
+    },
+    "initial": {
+      "A": [
+        "KA-"
+      ],
+      "B": [
+        "KB-"
+      ],
+      "I": [
+        "KI-"
+      ]
+    },
+    "extra_generation": {
+      "1:1": [
+        "N#1",
+        "X#1"
+      ],
+      "1:4": [
+        "M#1",
+        "Y#1"
+      ]
+    },
+    "timed_generation": {},
+    "target_term": "N#1",
+    "delivery_choices": {
+      "1:2": {
+        "drop": false,
+        "inject": [
+          "<KA,X#1>"
+        ]
+      },
+      "1:5": {
+        "drop": false,
+        "inject": [
+          "<KB,Y#1>"
+        ]
+      }
+    },
+    "receiver_checks": {
+      "1:2": "session_nonce",
+      "1:5": "ciphertext_shape"
+    },
+    "receiver_bindings": {
+      "1:2": "N#1",
+      "1:5": "M#1"
+    },
+    "binding_ends": {
+      "1:2": 3,
+      "1:5": 6
+    },
+    "receiver_deadlines": {
+      "1:2": 5,
+      "1:5": 5
+    },
+    "received_term_max_age": {
+      "1:2": 5,
+      "1:5": 5
+    },
+    "receiver_timing_observations": {
+      "1:2": [
+        "deadline",
+        "received_age"
+      ],
+      "1:5": [
+        "deadline",
+        "received_age"
+      ]
+    },
+    "observe_receiver_decisions": true,
+    "description": "Generated finite protocol family; two disjoint checked binding segments per active session. Decoy ciphertexts are explicitly transmitted."
+  },
+  "session_vars": "N;X;M;Y",
+  "sessions": 1,
+  "bound": 16
+}

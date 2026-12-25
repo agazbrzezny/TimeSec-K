@@ -1,0 +1,16 @@
+u=3;
+p=4;
+s=5;
+n=1;
+# sessions k=1, interpretations expanded into per-sid runs
+protocol;
+A,B;L:<Kb,Ta|A>;D=0;G=-;
+B,A;L:<Ka,Ta|Tb|B>;D=0;G=-;
+A,B;L:<Kb,Tb>;D=0;G=-;
+
+executions;
+// run r1  # honest [sid=1]
+sid=1;step=1;A->B;D=0;kind=honest;tc=-;G=Ta#1;L:<Kb,Ta#1|A>;
+sid=1;step=2;B->A;D=0;kind=honest;tc=c - c[Ta#1] <= 9;G=Tb#1;L:<Ka,Ta#1|Tb#1|B>;
+sid=1;step=3;A->B;D=0;kind=honest;tc=c - c[Tb#1] <= 9;G=-;L:<Kb,Tb#1>;
+

@@ -1,0 +1,30 @@
+{
+  "id": "sstis_sp2sp_lf9",
+  "source_protocol": "sp2sp",
+  "label": "SP2SP · explicit lifetime 9 (experimental)",
+  "ab": "source_benchmarks/sp2sp/sp2sp.ab",
+  "interpretations": "source_benchmarks/sp2sp/sp2sp.json",
+  "source_sha256": {
+    "ab": "185d16dbf35a66cbe3e14340f25a882132c404c78bc3f19798b2a65a7b0cc4e8",
+    "json": "159e99f1cc9349e35db12d0cce2cd9c6d5a71b3d26e4f376996736a727447520"
+  },
+  "model_sha256": "feeb34ff46184df0122afb0a55e87b2eeb4988edc5c5bfb2c7f4d01699f2399a",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 3,
+  "scenario_count": 5,
+  "timed_lifetimes": "RND_A:9;RND_B:9",
+  "timed_variant": true,
+  "components": 40,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

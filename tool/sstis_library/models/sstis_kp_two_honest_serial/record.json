@@ -1,0 +1,170 @@
+{
+  "id": "sstis_kp_two_honest_serial",
+  "source_protocol": "nspkt",
+  "label": "NSPKT \u00b7 two honest sessions \u00b7 singleton knowledge actions",
+  "ab": "source_benchmarks/nspkt/nspkt.ab",
+  "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+  "source_sha256": {
+    "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+    "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+  },
+  "model_sha256": "1d66a6a300813474a97e76c7d07b50e76c13a357641e9e2bcec9be14ea0bf995",
+  "sessions": 2,
+  "steps": 3,
+  "roles": [
+    "A",
+    "B",
+    "I"
+  ],
+  "run": "honest",
+  "scenario_count": 10,
+  "timed_lifetimes": "Ta:9;Tb:9",
+  "timed_variant": true,
+  "components": 5,
+  "clocks": 6,
+  "profile_names": [
+    "kp_message"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First SEND of session 1.",
+  "source_warning": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+  "limitations": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+  "derived_scenario": true,
+  "kp_experiment": {
+    "mode": "two_honest_serial",
+    "properties": {
+      "A:<KA,Ta#1|Tb#1>": "p16",
+      "A:<KA,Ta#2|Tb#2>": "p17",
+      "A:<KB,Ta#1|A>": "p18",
+      "A:<KB,Ta#2|A>": "p19",
+      "A:<KB,Tb#1>": "p20",
+      "A:<KB,Tb#2>": "p21",
+      "A:Ta#1": "p22",
+      "A:Ta#2": "p23",
+      "A:Tb#1": "p24",
+      "A:Tb#2": "p25",
+      "B:<KA,Ta#1|Tb#1>": "p36",
+      "B:<KA,Ta#2|Tb#2>": "p37",
+      "B:<KB,Ta#1|A>": "p38",
+      "B:<KB,Ta#2|A>": "p39",
+      "B:<KB,Tb#1>": "p40",
+      "B:<KB,Tb#2>": "p41",
+      "B:Ta#1": "p42",
+      "B:Ta#2": "p43",
+      "B:Tb#1": "p44",
+      "B:Tb#2": "p45",
+      "I:<KA,Ta#1|Tb#1>": "p63",
+      "I:<KA,Ta#2|Tb#2>": "p64",
+      "I:<KB,Ta#1|A>": "p65",
+      "I:<KB,Ta#2|A>": "p66",
+      "I:<KB,Tb#1>": "p67",
+      "I:<KB,Tb#2>": "p68",
+      "I:Ta#1": "p69",
+      "I:Ta#2": "p70",
+      "I:Tb#1": "p71",
+      "I:Tb#2": "p72"
+    },
+    "scope": "Finite ground Dolev\u2013Yao term closure on a prescribed message schedule; explicit initial key ownership, no arbitrary message invention or unbounded intruder. Environment is the execution automata and shared clocks; each agent is a product of its finite term-knowledge flags. Shared knowledge components serialise their participating actions in TIS.",
+    "source_correction": null,
+    "compromised_KA_private": false,
+    "initial": {
+      "A": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KA-",
+        "KB",
+        "KI"
+      ],
+      "B": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KB-",
+        "KI"
+      ],
+      "I": [
+        "A",
+        "B",
+        "I",
+        "KA",
+        "KB",
+        "KI",
+        "KI-"
+      ]
+    },
+    "component_counts": {
+      "A": 9,
+      "B": 16,
+      "I": 64
+    },
+    "constructor_send_atom": null,
+    "source_protoc_sha256": "f2a9e7af8ce142b61d1eb59ece796d24f223ba5de35153910645b7f3dcdb9a12",
+    "model_protoc_sha256": "f2a9e7af8ce142b61d1eb59ece796d24f223ba5de35153910645b7f3dcdb9a12",
+    "metadata_sha256": "9434773b64d9aee6894e0c424e03470a9487e3e8a7bdba86c4c6fcef02491538",
+    "obs_sha256": "2e8416e35b455e56c3b0b724545ab0fd07ffa4c7373bd6a983dab427b5db08b1"
+  },
+  "observation_audit": {
+    "checked": true,
+    "scope": "Environment execution automata and clocks excluded; A/B/I observations exactly their declared finite term-knowledge products. Not full local history or a general protocol agent adequacy proof."
+  },
+  "split_step_audit": {
+    "verified": true,
+    "semantics": "SSTIIS split-step NTA / native TIIS global-action interleaving",
+    "phase_pairs": 6,
+    "send_labels": 6,
+    "deliver_labels": 6,
+    "participating_execution_automata": 2,
+    "pairs": [
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "1",
+        "send_label": 7,
+        "deliver_label": 1
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "2",
+        "send_label": 8,
+        "deliver_label": 2
+      },
+      {
+        "run": "r1",
+        "session": "1",
+        "step": "3",
+        "send_label": 9,
+        "deliver_label": 3
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "1",
+        "send_label": 10,
+        "deliver_label": 4
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "2",
+        "send_label": 11,
+        "deliver_label": 5
+      },
+      {
+        "run": "r2",
+        "session": "2",
+        "step": "3",
+        "send_label": 12,
+        "deliver_label": 6
+      }
+    ]
+  },
+  "comparison_experiment": {
+    "scope": "Two honest sessions under singleton knowledge action encoding. Compare with joint-step TIS at identical root depth."
+  }
+}

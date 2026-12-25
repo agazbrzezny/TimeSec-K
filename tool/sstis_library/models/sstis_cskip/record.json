@@ -1,0 +1,30 @@
+{
+  "id": "sstis_cskip",
+  "source_protocol": "cskip",
+  "label": "CSKIP · reference execution",
+  "ab": "source_benchmarks/cskip/cskip.ab",
+  "interpretations": "source_benchmarks/cskip/cskip.json",
+  "source_sha256": {
+    "ab": "3c86196b939867db882842d84f9e872bb479cb595b63e99016d0e41012d6457a",
+    "json": "fbd57d1ee6eab8279a78127d499035b4988a34a6710cecbcb0cbce5b46a233ba"
+  },
+  "model_sha256": "60c32f7b4dd78feca2989e075e766bef996eb16c8fef53673c59044a588dee0a",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 5,
+  "scenario_count": 12,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 62,
+  "clocks": 22,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

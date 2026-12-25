@@ -1,0 +1,1929 @@
+network
+
+clocks 6
+
+# Clock convention:
+#   x0..x1 : per-run delay clocks
+#       intransit: reset at SEND; guarded by D at DELIVER (minimum physical delay)
+#     delay(run#1:r1) -> x0
+#     delay(run#2:r2) -> x1
+#   x2..x5 : ticket/timestamp age clocks; x{idx} corresponds to c[<ticket>]
+#     c[Ta#1] -> x2
+#     c[Ta#2] -> x3
+#     c[Tb#1] -> x4
+#     c[Tb#2] -> x5
+
+# Automaton #1 — automat wykonaniowy dla r1
+#   Model opóźnień: intransit
+#   Struktura dla kroku i: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (nowy label, unikalny)
+#     - deliver label = L      (oryginalny label z .protoc)
+#     - reset: x0 + zegary G (timestamp/nonces) na SEND
+#     - guard: x0 >= D(L) na DELIVER
+#     - FAIL: jeśli na DELIVER naruszone jest tc (np. x_t > bound), przejście do FAIL
+#   Kroki (label -> opis):
+#     9 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=A|Ta#1, PHASE=send
+#     1 -> r1:sid=1,step=1,A->B,kind=honest,D=0,L=A|Ta#1, PHASE=deliver
+#     10 -> r1:sid=1,step=2,B->S,kind=honest,D=0,L=B|<KBS,A|Ta#1|Tb#1>, PHASE=send
+#     2 -> r1:sid=1,step=2,B->S,kind=honest,D=0,L=B|<KBS,A|Ta#1|Tb#1>, PHASE=deliver
+#     11 -> r1:sid=1,step=3,S->A,kind=honest,D=0,L=<KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>, PHASE=send
+#     3 -> r1:sid=1,step=3,S->A,kind=honest,D=0,L=<KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>, PHASE=deliver
+#     12 -> r1:sid=1,step=4,A->B,kind=honest,D=0,L=<KBS,A|KAB>|<KAB,Tb#1>, PHASE=send
+#     4 -> r1:sid=1,step=4,A->B,kind=honest,D=0,L=<KBS,A|KAB>|<KAB,Tb#1>, PHASE=deliver
+automaton #1
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+location 8
+end
+
+location 9
+end
+
+transition 0 1 9
+reset x0 x2
+end
+
+transition 1 2 1
+x0 >= 0
+end
+
+transition 2 3 10
+reset x0 x4
+end
+
+transition 3 4 2
+x0 >= 0
+x2 <= 9
+end
+
+transition 3 9 2
+x0 >= 0
+x2 > 9
+end
+
+transition 4 5 11
+reset x0
+end
+
+transition 5 6 3
+x0 >= 0
+x2 <= 9
+x4 <= 9
+end
+
+transition 5 9 3
+x0 >= 0
+x2 > 9
+end
+
+transition 5 9 3
+x0 >= 0
+x4 > 9
+end
+
+transition 6 7 12
+reset x0
+end
+
+transition 7 8 4
+x0 >= 0
+x4 <= 9
+end
+
+transition 7 9 4
+x0 >= 0
+x4 > 9
+end
+
+valuation
+0 0
+1 1
+2 2
+3 3
+4 4
+5 5
+6 6
+7 7
+8 8
+9 9
+end
+
+end #automaton 1
+
+# Automaton #2 — automat wykonaniowy dla r2
+#   Model opóźnień: intransit
+#   Struktura dla kroku i: S(i-1) --send--> T(i) --deliver--> S(i)
+#     - send label  = L_send  (nowy label, unikalny)
+#     - deliver label = L      (oryginalny label z .protoc)
+#     - reset: x1 + zegary G (timestamp/nonces) na SEND
+#     - guard: x1 >= D(L) na DELIVER
+#     - FAIL: jeśli na DELIVER naruszone jest tc (np. x_t > bound), przejście do FAIL
+#   Kroki (label -> opis):
+#     13 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=A|Ta#2, PHASE=send
+#     5 -> r2:sid=2,step=1,A->B,kind=honest,D=0,L=A|Ta#2, PHASE=deliver
+#     14 -> r2:sid=2,step=2,B->S,kind=honest,D=0,L=B|<KBS,A|Ta#2|Tb#2>, PHASE=send
+#     6 -> r2:sid=2,step=2,B->S,kind=honest,D=0,L=B|<KBS,A|Ta#2|Tb#2>, PHASE=deliver
+#     15 -> r2:sid=2,step=3,S->A,kind=honest,D=0,L=<KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>, PHASE=send
+#     7 -> r2:sid=2,step=3,S->A,kind=honest,D=0,L=<KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>, PHASE=deliver
+#     16 -> r2:sid=2,step=4,A->B,kind=honest,D=0,L=<KBS,A|KAB>|<KAB,Tb#2>, PHASE=send
+#     8 -> r2:sid=2,step=4,A->B,kind=honest,D=0,L=<KBS,A|KAB>|<KAB,Tb#2>, PHASE=deliver
+automaton #2
+location 0
+end
+
+location 1
+end
+
+location 2
+end
+
+location 3
+end
+
+location 4
+end
+
+location 5
+end
+
+location 6
+end
+
+location 7
+end
+
+location 8
+end
+
+location 9
+end
+
+transition 0 1 13
+reset x1 x3
+end
+
+transition 1 2 5
+x1 >= 0
+end
+
+transition 2 3 14
+reset x1 x5
+end
+
+transition 3 4 6
+x1 >= 0
+x3 <= 9
+end
+
+transition 3 9 6
+x1 >= 0
+x3 > 9
+end
+
+transition 4 5 15
+reset x1
+end
+
+transition 5 6 7
+x1 >= 0
+x3 <= 9
+x5 <= 9
+end
+
+transition 5 9 7
+x1 >= 0
+x3 > 9
+end
+
+transition 5 9 7
+x1 >= 0
+x5 > 9
+end
+
+transition 6 7 16
+reset x1
+end
+
+transition 7 8 8
+x1 >= 0
+x5 <= 9
+end
+
+transition 7 9 8
+x1 >= 0
+x5 > 9
+end
+
+valuation
+0 10
+1 11
+2 12
+3 13
+4 14
+5 15
+6 16
+7 17
+8 18
+9 19
+end
+
+end #automaton 2
+
+# Automaton #3 — automat wiedzowy K(A,<KAB,Tb#1>)
+#   Stan 0: A nie zna <KAB,Tb#1>.  Stan 1: A zna <KAB,Tb#1>.
+#   0->1 na labelach: 12
+automaton #3
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 20
+1 21
+end
+
+end #automaton 3
+
+# Automaton #4 — automat wiedzowy K(A,<KAB,Tb#2>)
+#   Stan 0: A nie zna <KAB,Tb#2>.  Stan 1: A zna <KAB,Tb#2>.
+#   0->1 na labelach: 16
+automaton #4
+location 0
+end
+
+location 1
+end
+
+transition 0 1 16
+end
+
+transition 1 1 16
+end
+
+valuation
+0 22
+1 23
+end
+
+end #automaton 4
+
+# Automaton #5 — automat wiedzowy K(A,<KAS,B|KAB|Ta#1|Tb#1>)
+#   Stan 0: A nie zna <KAS,B|KAB|Ta#1|Tb#1>.  Stan 1: A zna <KAS,B|KAB|Ta#1|Tb#1>.
+#   0->1 na labelach: 3
+automaton #5
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+valuation
+0 24
+1 25
+end
+
+end #automaton 5
+
+# Automaton #6 — automat wiedzowy K(A,<KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>)
+#   Stan 0: A nie zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.  Stan 1: A zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.
+#   0->1 na labelach: 3
+automaton #6
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+valuation
+0 26
+1 27
+end
+
+end #automaton 6
+
+# Automaton #7 — automat wiedzowy K(A,<KAS,B|KAB|Ta#2|Tb#2>)
+#   Stan 0: A nie zna <KAS,B|KAB|Ta#2|Tb#2>.  Stan 1: A zna <KAS,B|KAB|Ta#2|Tb#2>.
+#   0->1 na labelach: 7
+automaton #7
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 28
+1 29
+end
+
+end #automaton 7
+
+# Automaton #8 — automat wiedzowy K(A,<KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>)
+#   Stan 0: A nie zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.  Stan 1: A zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.
+#   0->1 na labelach: 7
+automaton #8
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 30
+1 31
+end
+
+end #automaton 8
+
+# Automaton #9 — automat wiedzowy K(A,<KBS,A|KAB>)
+#   Stan 0: A nie zna <KBS,A|KAB>.  Stan 1: A zna <KBS,A|KAB>.
+#   0->1 na labelach: 3, 7
+automaton #9
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 32
+1 33
+end
+
+end #automaton 9
+
+# Automaton #10 — automat wiedzowy K(A,<KBS,A|KAB>|<KAB,Tb#1>)
+#   Stan 0: A nie zna <KBS,A|KAB>|<KAB,Tb#1>.  Stan 1: A zna <KBS,A|KAB>|<KAB,Tb#1>.
+#   0->1 na labelach: 12
+automaton #10
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 34
+1 35
+end
+
+end #automaton 10
+
+# Automaton #11 — automat wiedzowy K(A,<KBS,A|KAB>|<KAB,Tb#2>)
+#   Stan 0: A nie zna <KBS,A|KAB>|<KAB,Tb#2>.  Stan 1: A zna <KBS,A|KAB>|<KAB,Tb#2>.
+#   0->1 na labelach: 16
+automaton #11
+location 0
+end
+
+location 1
+end
+
+transition 0 1 16
+end
+
+transition 1 1 16
+end
+
+valuation
+0 36
+1 37
+end
+
+end #automaton 11
+
+# Automaton #12 — automat wiedzowy K(A,A|Ta#1)
+#   Stan 0: A nie zna A|Ta#1.  Stan 1: A zna A|Ta#1.
+#   0->1 na labelach: 9
+automaton #12
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 38
+1 39
+end
+
+end #automaton 12
+
+# Automaton #13 — automat wiedzowy K(A,A|Ta#2)
+#   Stan 0: A nie zna A|Ta#2.  Stan 1: A zna A|Ta#2.
+#   0->1 na labelach: 13
+automaton #13
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+valuation
+0 40
+1 41
+end
+
+end #automaton 13
+
+# Automaton #14 — automat wiedzowy K(A,B|KAB|Ta#1|Tb#1)
+#   Stan 0: A nie zna B|KAB|Ta#1|Tb#1.  Stan 1: A zna B|KAB|Ta#1|Tb#1.
+#   0->1 na labelach: 3
+automaton #14
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+valuation
+0 42
+1 43
+end
+
+end #automaton 14
+
+# Automaton #15 — automat wiedzowy K(A,B|KAB|Ta#2|Tb#2)
+#   Stan 0: A nie zna B|KAB|Ta#2|Tb#2.  Stan 1: A zna B|KAB|Ta#2|Tb#2.
+#   0->1 na labelach: 7
+automaton #15
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 44
+1 45
+end
+
+end #automaton 15
+
+# Automaton #16 — automat wiedzowy K(A,Ta#1)
+#   Stan 0: A nie zna Ta#1.  Stan 1: A zna Ta#1.
+#   0->1 na labelach: 9
+automaton #16
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 46
+1 47
+end
+
+end #automaton 16
+
+# Automaton #17 — automat wiedzowy K(A,Ta#2)
+#   Stan 0: A nie zna Ta#2.  Stan 1: A zna Ta#2.
+#   0->1 na labelach: 13
+automaton #17
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+valuation
+0 48
+1 49
+end
+
+end #automaton 17
+
+# Automaton #18 — automat wiedzowy K(A,Tb#1)
+#   Stan 0: A nie zna Tb#1.  Stan 1: A zna Tb#1.
+#   0->1 na labelach: 3
+automaton #18
+location 0
+end
+
+location 1
+end
+
+transition 0 1 3
+end
+
+transition 1 1 3
+end
+
+valuation
+0 50
+1 51
+end
+
+end #automaton 18
+
+# Automaton #19 — automat wiedzowy K(A,Tb#2)
+#   Stan 0: A nie zna Tb#2.  Stan 1: A zna Tb#2.
+#   0->1 na labelach: 7
+automaton #19
+location 0
+end
+
+location 1
+end
+
+transition 0 1 7
+end
+
+transition 1 1 7
+end
+
+valuation
+0 52
+1 53
+end
+
+end #automaton 19
+
+# Automaton #20 — automat wiedzowy K(B,<KAB,Tb#1>)
+#   Stan 0: B nie zna <KAB,Tb#1>.  Stan 1: B zna <KAB,Tb#1>.
+#   0->1 na labelach: 4
+automaton #20
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+valuation
+0 54
+1 55
+end
+
+end #automaton 20
+
+# Automaton #21 — automat wiedzowy K(B,<KAB,Tb#2>)
+#   Stan 0: B nie zna <KAB,Tb#2>.  Stan 1: B zna <KAB,Tb#2>.
+#   0->1 na labelach: 8
+automaton #21
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 56
+1 57
+end
+
+end #automaton 21
+
+# Automaton #22 — automat wiedzowy K(B,<KBS,A|KAB>)
+#   Stan 0: B nie zna <KBS,A|KAB>.  Stan 1: B zna <KBS,A|KAB>.
+#   0->1 na labelach: 4, 8
+automaton #22
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 58
+1 59
+end
+
+end #automaton 22
+
+# Automaton #23 — automat wiedzowy K(B,<KBS,A|KAB>|<KAB,Tb#1>)
+#   Stan 0: B nie zna <KBS,A|KAB>|<KAB,Tb#1>.  Stan 1: B zna <KBS,A|KAB>|<KAB,Tb#1>.
+#   0->1 na labelach: 4
+automaton #23
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+valuation
+0 60
+1 61
+end
+
+end #automaton 23
+
+# Automaton #24 — automat wiedzowy K(B,<KBS,A|KAB>|<KAB,Tb#2>)
+#   Stan 0: B nie zna <KBS,A|KAB>|<KAB,Tb#2>.  Stan 1: B zna <KBS,A|KAB>|<KAB,Tb#2>.
+#   0->1 na labelach: 8
+automaton #24
+location 0
+end
+
+location 1
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 62
+1 63
+end
+
+end #automaton 24
+
+# Automaton #25 — automat wiedzowy K(B,<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: B nie zna <KBS,A|Ta#1|Tb#1>.  Stan 1: B zna <KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 10
+automaton #25
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 64
+1 65
+end
+
+end #automaton 25
+
+# Automaton #26 — automat wiedzowy K(B,<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: B nie zna <KBS,A|Ta#2|Tb#2>.  Stan 1: B zna <KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 14
+automaton #26
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 66
+1 67
+end
+
+end #automaton 26
+
+# Automaton #27 — automat wiedzowy K(B,A|KAB)
+#   Stan 0: B nie zna A|KAB.  Stan 1: B zna A|KAB.
+#   0->1 na labelach: 4, 8
+automaton #27
+location 0
+end
+
+location 1
+end
+
+transition 0 1 4
+end
+
+transition 1 1 4
+end
+
+transition 0 1 8
+end
+
+transition 1 1 8
+end
+
+valuation
+0 68
+1 69
+end
+
+end #automaton 27
+
+# Automaton #28 — automat wiedzowy K(B,A|Ta#1)
+#   Stan 0: B nie zna A|Ta#1.  Stan 1: B zna A|Ta#1.
+#   0->1 na labelach: 1
+automaton #28
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+transition 1 1 1
+end
+
+valuation
+0 70
+1 71
+end
+
+end #automaton 28
+
+# Automaton #29 — automat wiedzowy K(B,A|Ta#1|Tb#1)
+#   Stan 0: B nie zna A|Ta#1|Tb#1.  Stan 1: B zna A|Ta#1|Tb#1.
+#   0->1 na labelach: 10
+automaton #29
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 72
+1 73
+end
+
+end #automaton 29
+
+# Automaton #30 — automat wiedzowy K(B,A|Ta#2)
+#   Stan 0: B nie zna A|Ta#2.  Stan 1: B zna A|Ta#2.
+#   0->1 na labelach: 5
+automaton #30
+location 0
+end
+
+location 1
+end
+
+transition 0 1 5
+end
+
+transition 1 1 5
+end
+
+valuation
+0 74
+1 75
+end
+
+end #automaton 30
+
+# Automaton #31 — automat wiedzowy K(B,A|Ta#2|Tb#2)
+#   Stan 0: B nie zna A|Ta#2|Tb#2.  Stan 1: B zna A|Ta#2|Tb#2.
+#   0->1 na labelach: 14
+automaton #31
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 76
+1 77
+end
+
+end #automaton 31
+
+# Automaton #32 — automat wiedzowy K(B,B|<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: B nie zna B|<KBS,A|Ta#1|Tb#1>.  Stan 1: B zna B|<KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 10
+automaton #32
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 78
+1 79
+end
+
+end #automaton 32
+
+# Automaton #33 — automat wiedzowy K(B,B|<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: B nie zna B|<KBS,A|Ta#2|Tb#2>.  Stan 1: B zna B|<KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 14
+automaton #33
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 80
+1 81
+end
+
+end #automaton 33
+
+# Automaton #34 — automat wiedzowy K(B,Ta#1)
+#   Stan 0: B nie zna Ta#1.  Stan 1: B zna Ta#1.
+#   0->1 na labelach: 1
+automaton #34
+location 0
+end
+
+location 1
+end
+
+transition 0 1 1
+end
+
+transition 1 1 1
+end
+
+valuation
+0 82
+1 83
+end
+
+end #automaton 34
+
+# Automaton #35 — automat wiedzowy K(B,Ta#2)
+#   Stan 0: B nie zna Ta#2.  Stan 1: B zna Ta#2.
+#   0->1 na labelach: 5
+automaton #35
+location 0
+end
+
+location 1
+end
+
+transition 0 1 5
+end
+
+transition 1 1 5
+end
+
+valuation
+0 84
+1 85
+end
+
+end #automaton 35
+
+# Automaton #36 — automat wiedzowy K(B,Tb#1)
+#   Stan 0: B nie zna Tb#1.  Stan 1: B zna Tb#1.
+#   0->1 na labelach: 10
+automaton #36
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 86
+1 87
+end
+
+end #automaton 36
+
+# Automaton #37 — automat wiedzowy K(B,Tb#2)
+#   Stan 0: B nie zna Tb#2.  Stan 1: B zna Tb#2.
+#   0->1 na labelach: 14
+automaton #37
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 88
+1 89
+end
+
+end #automaton 37
+
+# Automaton #38 — automat wiedzowy K(I,<KAB,Tb#1>)
+#   Stan 0: I nie zna <KAB,Tb#1>.  Stan 1: I zna <KAB,Tb#1>.
+#   0->1 na labelach: 12
+automaton #38
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 90
+1 91
+end
+
+end #automaton 38
+
+# Automaton #39 — automat wiedzowy K(I,<KAB,Tb#2>)
+#   Stan 0: I nie zna <KAB,Tb#2>.  Stan 1: I zna <KAB,Tb#2>.
+#   0->1 na labelach: 16
+automaton #39
+location 0
+end
+
+location 1
+end
+
+transition 0 1 16
+end
+
+transition 1 1 16
+end
+
+valuation
+0 92
+1 93
+end
+
+end #automaton 39
+
+# Automaton #40 — automat wiedzowy K(I,<KAS,B|KAB|Ta#1|Tb#1>)
+#   Stan 0: I nie zna <KAS,B|KAB|Ta#1|Tb#1>.  Stan 1: I zna <KAS,B|KAB|Ta#1|Tb#1>.
+#   0->1 na labelach: 11
+automaton #40
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 94
+1 95
+end
+
+end #automaton 40
+
+# Automaton #41 — automat wiedzowy K(I,<KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>)
+#   Stan 0: I nie zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.  Stan 1: I zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.
+#   0->1 na labelach: 11
+automaton #41
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 96
+1 97
+end
+
+end #automaton 41
+
+# Automaton #42 — automat wiedzowy K(I,<KAS,B|KAB|Ta#2|Tb#2>)
+#   Stan 0: I nie zna <KAS,B|KAB|Ta#2|Tb#2>.  Stan 1: I zna <KAS,B|KAB|Ta#2|Tb#2>.
+#   0->1 na labelach: 15
+automaton #42
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 98
+1 99
+end
+
+end #automaton 42
+
+# Automaton #43 — automat wiedzowy K(I,<KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>)
+#   Stan 0: I nie zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.  Stan 1: I zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.
+#   0->1 na labelach: 15
+automaton #43
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 100
+1 101
+end
+
+end #automaton 43
+
+# Automaton #44 — automat wiedzowy K(I,<KBS,A|KAB>)
+#   Stan 0: I nie zna <KBS,A|KAB>.  Stan 1: I zna <KBS,A|KAB>.
+#   0->1 na labelach: 11, 15
+automaton #44
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 102
+1 103
+end
+
+end #automaton 44
+
+# Automaton #45 — automat wiedzowy K(I,<KBS,A|KAB>|<KAB,Tb#1>)
+#   Stan 0: I nie zna <KBS,A|KAB>|<KAB,Tb#1>.  Stan 1: I zna <KBS,A|KAB>|<KAB,Tb#1>.
+#   0->1 na labelach: 12
+automaton #45
+location 0
+end
+
+location 1
+end
+
+transition 0 1 12
+end
+
+transition 1 1 12
+end
+
+valuation
+0 104
+1 105
+end
+
+end #automaton 45
+
+# Automaton #46 — automat wiedzowy K(I,<KBS,A|KAB>|<KAB,Tb#2>)
+#   Stan 0: I nie zna <KBS,A|KAB>|<KAB,Tb#2>.  Stan 1: I zna <KBS,A|KAB>|<KAB,Tb#2>.
+#   0->1 na labelach: 16
+automaton #46
+location 0
+end
+
+location 1
+end
+
+transition 0 1 16
+end
+
+transition 1 1 16
+end
+
+valuation
+0 106
+1 107
+end
+
+end #automaton 46
+
+# Automaton #47 — automat wiedzowy K(I,<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: I nie zna <KBS,A|Ta#1|Tb#1>.  Stan 1: I zna <KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 10
+automaton #47
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 108
+1 109
+end
+
+end #automaton 47
+
+# Automaton #48 — automat wiedzowy K(I,<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: I nie zna <KBS,A|Ta#2|Tb#2>.  Stan 1: I zna <KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 14
+automaton #48
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 110
+1 111
+end
+
+end #automaton 48
+
+# Automaton #49 — automat wiedzowy K(I,A|Ta#1)
+#   Stan 0: I nie zna A|Ta#1.  Stan 1: I zna A|Ta#1.
+#   0->1 na labelach: 9
+automaton #49
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 112
+1 113
+end
+
+end #automaton 49
+
+# Automaton #50 — automat wiedzowy K(I,A|Ta#2)
+#   Stan 0: I nie zna A|Ta#2.  Stan 1: I zna A|Ta#2.
+#   0->1 na labelach: 13
+automaton #50
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+valuation
+0 114
+1 115
+end
+
+end #automaton 50
+
+# Automaton #51 — automat wiedzowy K(I,B|<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: I nie zna B|<KBS,A|Ta#1|Tb#1>.  Stan 1: I zna B|<KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 10
+automaton #51
+location 0
+end
+
+location 1
+end
+
+transition 0 1 10
+end
+
+transition 1 1 10
+end
+
+valuation
+0 116
+1 117
+end
+
+end #automaton 51
+
+# Automaton #52 — automat wiedzowy K(I,B|<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: I nie zna B|<KBS,A|Ta#2|Tb#2>.  Stan 1: I zna B|<KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 14
+automaton #52
+location 0
+end
+
+location 1
+end
+
+transition 0 1 14
+end
+
+transition 1 1 14
+end
+
+valuation
+0 118
+1 119
+end
+
+end #automaton 52
+
+# Automaton #53 — automat wiedzowy K(I,Ta#1)
+#   Stan 0: I nie zna Ta#1.  Stan 1: I zna Ta#1.
+#   0->1 na labelach: 9
+automaton #53
+location 0
+end
+
+location 1
+end
+
+transition 0 1 9
+end
+
+transition 1 1 9
+end
+
+valuation
+0 120
+1 121
+end
+
+end #automaton 53
+
+# Automaton #54 — automat wiedzowy K(I,Ta#2)
+#   Stan 0: I nie zna Ta#2.  Stan 1: I zna Ta#2.
+#   0->1 na labelach: 13
+automaton #54
+location 0
+end
+
+location 1
+end
+
+transition 0 1 13
+end
+
+transition 1 1 13
+end
+
+valuation
+0 122
+1 123
+end
+
+end #automaton 54
+
+# Automaton #55 — automat wiedzowy K(S,<KAS,B|KAB|Ta#1|Tb#1>)
+#   Stan 0: S nie zna <KAS,B|KAB|Ta#1|Tb#1>.  Stan 1: S zna <KAS,B|KAB|Ta#1|Tb#1>.
+#   0->1 na labelach: 11
+automaton #55
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 124
+1 125
+end
+
+end #automaton 55
+
+# Automaton #56 — automat wiedzowy K(S,<KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>)
+#   Stan 0: S nie zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.  Stan 1: S zna <KAS,B|KAB|Ta#1|Tb#1>|<KBS,A|KAB>.
+#   0->1 na labelach: 11
+automaton #56
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 126
+1 127
+end
+
+end #automaton 56
+
+# Automaton #57 — automat wiedzowy K(S,<KAS,B|KAB|Ta#2|Tb#2>)
+#   Stan 0: S nie zna <KAS,B|KAB|Ta#2|Tb#2>.  Stan 1: S zna <KAS,B|KAB|Ta#2|Tb#2>.
+#   0->1 na labelach: 15
+automaton #57
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 128
+1 129
+end
+
+end #automaton 57
+
+# Automaton #58 — automat wiedzowy K(S,<KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>)
+#   Stan 0: S nie zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.  Stan 1: S zna <KAS,B|KAB|Ta#2|Tb#2>|<KBS,A|KAB>.
+#   0->1 na labelach: 15
+automaton #58
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 130
+1 131
+end
+
+end #automaton 58
+
+# Automaton #59 — automat wiedzowy K(S,<KBS,A|KAB>)
+#   Stan 0: S nie zna <KBS,A|KAB>.  Stan 1: S zna <KBS,A|KAB>.
+#   0->1 na labelach: 11, 15
+automaton #59
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 132
+1 133
+end
+
+end #automaton 59
+
+# Automaton #60 — automat wiedzowy K(S,<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: S nie zna <KBS,A|Ta#1|Tb#1>.  Stan 1: S zna <KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 2
+automaton #60
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+valuation
+0 134
+1 135
+end
+
+end #automaton 60
+
+# Automaton #61 — automat wiedzowy K(S,<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: S nie zna <KBS,A|Ta#2|Tb#2>.  Stan 1: S zna <KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 6
+automaton #61
+location 0
+end
+
+location 1
+end
+
+transition 0 1 6
+end
+
+transition 1 1 6
+end
+
+valuation
+0 136
+1 137
+end
+
+end #automaton 61
+
+# Automaton #62 — automat wiedzowy K(S,A|KAB)
+#   Stan 0: S nie zna A|KAB.  Stan 1: S zna A|KAB.
+#   0->1 na labelach: 11, 15
+automaton #62
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 138
+1 139
+end
+
+end #automaton 62
+
+# Automaton #63 — automat wiedzowy K(S,A|Ta#1|Tb#1)
+#   Stan 0: S nie zna A|Ta#1|Tb#1.  Stan 1: S zna A|Ta#1|Tb#1.
+#   0->1 na labelach: 2
+automaton #63
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+valuation
+0 140
+1 141
+end
+
+end #automaton 63
+
+# Automaton #64 — automat wiedzowy K(S,A|Ta#2|Tb#2)
+#   Stan 0: S nie zna A|Ta#2|Tb#2.  Stan 1: S zna A|Ta#2|Tb#2.
+#   0->1 na labelach: 6
+automaton #64
+location 0
+end
+
+location 1
+end
+
+transition 0 1 6
+end
+
+transition 1 1 6
+end
+
+valuation
+0 142
+1 143
+end
+
+end #automaton 64
+
+# Automaton #65 — automat wiedzowy K(S,B|<KBS,A|Ta#1|Tb#1>)
+#   Stan 0: S nie zna B|<KBS,A|Ta#1|Tb#1>.  Stan 1: S zna B|<KBS,A|Ta#1|Tb#1>.
+#   0->1 na labelach: 2
+automaton #65
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+valuation
+0 144
+1 145
+end
+
+end #automaton 65
+
+# Automaton #66 — automat wiedzowy K(S,B|<KBS,A|Ta#2|Tb#2>)
+#   Stan 0: S nie zna B|<KBS,A|Ta#2|Tb#2>.  Stan 1: S zna B|<KBS,A|Ta#2|Tb#2>.
+#   0->1 na labelach: 6
+automaton #66
+location 0
+end
+
+location 1
+end
+
+transition 0 1 6
+end
+
+transition 1 1 6
+end
+
+valuation
+0 146
+1 147
+end
+
+end #automaton 66
+
+# Automaton #67 — automat wiedzowy K(S,B|KAB|Ta#1|Tb#1)
+#   Stan 0: S nie zna B|KAB|Ta#1|Tb#1.  Stan 1: S zna B|KAB|Ta#1|Tb#1.
+#   0->1 na labelach: 11
+automaton #67
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+valuation
+0 148
+1 149
+end
+
+end #automaton 67
+
+# Automaton #68 — automat wiedzowy K(S,B|KAB|Ta#2|Tb#2)
+#   Stan 0: S nie zna B|KAB|Ta#2|Tb#2.  Stan 1: S zna B|KAB|Ta#2|Tb#2.
+#   0->1 na labelach: 15
+automaton #68
+location 0
+end
+
+location 1
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 150
+1 151
+end
+
+end #automaton 68
+
+# Automaton #69 — automat wiedzowy K(S,KAB)
+#   Stan 0: S nie zna KAB.  Stan 1: S zna KAB.
+#   0->1 na labelach: 11, 15
+automaton #69
+location 0
+end
+
+location 1
+end
+
+transition 0 1 11
+end
+
+transition 1 1 11
+end
+
+transition 0 1 15
+end
+
+transition 1 1 15
+end
+
+valuation
+0 152
+1 153
+end
+
+end #automaton 69
+
+# Automaton #70 — automat wiedzowy K(S,Ta#1)
+#   Stan 0: S nie zna Ta#1.  Stan 1: S zna Ta#1.
+#   0->1 na labelach: 2
+automaton #70
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+valuation
+0 154
+1 155
+end
+
+end #automaton 70
+
+# Automaton #71 — automat wiedzowy K(S,Ta#2)
+#   Stan 0: S nie zna Ta#2.  Stan 1: S zna Ta#2.
+#   0->1 na labelach: 6
+automaton #71
+location 0
+end
+
+location 1
+end
+
+transition 0 1 6
+end
+
+transition 1 1 6
+end
+
+valuation
+0 156
+1 157
+end
+
+end #automaton 71
+
+# Automaton #72 — automat wiedzowy K(S,Tb#1)
+#   Stan 0: S nie zna Tb#1.  Stan 1: S zna Tb#1.
+#   0->1 na labelach: 2
+automaton #72
+location 0
+end
+
+location 1
+end
+
+transition 0 1 2
+end
+
+transition 1 1 2
+end
+
+valuation
+0 158
+1 159
+end
+
+end #automaton 72
+
+# Automaton #73 — automat wiedzowy K(S,Tb#2)
+#   Stan 0: S nie zna Tb#2.  Stan 1: S zna Tb#2.
+#   0->1 na labelach: 6
+automaton #73
+location 0
+end
+
+location 1
+end
+
+transition 0 1 6
+end
+
+transition 1 1 6
+end
+
+valuation
+0 160
+1 161
+end
+
+end #automaton 73
+
+end #network

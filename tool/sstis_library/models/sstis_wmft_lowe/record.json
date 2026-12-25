@@ -1,0 +1,30 @@
+{
+  "id": "sstis_wmft_lowe",
+  "source_protocol": "wmft_lowe",
+  "label": "WMFT LOWE · reference execution",
+  "ab": "source_benchmarks/wmft_lowe/wmf_lowe_timed.ab",
+  "interpretations": "source_benchmarks/wmft_lowe/wmf_lowe_timed_attacks.json",
+  "source_sha256": {
+    "ab": "079db91ba9bc211afad339764a217dc81e9f2fecf35249c9efcba88004c9e404",
+    "json": "f73ecaf091a04aaeb70b19d6d5db111c9bd744434f16ee85ef9d326d9e43ff24"
+  },
+  "model_sha256": "40d0f84ce024fc93a24f5055a43e2338482f634d8efb5aee7c4837d88c47ebbd",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 11,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 44,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}

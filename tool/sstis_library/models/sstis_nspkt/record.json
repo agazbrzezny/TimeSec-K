@@ -1,0 +1,30 @@
+{
+  "id": "sstis_nspkt",
+  "source_protocol": "nspkt",
+  "label": "NSPKT · reference execution",
+  "ab": "source_benchmarks/nspkt/nspkt.ab",
+  "interpretations": "source_benchmarks/nspkt/nspkt_attacks_extended.json",
+  "source_sha256": {
+    "ab": "f0349ed5122f0ed625f751788d72099f96c997cd5ee63215664616efede1ce5f",
+    "json": "d95d700f63471779efcbe953f5b9c5a04d81244f6b36567859c5a1ecc2afa745"
+  },
+  "model_sha256": "639390b5bb1c5b1d6577fb9dcecfdaf1ac2cf92cc4b4d04ffc27da9d3f2d997f",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 3,
+  "scenario_count": 10,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 29,
+  "clocks": 14,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": ""
+}
