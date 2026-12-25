@@ -1,0 +1,30 @@
+{
+  "id": "sstis_andrew_lf9",
+  "source_protocol": "andrew",
+  "label": "ANDREW · experimental lifetimes Ta/Tb/NbP = 9",
+  "ab": "source_benchmarks/andrew/andrew_secure_rpc_timed.ab",
+  "interpretations": "source_benchmarks/andrew/andrew_secure_rpc_timed_attacks.json",
+  "source_sha256": {
+    "ab": "ddd96dc1870894674cec591416af947d64c850c029fe4732b8af54ea429b7eec",
+    "json": "7ba2a15bb79ea50e0f2154c9492a9740a822f07a295896489686d77bf4717fea"
+  },
+  "model_sha256": "e501ea8aec0fc1c5ba62598bdadbde668504d92e9aa7d7a670bb260da2aa22ec",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 12,
+  "timed_lifetimes": "Ta:9;Tb:9;NbP:9",
+  "timed_variant": true,
+  "components": 67,
+  "clocks": 24,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": "Ta/Tb/NbP lifetimes of 9 are EXPLICIT HYPOTHETICAL assumptions, not part of standard Andrew. Source stale(NbP) attack cases remain unverified."
+}

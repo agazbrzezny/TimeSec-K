@@ -1,0 +1,30 @@
+{
+  "id": "sstis_andrew_lowe",
+  "source_protocol": "andrew_lowe",
+  "label": "ANDREW LOWE · reference execution",
+  "ab": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified.ab",
+  "interpretations": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified_attacks.json",
+  "source_sha256": {
+    "ab": "1e577389159962a5f6fd758eba63792be98989c3b411efb27c31568b327835a9",
+    "json": "999647e9552877c0b38a8ea7032ffb80daa01afdf5a4dbc807585bfa7722fbdf"
+  },
+  "model_sha256": "b84a18b516cbe89ed4e717d176235b58b495e904247341293b2b15759e2cd0de",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 12,
+  "timed_lifetimes": null,
+  "timed_variant": false,
+  "components": 45,
+  "clocks": 18,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": "Source stale(NbP) scenarios need an explicit additional lifetime assumption; standard NbP is a nonce."
+}

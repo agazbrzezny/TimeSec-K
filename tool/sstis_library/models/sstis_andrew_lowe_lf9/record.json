@@ -1,0 +1,30 @@
+{
+  "id": "sstis_andrew_lowe_lf9",
+  "source_protocol": "andrew_lowe",
+  "label": "ANDREW LOWE · experimental lifetimes Ta/Tb/NbP = 9",
+  "ab": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified.ab",
+  "interpretations": "source_benchmarks/andrew_lowe/andrew_ban_concrete_lowe_modified_attacks.json",
+  "source_sha256": {
+    "ab": "1e577389159962a5f6fd758eba63792be98989c3b411efb27c31568b327835a9",
+    "json": "999647e9552877c0b38a8ea7032ffb80daa01afdf5a4dbc807585bfa7722fbdf"
+  },
+  "model_sha256": "ff68572a2412a169a10751a1b2566ea234796fe8ddb7125dfbaefb9bc6bdd7da",
+  "sessions": 2,
+  "run": "honest",
+  "steps": 4,
+  "scenario_count": 12,
+  "timed_lifetimes": "Ta:9;Tb:9;NbP:9",
+  "timed_variant": true,
+  "components": 67,
+  "clocks": 24,
+  "profile_names": [
+    "message",
+    "role_flags",
+    "role_ages"
+  ],
+  "bound": 2,
+  "predicate": "p1",
+  "predicate_meaning": "First-run first-SEND progress marker, NOT authentication, completion or a detected attack.",
+  "limitations": "Honest-run bounded prefix k=2, not the complete SSTIS attack suite; endpoint role-observer projection and monitor-only knowledge; absence of full local-state/perfect-recall semantics.",
+  "source_warning": "Ta/Tb/NbP lifetimes of 9 are EXPLICIT HYPOTHETICAL assumptions, not part of standard Andrew. Source stale(NbP) attack cases remain unverified."
+}
